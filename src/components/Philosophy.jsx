@@ -45,7 +45,7 @@ const reasons = [
   },
   {
     id: 'master',
-    title: <><span className="promise-title-emphasis">30년 내공</span>, 한식대가의 비법</>,
+    title: <><span className="promise-title-emphasis">30년 내공</span>, 한식대가 이경래의 비법</>,
     image: '/images/craft-master.webp',
     imageAlt: '한식의 날 행사에서 함께한 산내돌짜장 대표(왼쪽)와 이종임 한식명장(오른쪽)',
     caption: '한식의 날, 이종임 한식명장과 함께',
