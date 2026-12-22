@@ -17,7 +17,7 @@ export default function WhySannae() {
       imagePosition: 'center 72%',
       tallPhoto: true,
       title: '비벼 먹고, 싸 먹는 돌짜장',
-      desc: '맛을 따라 하기보다 맛있게 먹는 방법을 만듭니다. 짜장면을 맵칼한 갈비 양념에 비빈 뒤, 갈빗살과 파채를 올려 묵은지에 말아 드십니다.'
+      desc: '맛을 따라 하기보다 맛있게 먹는 방법을 만듭니다. 짜장면을 맵칼한 갈비 양념에 비빈 뒤, 갈빗살과 파채를 올려 개운한 묵은지에 말아 드십니다.'
     },
     {
       id: 3,
