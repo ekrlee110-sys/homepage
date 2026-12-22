@@ -51,7 +51,7 @@ export default function Navbar({ onOpenAuth }) {
           <img src={logoImg} alt="산내돌짜장 로고" className="logo-img" width="320" height="320" />
         </Link>
 
-        <span className="nav-brand-copy">대한민국 최초 <strong>韓食</strong> 짜장면</span>
+        <span className="nav-brand-copy">대한민국 최초 <strong>한식</strong> 짜장면</span>
 
         <div className="nav-actions">
           {user ? (
