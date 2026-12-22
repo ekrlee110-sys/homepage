@@ -9,7 +9,7 @@ const reasons = [
     imageAlt: '큰 솥에서 상황버섯을 달이는 모습',
     desc: [
       <>상황버섯을 <span className="promise-desc-emphasis">3시간씩 세 번</span>, 총 9시간 달여{' '}<br className="promise-mobile-break" />한식 짜장 소스의 바탕을 만듭니다.</>,
-      '오랜 달임으로 깊고 은은한 감칠맛의 기초를 만듭니다.',
+      '오래 달인 육수가 깊고 담백한 짜장 맛을 냅니다.',
     ],
   },
   {
