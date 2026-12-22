@@ -12,9 +12,9 @@ export default function WhySannae() {
     },
     {
       id: 2,
-      image: '/images/set-mugeunji.webp',
-      imageAlt: '묵은지 쌈 돌짜장과 둥지 갈비찜',
-      imagePosition: 'center',
+      image: '/images/why-mugeunji.webp',
+      imageAlt: '짜장면을 묵은지에 싸서 젓가락으로 들어 올린 모습',
+      imagePosition: 'center bottom',
       title: '묵은지에 싸 먹는 돌짜장',
       desc: '묵은지에 갈빗살과 짜장면을 올려 돌돌 말아 드십니다.'
     },
