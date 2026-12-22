@@ -27,10 +27,10 @@ const reasons = [
     id: 'oil',
     title: <>야채를 우려 만든 <span className="promise-title-emphasis">수제기름</span></>,
     image: '/images/craft-oil.webp',
-    imageAlt: '야채를 담은 둥근 통을 기름 솥 안에 넣어 우려내는 모습',
+    imageAlt: '수제기름을 만드는 주방의 기름 솥',
     desc: [
-      <>사진 속 둥근 통에 야채를 담아 우려낸 <span className="promise-desc-emphasis">식물성 기름</span>으로 짜장을 볶습니다.</>,
-      <>무거운 기름맛보다 깔끔한 맛을 선택했고, <span className="promise-desc-emphasis">짜장에는 고기를 넣지 않습니다.</span></>,
+      <>야채를 활용해 <span className="promise-desc-emphasis">직접 만든 식물성 기름</span>으로 짜장을 볶습니다.</>,
+      <>무거운 기름맛보다 깔끔한 맛을 선택했습니다. <span className="promise-desc-emphasis">짜장에는 고기를 넣지 않습니다.</span></>,
     ],
   },
   {
@@ -39,7 +39,7 @@ const reasons = [
     image: '/images/craft-cooking.webp',
     imageAlt: '주방에서 불 위의 팬에 짜장을 볶는 모습',
     desc: [
-      '한 번에 많이 만들어 덜어내지 않고, 주문을 받은 뒤 한 판씩 조리합니다.',
+      '한 번에 많이 만들어 덜어내지 않고, 주문을 받은 뒤 한 테이블에 한 판씩 조리합니다.',
       <>손이 더 가더라도 <span className="promise-desc-emphasis">한 분 한 분께 제대로 대접</span>하기 위한 방식입니다.</>,
     ],
   },
