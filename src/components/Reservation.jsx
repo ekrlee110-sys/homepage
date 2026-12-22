@@ -26,6 +26,11 @@ export default function Reservation() {
               </div>
 
               <div className="visit-info-row">
+                <span className="info-key">오시는 길</span>
+                <span className="info-val">대전역에서 차로 20분대</span>
+              </div>
+
+              <div className="visit-info-row">
                 <span className="info-key">전화</span>
                 <a href={`tel:${store.phone}`} className="info-val tel-link">{store.phone}</a>
               </div>
