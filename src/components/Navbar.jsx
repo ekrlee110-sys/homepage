@@ -84,7 +84,7 @@ export default function Navbar({ onOpenAuth }) {
       <div className="nav-links-row">
         <div className="nav-links">
           <a href="#story" onClick={(event) => scrollToSection(event, 'story')} className="nav-link-btn">브랜드 이야기</a>
-          <a href="#philosophy" onClick={(event) => scrollToSection(event, 'philosophy')} className="nav-link-btn">산내돌짜장의 고집 5가지</a>
+          <a href="#philosophy" onClick={(event) => scrollToSection(event, 'philosophy')} className="nav-link-btn">산내돌짜장의 다른 5가지</a>
           <a href="#menu" onClick={(event) => scrollToSection(event, 'menu')} className="nav-link-btn">대표 메뉴</a>
           <a href="#set-menu" onClick={(event) => scrollToSection(event, 'set-menu')} className="nav-link-btn">세트 메뉴</a>
           <a href="#trust" onClick={(event) => scrollToSection(event, 'trust')} className="nav-link-btn">인증과 신뢰</a>
@@ -145,7 +145,7 @@ export default function Navbar({ onOpenAuth }) {
           top: 50%;
           transform: translate(-50%, -50%);
           color: #3b2c25;
-          font-size: clamp(38px, 6.95vw, 100px);
+          font-size: clamp(38px, calc((100vw - 420px) / 10.9), 100px);
           font-weight: 800;
           line-height: 1;
           white-space: nowrap;
@@ -369,9 +369,6 @@ export default function Navbar({ onOpenAuth }) {
           .home-page [id] { scroll-margin-top: 236px !important; }
         }
 
-        @media (min-width: 861px) and (max-width: 1000px) {
-          .nav-brand-copy { font-size: clamp(34px, 6vw, 62px); }
-        }
 
         @media (max-width: 360px) {
           .nav-brand-copy { font-size: clamp(17px, 5.6vw, 20px); }

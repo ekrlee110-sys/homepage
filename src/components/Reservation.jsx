@@ -9,16 +9,38 @@ export default function Reservation() {
       <div className="container">
         {/* Main VISIT Block */}
         <div className="visit-grid">
-          {/* Left Store Info & Action Buttons */}
+          {/* Headline & Action Buttons */}
           <div className="visit-left-content animate-fade-in-up">
-            <span className="visit-label">VISIT</span>
+            <span className="visit-label">매장 안내</span>
             <h2 className="visit-headline">
-              소중한 사람과 함께하는<br />
-              편안한 한 끼.
+              산내돌짜장<br />
+              오시는 길
             </h2>
-            <p className="visit-brand-promise">속이 편한 짜장, 산내돌짜장.</p>
 
-            {/* Info Table / List */}
+            {/* CTA Buttons */}
+            <div className="visit-actions">
+              <a
+                href={NAVER_PLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-naver-map"
+              >
+                <MapPin size={16} />
+                <span>네이버 길찾기</span>
+              </a>
+
+              <a
+                href={`tel:${store.phone}`}
+                className="btn-call-inquiry"
+              >
+                <Phone size={16} />
+                <span>전화 문의 {store.phone}</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Info Table / List */}
+          <div className="visit-right-info animate-fade-in-up">
             <div className="visit-info-list">
               <div className="visit-info-row">
                 <span className="info-key">주소</span>
@@ -52,56 +74,16 @@ export default function Reservation() {
               </div>
 
               <div className="visit-info-row">
-                <span className="info-key">웨이팅 · 방문 문의</span>
+                <span className="info-key">예약 · 웨이팅</span>
                 <div className="info-val waiting-desc">
-                  <p><span className="visit-info-emphasis">단체 예약은 전화로 문의</span>해 주세요. 평일 11:30, 주말 11:00, 평일·주말 16:30에 가능합니다.</p>
-                  <p>단체가 아니면 시간 지정 예약 없이 <span className="visit-info-emphasis">캐치테이블 웨이팅</span>을 이용해 주세요.</p>
-                  <p className="waiting-sub">캐치테이블 이용이 어려우신 분은 전화 주시면, 가능한 빠르게 입장하실 수 있도록 도와드립니다.</p>
+                  <p><span className="visit-info-emphasis">단체 예약은 전화로 문의</span>해 주세요.</p>
+                  <p>평일 11:30, 16:30</p>
+                  <p>주말 11:00, 16:30</p>
+                  <p>단체가 아니면 <span className="visit-info-emphasis">캐치테이블 웨이팅</span>을 이용해 주세요.</p>
+                  <p className="waiting-sub">캐치테이블 이용이 어려우시면 전화 주세요. 도와드리겠습니다.</p>
                 </div>
               </div>
             </div>
-
-            {/* Bottom CTA Buttons */}
-            <div className="visit-actions">
-              <a 
-                href={NAVER_PLACE_URL}
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="btn-naver-map"
-              >
-                <MapPin size={16} />
-                <span>네이버 길찾기</span>
-              </a>
-
-              <a 
-                href={`tel:${store.phone}`}
-                className="btn-call-inquiry"
-              >
-                <Phone size={16} />
-                <span>전화 문의 {store.phone}</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Map Photo Container */}
-          <div className="visit-right-map animate-fade-in">
-            <a 
-              href={NAVER_PLACE_URL}
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="map-card-link"
-            >
-              <div className="map-placeholder-box">
-                <div className="map-overlay-content">
-                  <span className="map-title">산내돌짜장 오시는 길</span>
-                  <span className="map-subtitle">{store.address}</span>
-                  <span className="map-cta">
-                    <MapPin size={17} />
-                    네이버 지도에서 위치 확인
-                  </span>
-                </div>
-              </div>
-            </a>
           </div>
         </div>
 
@@ -126,7 +108,7 @@ export default function Reservation() {
 
         .visit-grid {
           display: grid;
-          grid-template-columns: 1.15fr 1fr;
+          grid-template-columns: 1fr 1.25fr;
           gap: 60px;
           align-items: flex-start;
           margin-bottom: 90px;
@@ -155,28 +137,12 @@ export default function Reservation() {
           word-break: keep-all;
         }
 
-        .visit-brand-promise {
-          margin: 0 0 30px;
-          color: #c8795f;
-          font-size: 18px;
-          font-weight: 800;
-          line-height: 1.5;
-          letter-spacing: -0.35px;
-        }
-
-        .visit-guide-text {
-          font-size: 14px;
-          color: #a8998f;
-          margin-bottom: 36px;
-          letter-spacing: -0.2px;
-        }
 
         /* Info List */
         .visit-info-list {
           display: flex;
           flex-direction: column;
           border-top: 1px solid rgba(255, 255, 255, 0.12);
-          margin-bottom: 36px;
         }
 
         .visit-info-row {
@@ -275,86 +241,6 @@ export default function Reservation() {
           transform: translateY(-2px);
         }
 
-        /* Right Map Box */
-        .visit-right-map {
-          width: 100%;
-          height: 180px;
-          min-height: 0;
-          align-self: center;
-        }
-
-        .map-card-link {
-          display: block;
-          width: 100%;
-          height: 100%;
-          text-decoration: none;
-        }
-
-        .map-placeholder-box {
-          width: 100%;
-          height: 100%;
-          min-height: 0;
-          box-sizing: border-box;
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          border-radius: 24px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          text-align: center;
-          padding: 24px 30px;
-          transition: all 0.3s ease;
-        }
-
-        .map-placeholder-box:hover {
-          border-color: #c5a880;
-          background: rgba(255, 255, 255, 0.05);
-          transform: translateY(-3px);
-        }
-
-        .map-overlay-content {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 12px;
-          max-width: 100%;
-        }
-
-        .map-title {
-          font-size: clamp(22px, 2.6vw, 30px);
-          font-weight: 800;
-          color: #ffffff;
-          letter-spacing: -0.8px;
-        }
-
-        .map-subtitle {
-          font-size: clamp(14px, 1.5vw, 17px);
-          color: #e4dad1;
-          line-height: 1.6;
-          word-break: keep-all;
-        }
-
-        .map-cta {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          margin-top: 0;
-          padding: 11px 20px;
-          border: 1px solid #c5a880;
-          border-radius: 30px;
-          background: #c5a880;
-          color: #1f1916;
-          font-size: 14px;
-          font-weight: 800;
-          transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .map-card-link:hover .map-cta {
-          background: #ede4d7;
-          border-color: #ede4d7;
-        }
-
         /* Footer Brand Center */
         .visit-footer-brand {
           padding-top: 40px;
@@ -398,16 +284,10 @@ export default function Reservation() {
         @media (max-width: 1024px) {
           .visit-grid {
             grid-template-columns: 1fr;
-            gap: 40px;
+            gap: 32px;
           }
           .visit-headline {
             font-size: 36px;
-          }
-          .visit-right-map {
-            height: 180px;
-          }
-          .map-placeholder-box {
-            min-height: 0;
           }
         }
 
@@ -430,15 +310,6 @@ export default function Reservation() {
             overflow-wrap: normal;
             word-break: keep-all;
           }
-          .visit-brand-promise {
-            margin-bottom: 24px;
-            font-size: 16px;
-            font-weight: 400;
-            line-height: 1.65;
-            letter-spacing: 0;
-            white-space: normal;
-            word-break: keep-all;
-          }
           .visit-info-row {
             grid-template-columns: 1fr;
             gap: 6px;
@@ -456,18 +327,10 @@ export default function Reservation() {
             justify-content: center;
             min-height: 48px;
           }
-          .visit-right-map {
-            height: auto;
-          }
-          .map-card-link, .map-placeholder-box {
-            height: auto;
-          }
-          .map-placeholder-box {
-            padding: 28px 20px;
-          }
-          .map-cta {
-            min-height: 48px;
-          }
+        }
+
+        .visit-left-content .visit-actions {
+          margin-top: 24px;
         }
       `}</style>
     </section>
