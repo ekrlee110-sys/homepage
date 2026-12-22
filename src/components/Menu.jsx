@@ -42,7 +42,7 @@ export default function Menu() {
       subTitle: '대한민국 최초 묵은지 찜에 싸 먹는 한식 짜장면. 그 개운함을 즐기고 싶다면.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '묵은지 쌈 돌짜장',
-      description: '12시간 푹 쪄낸 뒤, 24시간 더 숙성한 깊고 개운한 국내산 묵은지로 감싸 먹는 돌짜장',
+      description: '국내산 배추로 담가 6개월 이상 저온 숙성한 묵은지를 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
       image: '/images/menu-mugeunji.webp',
       imageScale: 1.02,
       imagePosition: 'center 51%',
@@ -163,7 +163,7 @@ export default function Menu() {
     'aged-zzajang': '담백하고 깊은 짜장 맛',
     'chubu-perilla': '고소하고 깔끔하게',
     'cheongyang-zzajang': '칼칼하게 즐기는 돌짜장',
-    'mugeunji-zzajang': '24시간 더 숙성한 깊고 개운한 국내산 묵은지',
+    'mugeunji-zzajang': '6개월 이상 저온 숙성한 묵은지',
     'maninsan-galbi': '부드럽고 맵칼한 갈비찜'
   };
 
