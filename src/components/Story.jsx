@@ -111,7 +111,7 @@ export default function Story() {
             loading="lazy"
             className="story-poster-art"
           />
-          <p className="story-poster-side">정성을 돌짜장에<br />담아냅니다.</p>
+          <p className="story-poster-side">어머니의 아궁이에서<br />시작된 정성입니다.</p>
           <div className="story-poster-text">
             <h2>
               <img src="/images/story-title.webp" alt="사랑, 정성, 잇다" width="675" height="130" loading="lazy" className="story-poster-title" />
@@ -255,7 +255,7 @@ export default function Story() {
     top: 14px;
     right: 8px;
     padding: 8px 5px 4px;
-    font-size: 11.5px;
+    font-size: clamp(9.5px, 3.2cqw, 11.5px);
     line-height: 1.4;
   }
   .story-poster-text {
@@ -263,7 +263,7 @@ export default function Story() {
     font-size: clamp(14px, 4.4cqw, 20px);
     line-height: 1.7;
   }
-  .story-poster-text h2 { margin-bottom: 24px; }
+  .story-poster-text h2 { margin-bottom: 34px; }
   .story-poster-title { width: min(calc(100cqw - 84px), 420px); }
   .story-poster-text p { margin-bottom: 1.15em; }
   .story-poster-text .story-poster-quote { font-size: 1.12em; }
