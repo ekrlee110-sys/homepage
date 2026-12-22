@@ -656,6 +656,7 @@ export default function Menu() {
           line-height: 1.6;
           margin-bottom: 0;
           letter-spacing: -0.2px;
+          word-break: keep-all;
         }
 
         .galbi-desktop-description .signature-desc-emphasis { font-weight: 700; }
