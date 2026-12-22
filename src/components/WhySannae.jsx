@@ -12,9 +12,9 @@ export default function WhySannae() {
     },
     {
       id: 2,
-      image: '/images/why-mugeunji-lift.webp',
-      imageAlt: '짜장면을 묵은지에 싸서 젓가락으로 들어 올린 모습',
-      imagePosition: 'center 18%',
+      image: '/images/why-mugeunji-full.webp',
+      imageAlt: '짜장면과 버섯, 파채를 묵은지로 감싸 젓가락으로 든 모습',
+      imagePosition: 'center 72%',
       tallPhoto: true,
       title: '묵은지에 싸 먹는 돌짜장',
       desc: '묵은지에 갈빗살과 짜장면을 올려 돌돌 말아 드십니다.'
