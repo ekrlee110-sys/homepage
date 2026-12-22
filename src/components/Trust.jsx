@@ -228,7 +228,7 @@ export default function Trust() {
         .sharing-story figure { margin:0; align-self:center; }
         .sharing-story img { width:100%; height:200px; object-fit:contain; display:block; }
         .sharing-story figcaption { font-size:12px; text-align:center; margin-top:8px; color:#666; }
-        .evidence-viewer { width:min(960px,94vw); max-height:92dvh; padding:22px; border:0; border-radius:12px; box-sizing:border-box; background:#fffdf8; color:#171717; }
+        .evidence-viewer { margin: auto; width:min(960px,94vw); max-height:92dvh; padding:22px; border:0; border-radius:12px; box-sizing:border-box; background:#fffdf8; color:#171717; }
         .evidence-viewer::backdrop { background:rgba(0,0,0,.75); }
         .viewer-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px; }
         .viewer-header h2 { font-size:20px; margin:0 0 6px; line-height:1.5; }

@@ -10,6 +10,7 @@ import Trust from '../components/Trust';
 import WhySannae from '../components/WhySannae';
 import Faq from '../components/Faq';
 import Reservation from '../components/Reservation';
+import MobileContactBar from '../components/MobileContactBar';
 import AuthModal from '../components/AuthModal';
 import Navbar from '../components/Navbar';
 export default function Home() {
@@ -41,6 +42,8 @@ export default function Home() {
         <Faq />
         <Reservation />
       </main>
+
+      <MobileContactBar />
 
       {/* Authentication Popup */}
       <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
