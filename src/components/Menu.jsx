@@ -31,9 +31,9 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
       description: '청양고추를 올려 칼칼하게 즐기는 돌짜장',
-      image: '/images/menu-cheongyang.webp',
+      image: '/images/menu-cheongyang-thick.webp',
       imageScale: 1.00,
-      imagePosition: 'center 51%',
+      imagePosition: 'center 88%',
       badge: '대표 메뉴'
     },
     {
@@ -93,42 +93,13 @@ export default function Menu() {
     );
   };
 
-  const setMenuItems = [
-    {
-      id: 'set-mugeunji',
-      name: '묵은지 쌈 돌짜장 세트',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '묵은지 쌈 세트',
-      description: '묵은지의 개운함과 갈비찜의 맵칼함을 함께 즐기는 세트',
-      image: '/images/set-mugeunji.webp',
-    },
-    {
-      id: 'set-chubu',
-      name: '추부깻잎 돌짜장 세트',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '추부깻잎 돌짜장 세트',
-      description: '향긋한 깻잎과 맵칼한 갈비찜을 함께 즐기는 세트',
-      image: '/images/set-chubu.webp',
-
-    },
-    {
-      id: 'set-aged',
-      name: '192시간 숙성 돌짜장 세트',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '192시간 숙성 돌짜장 세트',
-      description: '담백한 숙성 짜장과 맵칼한 갈비찜을 함께 즐기는 세트',
-      image: '/images/set-aged.webp',
-    },
-    {
-      id: 'set-cheongyang',
-      name: '청양고추 돌짜장 세트',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '청양고추 돌짜장 세트',
-      description: '칼칼한 청양고추 짜장과 맵칼한 갈비찜을 함께 즐기는 세트',
-      image: '/images/set-cheongyang.webp',
-    }
-  ];
-
+  // 네 세트는 갈비찜이 같고 돌짜장만 다르다. 사진은 돌짜장만 나온 단품 사진을 쓴다.
+  const setChoices = [
+    { id: 'mugeunji-zzajang', description: '개운한 묵은지에 싸 먹는 맛' },
+    { id: 'chubu-perilla', description: '향긋한 깻잎과 고소한 통들깨' },
+    { id: 'aged-zzajang', description: '담백하고 깊은 짜장 맛' },
+    { id: 'cheongyang-zzajang', description: '칼칼하게 즐기는 맛' },
+  ].map((choice) => ({ ...signatureItems.find((item) => item.id === choice.id), ...choice }));
 
   const sideMenuItems = [
     {
@@ -189,16 +160,6 @@ export default function Menu() {
       <>
         <span className="signature-description-desktop">{desktopDescription}</span>
         <span className="signature-description-mobile">{mobileDescription}</span>
-      </>
-    );
-  };
-
-  const renderSetDescription = (set) => {
-    const phrase = '함께 즐기는 세트';
-    return (
-      <>
-        {set.description.replace(phrase, '')}
-        <span className="set-desc-emphasis">{phrase}</span>
       </>
     );
   };
@@ -291,34 +252,29 @@ export default function Menu() {
             </div>
           </div>
 
-          <div className="set-cards-grid animate-fade-in">
-            {setMenuItems.map((set) => (
-              <div key={set.id} className="set-card-item">
-                <div className="set-photo-box">
-                  <img
-                    src={set.image}
-                    loading="lazy"
-                    alt={set.name}
-                    className={`set-card-img ${
-                      set.id === 'set-cheongyang'
-                        ? 'set-card-img-cheongyang'
-                        : set.id === 'set-aged'
-                        ? 'set-card-img-aged'
-                        : set.id === 'set-chubu'
-                        ? 'set-card-img-chubu'
-                        : set.id === 'set-mugeunji'
-                        ? 'set-card-img-mugeunji'
-                        : ''
-                    }`}
-                    onError={(e) => { e.target.style.display = 'none'; }}
-                  />
-                </div>
-                <div className="set-card-body">
-                  <h3 className="set-item-name" style={set.id === 'set-mugeunji' ? { color: '#000000' } : undefined}>{set.name}</h3>
-                  <p className="set-item-desc">{renderSetDescription(set)}</p>
-                </div>
-              </div>
-            ))}
+          <div className="set-picker animate-fade-in">
+            <img
+              src="/images/set-mugeunji.webp"
+              alt="묵은지 쌈 돌짜장과 만인산 둥지 갈비찜이 함께 나온 세트"
+              width="1200"
+              height="800"
+              loading="lazy"
+              className="set-picker-photo"
+            />
+            <div className="set-picker-body">
+              <h3 className="set-picker-title">돌짜장을 하나 골라 주세요</h3>
+              <ul className="set-choices">
+                {setChoices.map((choice) => (
+                  <li key={choice.id} className="set-choice">
+                    <span className="set-choice-photo">
+                      <img src={choice.image} alt={choice.name} loading="lazy" style={{ objectPosition: choice.imagePosition, transform: `scale(${choice.imageScale})` }} />
+                    </span>
+                    <strong>{choice.name}</strong>
+                    <span className="set-choice-desc">{choice.description}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -542,22 +498,6 @@ export default function Menu() {
           object-position: center;
         }
 
-        .set-card-img-cheongyang {
-          object-position: center;
-        }
-
-        .set-card-img-aged {
-          object-position: center;
-        }
-
-        .set-card-img-chubu {
-          object-position: center;
-        }
-
-        .set-card-img-mugeunji {
-          object-position: center;
-        }
-
         .signature-card:hover .sig-card-img-featured {
           opacity: 1;
         }
@@ -772,6 +712,25 @@ export default function Menu() {
           gap: 24px;
         }
 
+        .set-picker {
+          display: grid;
+          grid-template-columns: 1.4fr 1fr;
+          overflow: hidden;
+          border: 1px solid var(--brand-card-border);
+          border-radius: 22px;
+          background: var(--brand-card-surface);
+          box-shadow: var(--brand-card-shadow);
+        }
+        .set-picker-photo { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+        .set-picker-body { padding: 30px; }
+        .set-picker-title { margin: 0 0 18px; color: var(--brand-card-title); font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+        .set-choices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+        .set-choice { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-content: center; column-gap: 16px; }
+        .set-choice-photo { display: block; grid-row: 1 / span 2; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; }
+        .set-choice-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+        .set-choice strong { align-self: end; color: var(--brand-card-title); font-size: 16px; line-height: 1.35; letter-spacing: -0.4px; word-break: keep-all; }
+        .set-choice-desc { text-wrap: balance; margin-top: 4px; color: var(--brand-card-body); font-size: 14px; line-height: 1.5; word-break: keep-all; }
+
         @media (max-width: 1024px) {
           .menu-headline {
             font-size: 38px;
@@ -980,6 +939,15 @@ export default function Menu() {
           .signature-card-galbi .galbi-mobile-heading { margin-bottom: 6px; font-size: 13.5px; }
           .signature-card:not(.signature-card-mugeunji) .sig-item-desc,
           .signature-card-galbi .galbi-mobile-description { margin-bottom: 0; font-size: 14px; line-height: 1.55; }
+
+          .set-picker { display: block; }
+          .set-picker-photo { height: auto; aspect-ratio: 3 / 2; }
+          .set-picker-body { padding: 20px 16px 22px; }
+          .set-picker-title { margin-bottom: 14px; font-size: 20px; }
+          .set-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+          .set-choice { display: flex; flex-direction: column; }
+          .set-choice-photo { margin-bottom: 10px; }
+          .set-choice strong { align-self: auto; }
 
           .signature-description-desktop { display: none; }
           .signature-description-mobile { display: inline; }
