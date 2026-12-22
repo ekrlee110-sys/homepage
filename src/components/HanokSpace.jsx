@@ -45,10 +45,10 @@ export default function HanokSpace() {
           text-align: center;
         }
 
-        /* 글자의 가운데 높이. 사진 비율이 고정이라 어느 화면에서나 화단 바로 아래에 온다. */
+        /* 화단 끝선과 사진 아래 끝선의 가운데. 사진 비율이 고정이라 어느 화면에서나 같은 자리에 온다. */
         .hanok-space-copy h2 {
           position: absolute;
-          top: 86%;
+          top: 90%;
           left: 0;
           right: 0;
           transform: translateY(-50%);
@@ -77,7 +77,7 @@ export default function HanokSpace() {
           }
 
           .hanok-space-copy h2 {
-            top: 87.5%;
+            top: 88.6%;
             font-size: min(6.6vw, 44px);
             letter-spacing: -0.3px;
           }
