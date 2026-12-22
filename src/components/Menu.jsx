@@ -21,7 +21,7 @@ export default function Menu() {
       photoGuide: '추부깻잎 돌짜장',
       description: '향긋한 추부깻잎과 통들깨를 올려 고소하고 깔끔하게 즐기는 돌짜장',
       image: '/images/menu-chubu.webp',
-      imageScale: 0.94,
+      imageScale: 1.03,
       imagePosition: 'center 51%',
       badge: '한식 대표'
     },
@@ -56,7 +56,7 @@ export default function Menu() {
       photoGuide: '만인산 둥지 갈비찜',
       description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵칼한 갈비찜',
       image: '/images/menu-galbi.webp',
-      imageScale: 1.00,
+      imageScale: 1.05,
       imagePosition: 'center center',
       imageTranslateY: -5,
       badge: '대표 곁들임'
@@ -203,10 +203,9 @@ export default function Menu() {
     );
   };
 
-  const topSignatureIds = ['mugeunji-zzajang', 'maninsan-galbi'];
-  const bottomSignatureIds = ['aged-zzajang', 'chubu-perilla', 'cheongyang-zzajang'];
-  const topSignatureRow = topSignatureIds.map((id) => signatureItems.find((item) => item.id === id));
-  const bottomSignatureRow = bottomSignatureIds.map((id) => signatureItems.find((item) => item.id === id));
+  // 대표 메뉴(묵은지 쌈)를 크게 두고, 나머지는 이 순서대로 작게 놓는다.
+  const signatureOrder = ['mugeunji-zzajang', 'maninsan-galbi', 'aged-zzajang', 'chubu-perilla', 'cheongyang-zzajang'];
+  const signatureCards = signatureOrder.map((id) => signatureItems.find((item) => item.id === id));
 
   const renderSignatureCard = (item) => (
     <div key={item.id} className={`signature-card ${item.id === 'chubu-perilla' ? 'signature-card-chubu' : ''} ${item.id === 'mugeunji-zzajang' ? 'signature-card-mugeunji' : ''} ${item.id === 'maninsan-galbi' ? 'signature-card-galbi' : ''}`}>
@@ -228,6 +227,7 @@ export default function Menu() {
         />
       </div>
       <div className="sig-card-body">
+        {item.id === 'mugeunji-zzajang' && <span className="sig-main-badge">대표 메뉴</span>}
         <h3 className="sig-item-name">{item.name}</h3>
         {item.subTitle && <p className="sig-item-subtitle">{item.subTitle}</p>}
         {item.id === 'mugeunji-zzajang' && (
@@ -265,12 +265,7 @@ export default function Menu() {
         </div>
 
         <div className="signature-cards-layout animate-fade-in">
-          <div className="signature-cards-grid signature-cards-grid-second">
-            {topSignatureRow.map(renderSignatureCard)}
-          </div>
-          <div className="signature-cards-grid">
-            {bottomSignatureRow.map(renderSignatureCard)}
-          </div>
+          {signatureCards.map(renderSignatureCard)}
         </div>
 
         <div className="menu-closing-statement text-center animate-fade-in-up">
@@ -427,7 +422,7 @@ export default function Menu() {
         /* Signature Cards Grid */
         .signature-cards-layout {
           display: grid;
-          grid-template-columns: repeat(6, minmax(0, 1fr));
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 22px;
           margin-bottom: 75px;
           width: 100%;
@@ -436,20 +431,10 @@ export default function Menu() {
           margin-right: auto;
         }
 
-        .signature-cards-grid {
-          display: contents;
-        }
-
-        .signature-cards-grid .signature-card {
-          grid-column: span 2;
-        }
-
-        .signature-cards-grid-second .signature-card:first-child {
-          grid-column: 2 / span 2;
-        }
-
-        .signature-cards-grid-second .signature-card:last-child {
-          grid-column: 4 / span 2;
+        .signature-cards-layout .signature-card-mugeunji {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: 1.2fr 1fr;
         }
 
         .signature-card, .set-card-item, .side-card-item {
@@ -607,6 +592,27 @@ export default function Menu() {
           display: flex;
           flex-direction: column;
           text-align: left;
+        }
+
+        .signature-card-mugeunji .sig-photo-box { height: 400px; }
+        .signature-card-mugeunji .sig-card-body {
+          justify-content: center;
+          padding: 40px;
+        }
+        .signature-card-mugeunji .sig-item-name { font-size: 30px; }
+        .signature-card-mugeunji .sig-item-subtitle { font-size: 16px; word-break: keep-all; }
+        .signature-card-mugeunji .sig-item-desc { font-size: 16px; }
+
+        .sig-main-badge {
+          align-self: flex-start;
+          margin-bottom: 14px;
+          padding: 5px 13px;
+          border-radius: 20px;
+          background: var(--brand-card-accent);
+          color: #ffffff;
+          font-size: 14px;
+          font-weight: 700;
+          line-height: 1.4;
         }
 
         .signature-description-mobile { display: none; }
@@ -770,20 +776,8 @@ export default function Menu() {
           .menu-headline {
             font-size: 38px;
           }
-          .signature-cards-grid {
-            display: contents;
-          }
           .signature-cards-layout {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-          }
-          .signature-cards-grid .signature-card {
-            grid-column: span 2;
-          }
-          .signature-cards-grid-second .signature-card:first-child {
-            grid-column: 1 / span 2;
-          }
-          .signature-cards-grid-second .signature-card:last-child {
-            grid-column: 3 / span 2;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
           .set-cards-grid, .side-cards-grid {
             grid-template-columns: 1fr;
@@ -798,17 +792,6 @@ export default function Menu() {
           }
           .menu-headline {
             font-size: 30px;
-          }
-          .signature-cards-grid {
-            display: contents;
-          }
-          .signature-cards-layout {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-          .signature-cards-grid .signature-card,
-          .signature-cards-grid-second .signature-card:first-child,
-          .signature-cards-grid-second .signature-card:last-child {
-            grid-column: 1 / span 2;
           }
         }
 
@@ -942,16 +925,8 @@ export default function Menu() {
           .set-menu-heading-emphasis { color: #9B3A2E; }
           .side-menu-heading-emphasis { color: #9B3A2E; }
 
-          .signature-cards-layout {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 20px;
-          }
-
-          .signature-cards-grid .signature-card,
-          .signature-cards-grid-second .signature-card:first-child,
-          .signature-cards-grid-second .signature-card:last-child {
-            grid-column: 1;
-          }
+          .signature-cards-layout { gap: 12px; }
+          .signature-cards-layout .signature-card-mugeunji { display: flex; }
 
           .sig-photo-box {
             height: auto;
@@ -991,6 +966,20 @@ export default function Menu() {
             word-break: keep-all;
             overflow-wrap: normal;
           }
+
+          .signature-card-mugeunji .sig-photo-box { height: auto; aspect-ratio: 5 / 4; }
+          .signature-card-mugeunji .sig-card-body { padding: 20px; }
+          .signature-card-mugeunji .sig-item-desc { font-size: 15px; }
+          .mugeunji-mobile-heading strong { font-size: 24px; }
+          .sig-main-badge { margin-bottom: 10px; }
+
+          .signature-card:not(.signature-card-mugeunji) .sig-photo-box { aspect-ratio: 1 / 1; }
+          .signature-card:not(.signature-card-mugeunji) .sig-card-body { padding: 14px 13px 16px; }
+          .signature-card:not(.signature-card-mugeunji) .sig-item-name { font-size: 16.5px; line-height: 1.35; }
+          .signature-card:not(.signature-card-mugeunji) .sig-item-subtitle,
+          .signature-card-galbi .galbi-mobile-heading { margin-bottom: 6px; font-size: 13.5px; }
+          .signature-card:not(.signature-card-mugeunji) .sig-item-desc,
+          .signature-card-galbi .galbi-mobile-description { margin-bottom: 0; font-size: 14px; line-height: 1.55; }
 
           .signature-description-desktop { display: none; }
           .signature-description-mobile { display: inline; }
