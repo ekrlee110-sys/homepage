@@ -111,7 +111,7 @@ export default function Story() {
             loading="lazy"
             className="story-poster-art"
           />
-          <p className="story-poster-side">정성은 돌짜장에<br />담겨 이어집니다.</p>
+          <p className="story-poster-side">정성을 돌짜장에<br />담아냅니다.</p>
           <div className="story-poster-text">
             <h2>
               <img src="/images/story-title.webp" alt="사랑, 정성, 잇다" width="675" height="130" loading="lazy" className="story-poster-title" />
