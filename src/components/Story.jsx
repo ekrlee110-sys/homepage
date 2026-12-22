@@ -111,7 +111,7 @@ export default function Story() {
             loading="lazy"
             className="story-poster-art"
           />
-          <p className="story-poster-side">어머니의 아궁이에서<br />시작된 정성입니다.</p>
+          <p className="story-poster-side">어머니의 아궁이에서<br />이어진 정성입니다.</p>
           <div className="story-poster-text">
             <h2>
               <img src="/images/story-title.webp" alt="사랑, 정성, 잇다" width="675" height="130" loading="lazy" className="story-poster-title" />
@@ -119,9 +119,9 @@ export default function Story() {
             <p>사십 년 전, 외할아버지는<br />3년의 실패 끝에 상황버섯을 키워내셨다.</p>
             <p>그 무렵 아버지는 가족을 위해<br />객지에서 오랜 세월 고생하시다 돌아오셨고,<br />기력도 많이 쇠해 계셨다.</p>
             <p>어머니는 어렵게 키워낸 외할아버지의 상황버섯을 들고{' '}<br className="story-poster-wide-break" />아궁이 앞에 앉으셨고,<br />사흘 밤낮 아궁이 곁을 떠나지 않으셨다고 한다.</p>
-            <p className="story-poster-quote">“상황버섯이 너희 아버지를 살렸어.”</p>
+            <p className="story-poster-quote">“그때는 너희 아버지를 살려야겠다는 생각밖에 없었어.”</p>
             <p>팔순을 넘기신 어머니는<br />지금도 그렇게 말씀하신다.</p>
-            <p>정말 상황버섯 덕분이었는지 나는 모른다.<br />다만 그 사흘 동안 달여진 것이<br />버섯만이 아니었다는 것은 안다.</p>
+            <p>무엇 덕분에 아버지가 다시 일어나셨는지<br />나는 정말 모른다.<br />다만 그 사흘 동안 달여진 것이<br />버섯만이 아니었다는 것은 안다.</p>
             <p>이제 나도 상황버섯을 달인다.<br />그리고 그 마음을 나의 짜장에 담는다.</p>
             <p>외할아버지에게서 어머니로 전해진<br />그 <strong className="story-poster-love">사랑.</strong></p>
             <p className="story-poster-closing">
