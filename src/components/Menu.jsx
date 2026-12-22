@@ -5,10 +5,9 @@ export default function Menu() {
     {
       id: 'aged-zzajang',
       name: '192시간 숙성 돌짜장',
-      subTitle: '192시간 숙성으로 완성한 담백함',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '192시간 숙성 돌짜장',
-      description: '192시간 숙성한 짜장 소스의 담백하고 깊은 맛을 즐기는 돌짜장',
+      description: '담백하고 깊은 짜장 맛을 그대로 즐기는 기본 돌짜장',
       image: '/images/menu-aged.webp',
       imageScale: 1.08,
       imagePosition: 'center 52%',
@@ -101,7 +100,7 @@ export default function Menu() {
       name: '묵은지 쌈 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '묵은지 쌈 세트',
-      description: '묵은지의 개운함과 갈비찜의 맵칼함이 만난, 세상에 없던 조합',
+      description: '묵은지의 개운함과 갈비찜의 맵칼함을 함께 즐기는 세트',
       image: '/images/set-mugeunji.webp',
     },
     {
@@ -162,7 +161,7 @@ export default function Menu() {
   ];
 
   const signatureDescriptionEmphasis = {
-    'aged-zzajang': '담백하고 깊은 맛',
+    'aged-zzajang': '담백하고 깊은 짜장 맛',
     'chubu-perilla': '꼬소하고 깔끔하게',
     'cheongyang-zzajang': '화끈한 돌짜장',
     'mugeunji-zzajang': '24시간 더 숙성한 깊고 개운한 국내산 묵은지',
@@ -198,7 +197,7 @@ export default function Menu() {
   const renderSetDescription = (set) => {
     const emphasizedPhrases = {
       'set-aged': ['담백하고 맵칼한 세트'],
-      'set-mugeunji': ['세상에 없던 조합'],
+      'set-mugeunji': ['함께 즐기는 세트'],
       'set-chubu': ['깔끔하고 맵칼한 세트'],
       'set-cheongyang': ['화끈하게 즐기는 세트']
     }[set.id] || [];
@@ -256,9 +255,7 @@ export default function Menu() {
       </div>
       <div className="sig-card-body">
         <h3 className="sig-item-name">{item.name}</h3>
-        <p className="sig-item-subtitle">
-         {item.subTitle}
-        </p>
+        {item.subTitle && <p className="sig-item-subtitle">{item.subTitle}</p>}
         {item.id === 'mugeunji-zzajang' && (
           <div className="mugeunji-mobile-heading">
             <span>개운한 묵은지에 싸 먹는</span>
@@ -285,10 +282,10 @@ export default function Menu() {
       <div className="container">
         <div className="menu-header-row animate-fade-in-up">
           <div className="menu-header-left">
-            <span className="menu-label signature-menu-label">단품 요리</span>
+            <span className="menu-label signature-menu-label">산내돌짜장의 한식 짜장면</span>
             <h2 className="menu-headline signature-intro-headline">
-              가볍게 즐기는{' '}
-              <span className="signature-heading-emphasis">단품 요리</span>
+              뜨거운 돌판에 담아내는{' '}<br className="menu-mobile-break" />
+              <span className="signature-heading-emphasis">한식 돌짜장</span>
             </h2>
           </div>
         </div>
@@ -304,7 +301,6 @@ export default function Menu() {
 
         <div className="menu-closing-statement text-center animate-fade-in-up">
           <div className="closing-row">
-            <span className="closing-emoji" aria-hidden="true">😊</span>
             <span className="closing-phrase closing-phrase-first">
               <span className="closing-line-plain">입은</span>{' '}
               <span className="closing-line-warm">즐겁게,</span>
@@ -313,22 +309,17 @@ export default function Menu() {
               <span className="closing-line-plain">속은</span>{' '}
               <span className="closing-line-red">편하게</span>
             </span>
-            <span className="closing-emoji closing-emoji-right" aria-hidden="true">😊</span>
           </div>
         </div>
 
         <div id="set-menu" className="set-menu-block">
           <div className="menu-header-row animate-fade-in-up">
             <div className="menu-header-left">
-              <span className="menu-label">색다른 세트 메뉴</span>
-              <h2 className="menu-headline">
-                함께 오셨다면,<br />
-                <span className="set-menu-heading-emphasis">색다른 세트 메뉴</span>로 더욱 풍성하게 즐겨보세요.
+              <h2 className="menu-headline set-menu-headline">
+                돌짜장과 <span className="set-menu-heading-emphasis">둥지 갈비찜</span>을 함께
               </h2>
             </div>
           </div>
-
-          <p className="set-menu-intro">돌짜장과 맵칼한 둥지갈비찜을 함께 즐기는 <span className="set-menu-intro-emphasis">색다른 세트 메뉴</span></p>
 
           <div className="set-cards-grid animate-fade-in">
             {setMenuItems.map((set) => (
@@ -448,7 +439,8 @@ export default function Menu() {
           font-weight: 700;
         }
 
-        .signature-intro-headline { white-space: nowrap; }
+        .signature-intro-headline, .set-menu-headline { white-space: nowrap; }
+        .menu-mobile-break { display: none; }
 
         .menu-guide-text {
           font-size: 14px;
@@ -636,6 +628,7 @@ export default function Menu() {
         .sig-card-body {
           padding: 24px 20px 22px 20px;
           background-color: var(--brand-card-surface);
+          flex: 1;
           display: flex;
           flex-direction: column;
           text-align: left;
@@ -645,11 +638,6 @@ export default function Menu() {
         .set-description-mobile { display: none; }
         .galbi-mobile-intro { display: none; }
         .mugeunji-mobile-heading { display: none; }
-
-        .signature-card-chubu .sig-card-body {
-          flex: 1;
-          background-color: var(--brand-card-surface);
-        }
 
         .set-card-body {
           padding: 24px 20px 22px 20px;
@@ -762,19 +750,6 @@ export default function Menu() {
           white-space: nowrap;
         }
 
-        .closing-emoji {
-          flex: 0 0 auto;
-          margin-right: clamp(6px, 2vw, 8px);
-          font-size: clamp(24px, calc(2.5vw + 15px), 32px);
-          line-height: 1;
-          color: #6B5143;
-        }
-
-        .closing-emoji-right {
-          margin-right: 0;
-          margin-left: clamp(6px, 2vw, 8px);
-        }
-
         .closing-phrase {
           flex: 0 0 auto;
           font-size: clamp(22px, calc(2.5vw + 13px), 34px);
@@ -795,19 +770,6 @@ export default function Menu() {
           margin-bottom: 85px;
           border-top: 1px dashed var(--brand-section-divider);
         }
-
-        .set-menu-intro {
-          margin: -28px 0 28px;
-          color: var(--brand-card-body);
-          font-family: inherit;
-          font-size: clamp(17.5px, calc(1.4vw + 12.46px), 20px);
-          font-weight: 400;
-          line-height: 1.6;
-          text-align: center;
-          word-break: keep-all;
-        }
-
-        .set-menu-intro-emphasis { font-weight: 600; }
 
         .side-menu-block {
           padding-top: 20px;
@@ -927,20 +889,6 @@ export default function Menu() {
             padding-top: 22px;
             margin-bottom: 32px;
           }
-          .set-menu-block .menu-header-left,
-          .set-menu-block .set-menu-intro {
-            width: 87%;
-            max-width: 560px;
-            margin-left: auto;
-            margin-right: auto;
-            box-sizing: border-box;
-            text-align: left;
-          }
-          .set-menu-intro {
-            margin-top: -8px;
-            margin-bottom: 24px;
-            padding: 0;
-          }
           .side-menu-block { padding-top: 22px; }
 
           .side-pancake-subtitle {
@@ -974,12 +922,6 @@ export default function Menu() {
             margin-bottom: 12px;
           }
 
-          .set-menu-block .menu-label {
-            color: var(--brand-card-accent);
-            font-size: 20px;
-            font-weight: 600;
-          }
-
           .signature-menu-label {
             color: var(--brand-card-accent);
             font-size: 20px;
@@ -1008,7 +950,8 @@ export default function Menu() {
             text-align: center;
           }
 
-          .signature-intro-headline { font-size: clamp(18px, 7vw, 28px); }
+          .signature-intro-headline, .set-menu-headline { font-size: clamp(18px, 7vw, 28px); }
+          .menu-mobile-break { display: initial; }
 
           .signature-heading-emphasis { color: #9B3A2E; }
           .set-menu-heading-emphasis { color: #9B3A2E; }
@@ -1109,19 +1052,6 @@ export default function Menu() {
           }
         }
 
-        @media (max-width: 340px) {
-          .closing-row { padding-inline: 0; }
-          .closing-emoji {
-            margin-right: 4px;
-            font-size: 20px;
-          }
-          .closing-emoji-right {
-            margin-right: 0;
-            margin-left: 4px;
-          }
-          .closing-phrase { font-size: 20px; }
-          .closing-phrase-second { margin-left: 4px; }
-        }
       `}</style>
     </section>
   );
