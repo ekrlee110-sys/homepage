@@ -12,7 +12,7 @@ export default function HanokSpace() {
         />
         <div className="hanok-space-copy">
           <h2 id="hanok-space-title">한옥에서 즐기는 한식 돌짜장</h2>
-          <p>도심에서 20분, 자연 속 여유로운 한 끼</p>
+          <p><span>대전역에서 차로 20분대,</span> <span>자연 속 여유로운 한 끼</span></p>
         </div>
       </div>
 
@@ -59,6 +59,9 @@ export default function HanokSpace() {
           letter-spacing: -0.3px;
           word-break: keep-all;
         }
+
+        /* 좁은 화면에서는 쉼표 뒤에서만 줄이 나뉜다. */
+        .hanok-space-copy p span { display: inline-block; }
 
         @media (max-width: 767px) {
           .hanok-space-section {
