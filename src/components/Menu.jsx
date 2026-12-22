@@ -43,9 +43,9 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '묵은지 쌈 돌짜장',
       description: '국내산 배추로 담가 6개월 이상 저온 숙성한 묵은지를 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
-      image: '/images/menu-mugeunji.webp',
-      imageScale: 1.02,
-      imagePosition: 'center 51%',
+      image: '/images/menu-mugeunji-hot.webp',
+      imageScale: 1,
+      imagePosition: 'center',
       badge: '시그니처'
     },
     {
@@ -95,7 +95,8 @@ export default function Menu() {
 
   // 네 세트는 갈비찜이 같고 돌짜장만 다르다. 사진은 돌짜장만 나온 단품 사진을 쓴다.
   const setChoices = [
-    { id: 'mugeunji-zzajang', description: '개운한 묵은지에 싸 먹는 맛' },
+    // 단품의 어두운 사진은 네 장 가운데 혼자 튀어서, 여기서는 배경이 밝은 사진을 쓴다.
+    { id: 'mugeunji-zzajang', description: '개운한 묵은지에 싸 먹는 맛', image: '/images/menu-mugeunji.webp', imageScale: 1.02, imagePosition: 'center 51%' },
     { id: 'chubu-perilla', description: '향긋한 깻잎과 고소한 통들깨' },
     { id: 'aged-zzajang', description: '담백하고 깊은 짜장 맛' },
     { id: 'cheongyang-zzajang', description: '칼칼하게 즐기는 맛' },
