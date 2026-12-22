@@ -3,18 +3,16 @@ import React from 'react';
 export default function HanokSpace() {
   return (
     <section className="hanok-space-section" aria-labelledby="hanok-space-title">
-      <div className="hanok-space-image-wrap">
+      <div className="hanok-space-content">
         <img
-            src="/images/hanok.webp"
+          src="/images/hanok.webp"
           loading="lazy"
           alt="푸른 산을 배경으로 한 산내돌짜장 한옥 매장 전경"
           className="hanok-space-image"
         />
-        <div className="hanok-space-overlay">
-          <div className="hanok-space-copy">
-            <h2 id="hanok-space-title">한옥에서 즐기는 산내돌짜장</h2>
-            <p>자연 속에서 속이 편한 짜장을 천천히 드셔 보세요.</p>
-          </div>
+        <div className="hanok-space-copy">
+          <h2 id="hanok-space-title">한옥에서 즐기는 한식 돌짜장</h2>
+          <p>자연에서 속이 편한 짜장을 여유 있게 드셔 보세요.</p>
         </div>
       </div>
 
@@ -24,54 +22,43 @@ export default function HanokSpace() {
           padding: 0 0 100px;
         }
 
-        .hanok-space-image-wrap {
-          position: relative;
+        .hanok-space-content {
           width: calc(100% - 48px);
           max-width: 1152px;
           margin: 0 auto;
-          height: 460px;
-          overflow: hidden;
-          background-color: #2b1e16;
         }
 
         .hanok-space-image {
           display: block;
           width: 100%;
-          height: 100%;
+          height: 460px;
           object-fit: cover;
-          object-position: 58% center;
-        }
-
-        .hanok-space-overlay {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          align-items: flex-end;
-          padding: 72px max(24px, calc((100% - 1200px) / 2 + 24px));
-          background: linear-gradient(to top, rgba(25, 18, 14, 0.78), rgba(25, 18, 14, 0.12) 58%, transparent 78%);
+          object-position: 58% 56%;
         }
 
         .hanok-space-copy {
-          color: #ffffff;
+          padding-top: 24px;
+          text-align: center;
         }
 
         .hanok-space-copy h2 {
-          margin: 0 0 12px;
-          color: #ffffff;
-          font-size: clamp(32px, 4vw, 52px);
-          font-weight: 900;
-          line-height: 1.25;
-          letter-spacing: -1.2px;
+          margin: 0 0 8px;
+          color: #2b1e16;
+          font-size: 34px;
+          font-weight: 800;
+          line-height: 1.35;
+          letter-spacing: -0.8px;
           word-break: keep-all;
         }
 
         .hanok-space-copy p {
           margin: 0;
-          color: rgba(255, 255, 255, 0.9);
+          color: #55443b;
           font-size: 17px;
           line-height: 1.6;
           letter-spacing: -0.3px;
           word-break: keep-all;
+          text-wrap: balance;
         }
 
         @media (max-width: 767px) {
@@ -79,34 +66,27 @@ export default function HanokSpace() {
             padding-bottom: 60px;
           }
 
-          .hanok-space-image-wrap {
+          .hanok-space-content {
             width: calc(100% - 40px);
-            height: clamp(280px, 72vw, 380px);
           }
 
           .hanok-space-image {
-            object-position: 61% center;
+            height: auto;
+            aspect-ratio: 4 / 3;
           }
 
-          .hanok-space-overlay {
-            padding: 32px 16px;
-            background: linear-gradient(to top, rgba(25, 18, 14, 0.82), rgba(25, 18, 14, 0.08) 68%, transparent 86%);
+          .hanok-space-copy {
+            padding-top: 16px;
           }
 
           .hanok-space-copy h2 {
-            margin-bottom: 16px;
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.35;
-            letter-spacing: 0;
+            margin-bottom: 6px;
+            font-size: 23px;
+            letter-spacing: -0.3px;
           }
 
           .hanok-space-copy p {
             font-size: 16px;
-            font-weight: 400;
-            line-height: 1.65;
-            letter-spacing: 0;
-            text-wrap: balance;
           }
         }
       `}</style>
