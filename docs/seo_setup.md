@@ -18,6 +18,7 @@
 - 제목, 설명, 공유용 사진은 `index.html`의 `home-meta` 구간에 있다.
 - 내용을 바꾸면 `public/sitemap.xml`의 `lastmod`도 바꾼다.
 - 도메인을 바꾸면 `src/data/store.js`, `index.html`, `public/robots.txt`, `public/sitemap.xml`을 함께 고친다.
+- 홈페이지 전화는 매장 일반 전화 `042-282-0457`이다. 네이버 스마트콜 `0507-1340-0457`은 네이버 플레이스에서만 쓴다.
 
 ## 표기 규칙
 

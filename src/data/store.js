@@ -5,7 +5,7 @@ export const NAVER_PLACE_URL = 'https://map.naver.com/p/entry/place/1247811128';
 
 export const store = {
   name: '산내돌짜장 대전본점',
-  phone: '0507-1340-0457',
+  phone: '042-282-0457',
   address: '대전광역시 동구 산내로 457',
   intro: '산내돌짜장은 대전 동구 산내로에 있는 한식 짜장면 전문점으로, 돌판에 낸 짜장면을 묵은지 찜에 싸 먹습니다.',
 };
