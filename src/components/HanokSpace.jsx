@@ -12,7 +12,7 @@ export default function HanokSpace() {
         />
         <div className="hanok-space-copy">
           <h2 id="hanok-space-title">한옥에서 즐기는 한식 돌짜장</h2>
-          <p>가까운 자연에서{' '}<br className="hanok-space-break" />속이 편한 짜장을 여유 있게 드셔 보세요.</p>
+          <p>도심에서 20분, 자연 속 여유로운 한 끼</p>
         </div>
       </div>
 
@@ -60,8 +60,6 @@ export default function HanokSpace() {
           word-break: keep-all;
         }
 
-        .hanok-space-break { display: none; }
-
         @media (max-width: 767px) {
           .hanok-space-section {
             padding-bottom: 60px;
@@ -89,8 +87,6 @@ export default function HanokSpace() {
           .hanok-space-copy p {
             font-size: 16px;
           }
-
-          .hanok-space-break { display: inline; }
         }
       `}</style>
     </section>
