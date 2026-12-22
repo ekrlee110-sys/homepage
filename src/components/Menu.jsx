@@ -318,7 +318,7 @@ export default function Menu() {
               <h2 className="menu-headline set-menu-headline">
                 돌짜장과 <span className="set-menu-heading-emphasis">둥지 갈비찜</span>을 함께
               </h2>
-              <p className="set-menu-sizes">2인, 3인, 4인 세트가 있습니다.</p>
+              <p className="set-menu-sizes">모든 세트에 2인, 3인, 4인이 있습니다.</p>
             </div>
           </div>
 
