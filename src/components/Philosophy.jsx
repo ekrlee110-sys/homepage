@@ -47,7 +47,8 @@ const reasons = [
     id: 'master',
     title: <><span className="promise-title-emphasis">30년 내공</span>, 한식대가의 비법</>,
     image: '/images/craft-master.webp',
-    imageAlt: '한식의 날 행사에서 한식대가 조리복을 입은 산내돌짜장 대표(왼쪽)',
+    imageAlt: '한식의 날 행사에서 함께한 산내돌짜장 대표(왼쪽)와 이종임 한식명장(오른쪽)',
+    caption: '한식의 날, 이종임 한식명장과 함께',
     imageClass: 'master-card-img',
     desc: [
       '전통의 발효와 숙성 지혜를 오늘의 짜장에 맞게 새롭게 풀어냈습니다.',
@@ -62,6 +63,7 @@ const renderCard = (item) => (
       <img src={item.image} loading="lazy" alt={item.imageAlt} className={item.imageClass} />
     </div>
     <div className="card-body">
+      {item.caption && <p className="card-photo-caption">{item.caption}</p>}
       <h3 className="card-title">{item.title}</h3>
       <div className="card-desc-group">
         <p>{item.desc[0]}</p>
@@ -196,6 +198,14 @@ export default function Philosophy() {
           text-align: left;
         }
 
+        .card-photo-caption {
+          margin: -10px 0 14px;
+          color: var(--brand-card-body);
+          font-size: 12.5px;
+          line-height: 1.5;
+          word-break: keep-all;
+        }
+
         .card-title {
           font-size: 17px;
           font-weight: 800;
@@ -263,6 +273,7 @@ export default function Philosophy() {
             word-break: keep-all;
             overflow-wrap: normal;
           }
+          .card-photo-caption { font-size: 13.5px; }
           .promise-title-emphasis { color: #9B3A2E; }
           .card-desc-group p {
             font-size: 14.5px;
