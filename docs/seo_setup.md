@@ -28,7 +28,8 @@
 
 ## 사진
 
-- 화면에서 쓰는 사진은 `public/images/`의 WebP 파일이다(가로 최대 1,800px). 27장이 72.8MB에서 4.0MB로 줄었다.
+- 화면에서 쓰는 사진은 `public/images/`의 WebP 파일이다(가로 최대 1,800px). 사진 27장이 72.8MB에서 약 4MB로 줄었다.
+- '사랑, 정성, 잇다' 이야기는 그림이 아니라 `src/components/Story.jsx`의 글자다. 배경 그림(`story-hearth.webp`)과 제목·맺음말 붓글씨만 이미지이며, 붓글씨는 `alt`에 같은 문구를 적는다.
 - 공유용 사진은 `public/images/og-sannaedol.jpg`(1200×630).
 - 원본 사진은 이전 위치에 그대로 있다. `public/trust/`의 인증·방송 사진은 바꾸지 않았다.
 

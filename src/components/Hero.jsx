@@ -19,8 +19,8 @@ export default function Hero() {
               8일 밤낮, 192시간의 정성을 짜장에 담았습니다.
             </span>
             <span className="hero-narrative-mobile">
-              한식대가의 경험과 192시간 숙성<br />
-              <strong>속이 편한 짜장</strong>을 위한 정성입니다
+              <strong>한식대가의 경험</strong>으로 만든 짜장 소스를<br />
+              192시간 저온 숙성합니다
             </span>
           </p>
 
