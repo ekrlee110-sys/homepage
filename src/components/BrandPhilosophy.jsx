@@ -5,7 +5,10 @@ export default function BrandPhilosophy() {
     <section className="brand-philosophy-section" aria-label="산내돌짜장의 브랜드 철학">
       <div className="brand-philosophy-content container">
        <img
-  src="/brand-frame.png"
+  src="/images/brand-frame.webp"
+  width="1800"
+  height="600"
+  loading="lazy"
   alt="천시일도·명전만리"
   style={{
     display: 'block',

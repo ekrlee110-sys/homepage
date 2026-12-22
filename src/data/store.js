@@ -1,0 +1,89 @@
+// 매장 정보와 손님 질문의 원본. 화면(FAQ·오시는 길)과 구조화 데이터가 함께 사용한다.
+export const SITE_URL = 'https://homepage-mu-fawn-13.vercel.app';
+
+export const NAVER_PLACE_URL = 'https://map.naver.com/p/entry/place/1247811128';
+
+export const store = {
+  name: '산내돌짜장 대전본점',
+  phone: '0507-1340-0457',
+  address: '대전광역시 동구 산내로 457',
+  intro: '산내돌짜장은 대전 동구 산내로에 있는 한식 짜장면 전문점으로, 돌판에 낸 짜장면을 묵은지 찜에 싸 먹습니다.',
+};
+
+export const faqs = [
+  {
+    q: '산내돌짜장은 어디에 있나요?',
+    a: '산내돌짜장은 대전광역시 동구 산내로 457(하소동)에 있습니다. 상소동산림욕장과 만인산에서 차로 약 6분 거리입니다.',
+  },
+  {
+    q: '영업시간과 휴무일은 언제인가요?',
+    a: '산내돌짜장은 화~금 11시 30분, 토·일 11시에 열고 20시에 닫습니다. 브레이크타임은 15시 30분~16시 30분, 라스트오더는 19시 20분입니다. 매주 월요일에 쉬며, 월요일이 공휴일이면 정상영업합니다.',
+  },
+  {
+    q: '돌짜장 한 판은 몇 인분인가요?',
+    a: '산내돌짜장의 돌짜장 한 판은 2인분입니다. 그릇이 아니라 뜨거운 돌판에 한 판으로 나옵니다.',
+  },
+  {
+    q: '묵은지 쌈 돌짜장 세트는 어떻게 먹나요?',
+    a: '묵은지 위에 갈빗살과 파채, 갈비 양념에 비빈 짜장면을 올리고 돌돌 말아 드시면 됩니다. 묵은지는 12시간 찐 뒤 24시간 더 숙성합니다.',
+  },
+  {
+    q: '짜장에 고기가 들어가나요?',
+    a: '산내돌짜장의 짜장에는 고기가 들어가지 않습니다. 해물과 야채를 식물성 기름에 볶습니다. 갈비찜에는 한돈 인증 돼지갈비를 씁니다.',
+  },
+  {
+    q: '192시간 숙성은 무엇을 숙성한다는 뜻인가요?',
+    a: '완성한 짜장 소스를 낮은 온도에서 192시간, 곧 8일 동안 숙성한다는 뜻입니다. 소스에는 상황버섯을 9시간 달인 육수를 씁니다.',
+  },
+  {
+    q: '주차할 수 있나요?',
+    a: '네, 산내돌짜장은 주차가 무료입니다.',
+  },
+  {
+    q: '예약할 수 있나요?',
+    a: '시간 지정 예약은 받지 않습니다. 캐치테이블 웨이팅 또는 전화 문의를 이용해 주세요.',
+  },
+  {
+    q: '아이와 함께 가도 되나요?',
+    a: '네, 산내돌짜장에는 유아의자가 있습니다. 인원이 많으면 전화로 문의해 주세요.',
+  },
+  {
+    q: '산내돌짜장면과 산내돌짜장은 같은 곳인가요?',
+    a: "네, 대전 동구 산내로 457에 있는 같은 가게입니다. 관광 안내 사이트에는 '산내돌짜장면 대전본점'으로 나오기도 합니다.",
+  },
+];
+
+const weekdays = ['Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const weekend = ['Saturday', 'Sunday'];
+const hours = (dayOfWeek, opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes });
+
+export const restaurantJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': `${SITE_URL}/#restaurant`,
+  name: store.name,
+  alternateName: ['산내돌짜장', '산내돌짜장면 대전본점'],
+  description: store.intro,
+  url: `${SITE_URL}/`,
+  image: [`${SITE_URL}/images/og-sannaedol.jpg`],
+  telephone: `+82-${store.phone.replace(/^0/, '')}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '산내로 457',
+    addressLocality: '동구',
+    addressRegion: '대전광역시',
+    addressCountry: 'KR',
+  },
+  servesCuisine: ['한식', '짜장면'],
+  menu: `${SITE_URL}/#menu`,
+  openingHoursSpecification: [
+    hours(weekdays, '11:30', '15:30'),
+    hours(weekend, '11:00', '15:30'),
+    hours([...weekdays, ...weekend], '16:30', '20:00'),
+  ],
+  sameAs: [
+    NAVER_PLACE_URL,
+    'https://blog.naver.com/sannaedol_zzajang',
+    'https://www.instagram.com/sannaedol_zzajang/',
+  ],
+};

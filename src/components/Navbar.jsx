@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { MapPin, UserCheck, LogOut } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { NAVER_PLACE_URL } from '../data/store';
 import logoImg from '../assets/logo.png';
 
 export default function Navbar({ onOpenAuth }) {
@@ -33,14 +34,13 @@ export default function Navbar({ onOpenAuth }) {
   // Do not show user navbar in admin pages
   if (isAdmin) return null;
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (event, id) => {
     const element = document.getElementById(id);
     if (element) {
+      event.preventDefault();
       const header = document.querySelector('.navbar-container');
       const top = element.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 75) - 16;
       window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    } else {
-      window.location.href = `/#${id}`;
     }
   };
 
@@ -48,7 +48,7 @@ export default function Navbar({ onOpenAuth }) {
     <nav className="navbar-container glass-panel" aria-label="주요 메뉴">
       <div className="navbar-content container">
         <Link to="/" className="nav-logo">
-          <img src={logoImg} alt="산내돌짜장 로고" className="logo-img" />
+          <img src={logoImg} alt="산내돌짜장 로고" className="logo-img" width="320" height="320" />
         </Link>
 
         <span className="nav-brand-copy">대한민국 최초 <strong>韓食</strong> 짜장면</span>
@@ -70,7 +70,7 @@ export default function Navbar({ onOpenAuth }) {
           )}
 
           <a
-            href="https://map.naver.com/p/search/%EC%82%B0%EB%82%B4%EB%8F%8C%EC%A7%9C%EC%9E%A5"
+            href={NAVER_PLACE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="nav-map-btn"
@@ -83,13 +83,14 @@ export default function Navbar({ onOpenAuth }) {
 
       <div className="nav-links-row">
         <div className="nav-links">
-          <button onClick={() => scrollToSection('story')} className="nav-link-btn">브랜드 이야기</button>
-          <button onClick={() => scrollToSection('philosophy')} className="nav-link-btn">산내돌짜장의 고집 5가지</button>
-          <button onClick={() => scrollToSection('menu')} className="nav-link-btn">대표 메뉴</button>
-          <button onClick={() => scrollToSection('set-menu')} className="nav-link-btn">세트 메뉴</button>
-          <button onClick={() => scrollToSection('trust')} className="nav-link-btn">인증과 신뢰</button>
-          <button onClick={() => scrollToSection('social')} className="nav-link-btn">영상·소식</button>
-          <button onClick={() => scrollToSection('reservation')} className="nav-link-btn">오시는 길</button>
+          <a href="#story" onClick={(event) => scrollToSection(event, 'story')} className="nav-link-btn">브랜드 이야기</a>
+          <a href="#philosophy" onClick={(event) => scrollToSection(event, 'philosophy')} className="nav-link-btn">산내돌짜장의 고집 5가지</a>
+          <a href="#menu" onClick={(event) => scrollToSection(event, 'menu')} className="nav-link-btn">대표 메뉴</a>
+          <a href="#set-menu" onClick={(event) => scrollToSection(event, 'set-menu')} className="nav-link-btn">세트 메뉴</a>
+          <a href="#trust" onClick={(event) => scrollToSection(event, 'trust')} className="nav-link-btn">인증과 신뢰</a>
+          <a href="#social" onClick={(event) => scrollToSection(event, 'social')} className="nav-link-btn">영상·소식</a>
+          <a href="#faq" onClick={(event) => scrollToSection(event, 'faq')} className="nav-link-btn">자주 묻는 질문</a>
+          <a href="#reservation" onClick={(event) => scrollToSection(event, 'reservation')} className="nav-link-btn">오시는 길</a>
         </div>
       </div>
 
@@ -102,7 +103,7 @@ export default function Navbar({ onOpenAuth }) {
           ['trust-sharing', '나눔·후원'],
           ['reservation', '매장 안내'],
         ].map(([id, label]) => (
-          <button type="button" key={id} onClick={() => scrollToSection(id)}>{label}</button>
+          <a href={`#${id}`} key={id} onClick={(event) => scrollToSection(event, id)}>{label}</a>
         ))}
       </div>
 
@@ -185,6 +186,7 @@ export default function Navbar({ onOpenAuth }) {
           background: none;
           border: none;
           font-size: 14.5px;
+          line-height: normal;
           font-weight: 600;
           color: #3b2c25;
           cursor: pointer;
@@ -340,7 +342,12 @@ export default function Navbar({ onOpenAuth }) {
             padding-top: 8px;
             padding-bottom: 8px;
           }
-          .mobile-shortcuts button {
+          .mobile-shortcuts a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.2;
             min-height: 44px;
             min-width: 0;
             padding: 6px 3px;
@@ -354,8 +361,8 @@ export default function Navbar({ onOpenAuth }) {
             letter-spacing: -0.5px;
             cursor: pointer;
           }
-          .mobile-shortcuts button:hover,
-          .mobile-shortcuts button:focus-visible {
+          .mobile-shortcuts a:hover,
+          .mobile-shortcuts a:focus-visible {
             background: #efe2d3;
             border-color: #a24b33;
           }

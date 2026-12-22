@@ -88,17 +88,17 @@ export default function Trust() {
     return <>{item.desc.slice(0, phraseIndex)}<span className="support-org-emphasis">{phrase}</span>{item.desc.slice(phraseIndex + phrase.length)}</>;
   };
 
-  const cards = (items, kind = '') => (
+  const cards = (items, kind = '', showPictures = true) => (
     <div className={`evidence-grid ${kind}`}>
       {items.map(item => <article className={`evidence-card ${kind}`} key={item.id || item.image}>
         <button type="button" className="evidence-photo" onClick={() => setSelected(item)} aria-label={`${item.title} 사진 크게 보기`}>
-          {picture(item)}<span className="photo-zoom">크게 보기</span>
+          {showPictures && picture(item)}<span className="photo-zoom">크게 보기</span>
         </button>
         <div><h3>{renderEvidenceTitle(item, kind)}</h3><p>{renderEvidenceDescription(item)}</p></div>
       </article>)}
     </div>
   );
-  const more = (title, items, kind = '') => <details className="evidence-more" onToggle={event => { const open = event.currentTarget.open; setExpanded(previous => ({ ...previous, [title]: open })); }}><summary>{title}<span>{items.length}건</span></summary>{expanded[title] && cards(items, kind)}</details>;
+  const more = (title, items, kind = '') => <details className="evidence-more" onToggle={event => { const open = event.currentTarget.open; setExpanded(previous => ({ ...previous, [title]: open })); }}><summary>{title}<span>{items.length}건</span></summary>{cards(items, kind, Boolean(expanded[title]))}</details>;
 
   const reviews = [
     {
@@ -160,7 +160,7 @@ export default function Trust() {
             <div className="voice-photo-card animate-fade-in">
               <img
                 className="voice-photo"
-                src="/family-dining-sannae-square.png"
+                src="/images/family-dining.webp"
                 alt="산내돌짜장에서 가족이 함께 돌짜장을 나누는 모습"
                 loading="lazy"
               />

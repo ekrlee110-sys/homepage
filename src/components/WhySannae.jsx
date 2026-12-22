@@ -4,7 +4,7 @@ export default function WhySannae() {
   const reasons = [
     {
       id: 1,
-      image: '/20220901_123551.jpg',
+      image: '/images/why-family.webp',
       imageAlt: '산내돌짜장 카운터 앞에서 함께 엄지를 든 할아버지와 손녀',
       imagePosition: 'center 30%',
       title: '한옥에서 즐기는 가족 외식',
@@ -12,7 +12,7 @@ export default function WhySannae() {
     },
     {
       id: 2,
-      image: '/brand_story_main.jpg.jpg',
+      image: '/images/story-kitchen.webp',
       imageAlt: '음식을 준비하는 주방 이미지',
       imagePosition: 'center',
       title: '정성껏 준비하는 한 끼',
@@ -20,7 +20,7 @@ export default function WhySannae() {
     },
     {
       id: 3,
-      image: '/sannae-parking-lot.jpg.jpg',
+      image: '/images/why-parking.webp',
       imageAlt: '산내돌짜장 한옥 매장 앞 넓은 주차 공간',
       imagePosition: 'center 55%',
       title: '넓은 주차 공간',
@@ -28,7 +28,7 @@ export default function WhySannae() {
     },
     {
       id: 4,
-      image: '/nearby-trip.png.png',
+      image: '/images/why-nearby.webp',
       imageAlt: '산내의 한옥과 산 풍경 이미지',
       imagePosition: 'center center',
       title: '대전 동구 8경과 함께',

@@ -1,5 +1,4 @@
 import React from 'react';
-import storyPoster from '../assets/sannae-story-love-care.png';
 export default function Story() {
   return (
     <section id="story" className="story-draft-section section-padding">
@@ -10,8 +9,8 @@ export default function Story() {
           <div className="photo-card top-main-card">
             <div className="photo-inner">
               <img 
-               src="/brand_story_main.jpg.jpg"
-
+               src="/images/story-kitchen.webp"
+               loading="lazy"
                 alt="산내돌짜장 브랜드 메인 스토리 대표 사진" 
                 className="card-bg-img"
                 onError={(e) => { e.target.style.display = 'none'; }}
@@ -25,7 +24,8 @@ export default function Story() {
             <div className="photo-card bottom-card">
               <div className="photo-inner">
                 <img 
-                  src="/ChatGPT%20Image%202026년%209월%203일%20오전%2012_30_55.png"
+                  src="/images/story-mugeunji.webp"
+                  loading="lazy"
                   alt="묵은지 끓이는 과정 사진" 
                   className="card-bg-img"
                   onError={(e) => { e.target.style.display = 'none'; }}
@@ -37,7 +37,8 @@ export default function Story() {
             <div className="photo-card bottom-card">
               <div className="photo-inner">
                 <img 
-                  src="/Edit_set-menu_image_composition_202608080730.jpeg" 
+                  src="/images/story-set.webp"
+                  loading="lazy"
                   alt="묵은지 돌짜장과 갈비찜 세트" 
                   className="card-bg-img story-set-card-img"
                   onError={(e) => { e.target.style.display = 'none'; }}
@@ -102,7 +103,10 @@ export default function Story() {
 <div className="story-poster-section">
   <div className="story-poster-divider">산내의 시작</div>
   <img
-    src={storyPoster}
+    src="/images/story-poster.webp"
+    width="1024"
+    height="1536"
+    loading="lazy"
     alt="사랑, 정성, 잇다 - 산내돌짜장 브랜드 이야기"
     className="story-poster-image"
   />

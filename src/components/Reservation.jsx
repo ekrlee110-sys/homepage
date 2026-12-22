@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Phone } from 'lucide-react';
+import { NAVER_PLACE_URL, store } from '../data/store';
 import logoImg from '../assets/logo.png';
 
 export default function Reservation() {
@@ -21,17 +22,17 @@ export default function Reservation() {
             <div className="visit-info-list">
               <div className="visit-info-row">
                 <span className="info-key">주소</span>
-                <span className="info-val"><span className="visit-info-emphasis">대전광역시 동구 산내로 457</span></span>
+                <span className="info-val"><span className="visit-info-emphasis">{store.address}</span></span>
               </div>
 
               <div className="visit-info-row">
                 <span className="info-key">전화</span>
-                <a href="tel:0507-1340-0457" className="info-val tel-link">0507-1340-0457</a>
+                <a href={`tel:${store.phone}`} className="info-val tel-link">{store.phone}</a>
               </div>
 
               <div className="visit-info-row">
                 <span className="info-key">주차</span>
-                <span className="info-val">매장 전용 주차장과 식당 옆 골목길까지 <span className="visit-info-emphasis">약 50대 주차 가능</span></span>
+                <span className="info-val"><span className="visit-info-emphasis">주차 무료</span> (매장 전용 주차장과 식당 옆 골목길)</span>
               </div>
 
               <div className="visit-info-row">
@@ -58,7 +59,7 @@ export default function Reservation() {
             {/* Bottom CTA Buttons */}
             <div className="visit-actions">
               <a 
-                href="https://map.naver.com/p/search/%EC%82%B0%EB%82%B4%EB%8F%8C%EC%A7%9C%EC%9E%A5" 
+                href={NAVER_PLACE_URL}
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="btn-naver-map"
@@ -68,11 +69,11 @@ export default function Reservation() {
               </a>
 
               <a 
-                href="tel:0507-1340-0457" 
+                href={`tel:${store.phone}`}
                 className="btn-call-inquiry"
               >
                 <Phone size={16} />
-                <span>전화 문의 0507-1340-0457</span>
+                <span>전화 문의 {store.phone}</span>
               </a>
             </div>
           </div>
@@ -80,7 +81,7 @@ export default function Reservation() {
           {/* Right Map Photo Container */}
           <div className="visit-right-map animate-fade-in">
             <a 
-              href="https://map.naver.com/p/search/%EC%82%B0%EB%82%B4%EB%8F%8C%EC%A7%9C%EC%9E%A5" 
+              href={NAVER_PLACE_URL}
               target="_blank" 
               rel="noopener noreferrer"
               className="map-card-link"
@@ -88,7 +89,7 @@ export default function Reservation() {
               <div className="map-placeholder-box">
                 <div className="map-overlay-content">
                   <span className="map-title">산내돌짜장 오시는 길</span>
-                  <span className="map-subtitle">대전광역시 동구 산내로 457</span>
+                  <span className="map-subtitle">{store.address}</span>
                   <span className="map-cta">
                     <MapPin size={17} />
                     네이버 지도에서 위치 확인
@@ -102,11 +103,11 @@ export default function Reservation() {
         {/* Footer Brand Logo & Slogan */}
         <div className="visit-footer-brand text-center animate-fade-in-up">
           <div className="footer-logo-box">
-            <img src={logoImg} alt="산내돌짜장 로고" className="footer-logo-img" />
+            <img src={logoImg} alt="산내돌짜장 로고" className="footer-logo-img" width="320" height="320" loading="lazy" />
           </div>
           <p className="footer-slogan-sub">대한민국 최초 한식 짜장면</p>
           <h3 className="footer-slogan-main">속이 편한 짜장, 산내돌짜장</h3>
-          <p className="footer-copy">&copy; {new Date().getFullYear()} 산내돌짜장. All Rights Reserved.</p>
+          <p className="footer-copy" suppressHydrationWarning>&copy; {new Date().getFullYear()} 산내돌짜장. All Rights Reserved.</p>
         </div>
       </div>
 

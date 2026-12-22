@@ -7,7 +7,7 @@ export default function Philosophy() {
       title: '30년 내공, 한식대가의 비법',
       photoTitle: '사진 공간',
       photoDesc: '대표 조리 사진 / 한식대가 인증서 / 상패',
-      imgSrc: '/KakaoTalk_20260726_091448531.jpg',
+      imgSrc: '/images/craft-master.webp',
       desc1: '전통의 발효와 숙성 지혜를 오늘의 짜장에 맞게 새롭게 풀어냈습니다.',
       desc2: '익숙한 짜장면을 한식의 방식으로 다시 만든 경험의 결과입니다.'
     },
@@ -16,7 +16,7 @@ export default function Philosophy() {
       title: '야채를 우려 만든 수제기름',
       photoTitle: '사진 공간',
       photoDesc: '야채 활용 기름 만드는 장면 또는 짧은 조리 영상',
-      imgSrc: '/fryer_4x2_5_no_distortion.png',
+      imgSrc: '/images/craft-oil.webp',
       desc1: '야채를 활용해 직접 만든 식물성 기름으로 짜장을 볶습니다.',
       desc2: '무거운 기름맛보다 깔끔한 맛을 선택했습니다.'
     },
@@ -25,7 +25,7 @@ export default function Philosophy() {
       title: '9시간 달인 상황버섯 육수',
       photoTitle: '사진 공간',
       photoDesc: '상황버섯 차물 / 솥 / 달임수',
-      imgSrc: '/ChatGPT Image 2026년 9월 5일 오전 12_10_07.png',
+      imgSrc: '/images/craft-broth.webp',
       desc1: '상황버섯을 3시간씩 세 번, 총 9시간 달여 한식 짜장 소스의 바탕을 만듭니다.',
       desc2: '오랜 달임으로 깊고 은은한 감칠맛의 기초를 만듭니다.'
     },
@@ -34,14 +34,14 @@ export default function Philosophy() {
       title: '8일 밤낮, 192시간 숙성',
       photoTitle: '',
       photoDesc: '',
-      imgSrc: '/ChatGPT Image 2026년 9월 5일 오전 01_16_20.png',
+      imgSrc: '/images/craft-aging.webp',
       desc1: '완성한 한식 짜장 소스를 낮은 온도에서 8일간 숙성합니다.',
-      desc2: '우리가 찾아낸 192시간, 깊은 감칠맛과 속이 편한 짜장이 완성되는 시간입니다.'
+      desc2: '우리가 찾아낸 192시간, 깊은 감칠맛을 위해 기다리는 시간입니다.'
     },
     {
       num: '02',
       title: '주문 즉시 고객 맞춤 조리',
-      imgSrc: '/ChatGPT Image 2026년 9월 6일 오후 10_58_54.png',
+      imgSrc: '/images/craft-cooking.webp',
       desc1: '한 번에 많이 만들어 덜어내지 않고, 주문 즉시 고객 맞춤 조리합니다.',
       desc2: '손이 더 가더라도 한 분 한 분께 제대로 대접하기 위한 방식입니다.'
     }
@@ -136,13 +136,15 @@ export default function Philosophy() {
                   {item.num === '02' ? (
                     <img
                       src={item.imgSrc}
+                      loading="lazy"
                       alt={item.title}
                       className="custom-cooking-card-img"
                       onError={(e) => { e.target.style.display = 'none'; }}
                     />
                   ) : (
                     <img 
-                      src={item.imgSrc} 
+                      src={item.imgSrc}
+                      loading="lazy"
                       alt={item.title} 
                       className={`card-bg-food-img ${item.num === '05' ? 'master-card-img' : ''} ${item.num === '03' || item.num === '01' ? 'broth-card-img' : ''}`}
                       onError={(e) => { e.target.style.display = 'none'; }}
@@ -175,7 +177,8 @@ export default function Philosophy() {
                 {/* Photo Space */}
                 <div className={`card-photo-box ${item.num === '04' || item.num === '02' ? 'custom-cooking-card-photo-box' : ''} ${item.num === '04' ? 'aging-card-photo-box' : ''}`}>
                   <img 
-                    src={item.imgSrc} 
+                    src={item.imgSrc}
+                    loading="lazy"
                     alt={item.title} 
                     className={`${item.num === '02' ? 'custom-cooking-card-img' : 'card-bg-food-img'} ${item.num === '04' ? 'aging-card-img' : ''}`}
                     onError={(e) => { e.target.style.display = 'none'; }}

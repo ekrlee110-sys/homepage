@@ -1,8 +1,4 @@
 import React from 'react';
-import chubuPerillaImage from '../pages/추부.png';
-import cheongyangImage from '../pages/ChatGPT Image 2026년 9월 7일 오후 08_41_12 (2).png';
-import mugeunjiImage from '../pages/ChatGPT Image 2026년 9월 7일 오후 08_41_13 (3).png';
-import maninsanGalbiImage from '../assets/maninsan-galbi.png';
 
 export default function Menu() {
   const signatureItems = [
@@ -13,7 +9,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '192시간 숙성 돌짜장',
       description: '192시간 숙성한 짜장 소스의 담백하고 깊은 맛을 즐기는 돌짜장',
-      image: '/ChatGPT Image 2026년 7월 26일 오전 08_46_40.png',
+      image: '/images/menu-aged.webp',
       imageScale: 1.08,
       imagePosition: 'center 52%',
       badge: '대표 메뉴'
@@ -25,7 +21,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '추부깻잎 돌짜장',
       description: '향긋한 추부깻잎과 통들깨, 꼬소하고 깔끔하게 즐기는 새로운 조합',
-      image: chubuPerillaImage,
+      image: '/images/menu-chubu.webp',
       imageScale: 0.94,
       imagePosition: 'center 51%',
       badge: '한식 대표'
@@ -37,7 +33,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
       description: '청양고추의 매운맛을 더한 화끈한 돌짜장',
-      image: cheongyangImage,
+      image: '/images/menu-cheongyang.webp',
       imageScale: 1.00,
       imagePosition: 'center 51%',
       badge: '대표 메뉴'
@@ -49,7 +45,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '묵은지 쌈 돌짜장',
       description: '12시간 푹 쪄낸 뒤, 24시간 더 숙성한 깊고 개운한 국내산 묵은지로 감싸 먹는 돌짜장',
-     image: mugeunjiImage,
+      image: '/images/menu-mugeunji.webp',
       imageScale: 1.02,
       imagePosition: 'center 51%',
       badge: '시그니처'
@@ -60,8 +56,8 @@ export default function Menu() {
       subTitle: '돌짜장과 함께 곁들이는 대표 메뉴.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '만인산 둥지 갈비찜',
-      description: '부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 매콤한 갈비찜',
-      image: maninsanGalbiImage,
+      description: '부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 맵칼한 갈비찜',
+      image: '/images/menu-galbi.webp',
       imageScale: 1.00,
       imagePosition: 'center center',
       imageTranslateY: -5,
@@ -102,36 +98,36 @@ export default function Menu() {
   const setMenuItems = [
     {
       id: 'set-mugeunji',
-      name: '묵은지 쌈 돌짜장 한상',
+      name: '묵은지 쌈 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '묵은지 쌈 세트',
-      description: '묵은지의 개운함과 갈비찜의 매콤함이 만난, 세상에 없던 한상',
-     image: '/묵은지 돌짜장 세트.png',
+      description: '묵은지의 개운함과 갈비찜의 맵칼함이 만난, 세상에 없던 조합',
+      image: '/images/set-mugeunji.webp',
     },
     {
       id: 'set-chubu',
-      name: '추부깻잎 돌짜장 한상',
+      name: '추부깻잎 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '추부깻잎 돌짜장 세트',
-      description: '깻잎의 깔끔함과 갈비찜의 매콤함이 만난, 깔끔하고 매콤한 한상',
-      image: '/추부깻잎 돌짜장 세트.png',
+      description: '깻잎의 깔끔함과 갈비찜의 맵칼함이 만난, 깔끔하고 맵칼한 세트',
+      image: '/images/set-chubu.webp',
 
     },
     {
       id: 'set-aged',
-      name: '192시간 숙성 돌짜장 한상',
+      name: '192시간 숙성 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '192시간 숙성 돌짜장 세트',
-      description: '숙성 짜장의 담백함과 갈비찜의 매콤함이 만난, 담백하고 매콤한 한상',
-      image: '/192숙성 돌짜장 세트-가로.png',
+      description: '숙성 짜장의 담백함과 갈비찜의 맵칼함이 만난, 담백하고 맵칼한 세트',
+      image: '/images/set-aged.webp',
     },
     {
       id: 'set-cheongyang',
-      name: '청양고추 돌짜장 한상',
+      name: '청양고추 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '청양고추 돌짜장 세트',
-      description: '청양고추의 깔끔한 매운맛과 갈비찜의 매콤함이 만난, 화끈하게 즐기는 한상',
-      image: '/청양고추 돌짜장 세트.png',
+      description: '청양고추의 깔끔한 매운맛과 갈비찜의 맵칼함이 만난, 화끈하게 즐기는 세트',
+      image: '/images/set-cheongyang.webp',
     }
   ];
 
@@ -144,7 +140,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '날치알 돌판 비빔밥',
       description: '돌판에 비벼 먹는 완벽한 마무리.',
-    image: '/side-rice.png'
+    image: '/images/side-rice.webp'
     },
     {
       id: 'side-cabbage',
@@ -152,7 +148,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '아삭 양배추 칠리',
       description: '새콤달콤한 양배추 샐러드에\n바삭한 튀김만두를 감싸 먹는 메뉴.\n입안이 산뜻하고 개운해지는 칠리 비빔만두.',
-    image: '/side-cabbage.png'
+    image: '/images/side-cabbage.webp'
     },
     {
       id: 'side-pancake',
@@ -161,7 +157,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '김치부침개',
       description: '돌짜장이 나오는 동안 따끈하게 즐겨보세요.',
-      image: '/side-pancake.png'
+      image: '/images/side-pancake.webp'
     }
   ];
 
@@ -170,7 +166,7 @@ export default function Menu() {
     'chubu-perilla': '꼬소하고 깔끔하게',
     'cheongyang-zzajang': '화끈한 돌짜장',
     'mugeunji-zzajang': '24시간 더 숙성한 깊고 개운한 국내산 묵은지',
-    'maninsan-galbi': '매콤한 갈비찜'
+    'maninsan-galbi': '맵칼한 갈비찜'
   };
 
   const renderSignatureDescription = (item) => {
@@ -201,10 +197,10 @@ export default function Menu() {
 
   const renderSetDescription = (set) => {
     const emphasizedPhrases = {
-      'set-aged': ['담백하고 매콤한 한상'],
-      'set-mugeunji': ['세상에 없던 한상'],
-      'set-chubu': ['깔끔하고 매콤한 한상'],
-      'set-cheongyang': ['화끈하게 즐기는 한상']
+      'set-aged': ['담백하고 맵칼한 세트'],
+      'set-mugeunji': ['세상에 없던 조합'],
+      'set-chubu': ['깔끔하고 맵칼한 세트'],
+      'set-cheongyang': ['화끈하게 즐기는 세트']
     }[set.id] || [];
     const matches = emphasizedPhrases
       .map((phrase) => ({ phrase, index: set.description.indexOf(phrase) }))
@@ -244,6 +240,7 @@ export default function Menu() {
       <div className="sig-photo-box">
         <img
           src={item.image}
+          loading="lazy"
           alt={item.name}
           style={{
             width: '100%',
@@ -272,7 +269,7 @@ export default function Menu() {
           <div className="galbi-mobile-intro">
             <p className="galbi-mobile-heading">돌짜장과 <span>찰떡궁합</span></p>
             <p className="galbi-mobile-description">
-              부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 <strong>매콤한 갈비찜</strong>
+              부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 <strong>맵칼한 갈비찜</strong>
             </p>
           </div>
         )}
@@ -323,15 +320,15 @@ export default function Menu() {
         <div id="set-menu" className="set-menu-block">
           <div className="menu-header-row animate-fade-in-up">
             <div className="menu-header-left">
-              <span className="menu-label">색다른 한상 요리</span>
+              <span className="menu-label">색다른 세트 메뉴</span>
               <h2 className="menu-headline">
                 함께 오셨다면,<br />
-                <span className="set-menu-heading-emphasis">색다른 한상 요리</span>로 더욱 풍성하게 즐겨보세요.
+                <span className="set-menu-heading-emphasis">색다른 세트 메뉴</span>로 더욱 풍성하게 즐겨보세요.
               </h2>
             </div>
           </div>
 
-          <p className="set-menu-intro">돌짜장과 매콤한 둥지갈비찜을 함께 즐기는 <span className="set-menu-intro-emphasis">색다른 한상 요리</span></p>
+          <p className="set-menu-intro">돌짜장과 맵칼한 둥지갈비찜을 함께 즐기는 <span className="set-menu-intro-emphasis">색다른 세트 메뉴</span></p>
 
           <div className="set-cards-grid animate-fade-in">
             {setMenuItems.map((set) => (
@@ -339,6 +336,7 @@ export default function Menu() {
                 <div className="set-photo-box">
                   <img
                     src={set.image}
+                    loading="lazy"
                     alt={set.name}
                     className={`set-card-img ${
                       set.id === 'set-cheongyang'
@@ -379,6 +377,7 @@ export default function Menu() {
                 <div className="side-photo-box">
                   <img
                     src={side.image}
+                    loading="lazy"
                     alt={side.name}
                     className="side-card-img"
                     onError={(e) => { e.target.style.display = 'none'; }}

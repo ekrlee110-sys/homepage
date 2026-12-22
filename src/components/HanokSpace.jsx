@@ -5,7 +5,8 @@ export default function HanokSpace() {
     <section className="hanok-space-section" aria-labelledby="hanok-space-title">
       <div className="hanok-space-image-wrap">
         <img
-            src="/전통 한옥 식당과 푸른 산 풍경.png"
+            src="/images/hanok.webp"
+          loading="lazy"
           alt="푸른 산을 배경으로 한 산내돌짜장 한옥 매장 전경"
           className="hanok-space-image"
         />
