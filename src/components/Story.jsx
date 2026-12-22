@@ -111,7 +111,7 @@ export default function Story() {
             loading="lazy"
             className="story-poster-art"
           />
-          <p className="story-poster-side">좋은 음식은<br />사람을 살립니다.</p>
+          <p className="story-poster-side">정성은 돌짜장에<br />담겨 이어집니다.</p>
           <div className="story-poster-text">
             <h2>
               <img src="/images/story-title.webp" alt="사랑, 정성, 잇다" width="675" height="130" loading="lazy" className="story-poster-title" />
@@ -250,15 +250,21 @@ export default function Story() {
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
     mask-image: linear-gradient(to bottom, transparent, #000 18%);
   }
-  .story-poster-side,
   .story-poster-wide-break { display: none; }
+  .story-poster-side {
+    top: 14px;
+    right: 8px;
+    padding: 8px 5px 4px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
   .story-poster-text {
     padding: 32px 20px 70cqw;
     font-size: clamp(14px, 4.4cqw, 20px);
     line-height: 1.7;
   }
   .story-poster-text h2 { margin-bottom: 24px; }
-  .story-poster-title { width: min(78cqw, 420px); }
+  .story-poster-title { width: min(calc(100cqw - 84px), 420px); }
   .story-poster-text p { margin-bottom: 1.15em; }
   .story-poster-text .story-poster-quote { font-size: 1.12em; }
   .story-poster-closing::before { width: 40px; margin-bottom: 20px; }
