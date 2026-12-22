@@ -13,7 +13,7 @@ export default function HanokSpace() {
         <div className="hanok-space-overlay">
           <div className="hanok-space-copy">
             <h2 id="hanok-space-title">한옥에서 즐기는 산내돌짜장</h2>
-            <p>자연과 한옥의 여유 속에서 속이 편한 짜장을 즐겨보세요.</p>
+            <p>자연 속에서 속이 편한 짜장을 천천히 드셔 보세요.</p>
           </div>
         </div>
       </div>
@@ -106,6 +106,7 @@ export default function HanokSpace() {
             font-weight: 400;
             line-height: 1.65;
             letter-spacing: 0;
+            text-wrap: balance;
           }
         }
       `}</style>
