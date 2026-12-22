@@ -22,6 +22,7 @@ export default function HanokSpace() {
         }
 
         .hanok-space-content {
+          position: relative;
           width: calc(100% - 48px);
           max-width: 1152px;
           margin: 0 auto;
@@ -32,18 +33,22 @@ export default function HanokSpace() {
           width: 100%;
           height: 460px;
           object-fit: cover;
-          object-position: 58% 56%;
+          object-position: 58% 63%;
         }
 
+        /* 앞마당만 어둡게 하고, 건물과 하늘의 밝기는 그대로 둔다. */
         .hanok-space-copy {
-          padding-top: 24px;
+          position: absolute;
+          inset: auto 0 0;
+          padding: 56px 24px 20px;
+          background: linear-gradient(to top, rgba(25, 18, 14, 0.88), rgba(25, 18, 14, 0.66) 45%, transparent);
           text-align: center;
         }
 
         .hanok-space-copy h2 {
           margin: 0;
-          color: #2b1e16;
-          font-size: 34px;
+          color: #ffffff;
+          font-size: 40px;
           font-weight: 800;
           line-height: 1.35;
           letter-spacing: -0.8px;
@@ -65,11 +70,11 @@ export default function HanokSpace() {
           }
 
           .hanok-space-copy {
-            padding-top: 16px;
+            padding: 36px 8px 14px;
           }
 
           .hanok-space-copy h2 {
-            font-size: 23px;
+            font-size: min(6.6vw, 30px);
             letter-spacing: -0.3px;
           }
         }
