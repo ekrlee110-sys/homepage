@@ -41,7 +41,7 @@ export default function Menu() {
     {
       id: 'mugeunji-zzajang',
       name: '묵은지 쌈 돌짜장',
-      subTitle: '전국 최초 묵은지 돌짜장. 그 개운함을 즐기고 싶다면.',
+      subTitle: '대한민국 최초 묵은지 찜에 싸 먹는 한식 짜장면. 그 개운함을 즐기고 싶다면.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '묵은지 쌈 돌짜장',
       description: '12시간 푹 쪄낸 뒤, 24시간 더 숙성한 깊고 개운한 국내산 묵은지로 감싸 먹는 돌짜장',

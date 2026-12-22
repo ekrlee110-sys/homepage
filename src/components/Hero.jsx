@@ -49,7 +49,7 @@ export default function Hero() {
             <div className="photo-image-container">
               <img 
                 src="/images/menu-mugeunji.webp"
-                alt="돌판에 담긴 산내돌짜장과 묵은지"
+                alt="돌판에 담긴 산내돌짜장과 개운한 묵은지 찜"
                 width="1200"
                 height="1200"
                 fetchPriority="high"
