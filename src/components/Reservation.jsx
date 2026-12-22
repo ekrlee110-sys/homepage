@@ -54,8 +54,8 @@ export default function Reservation() {
               <div className="visit-info-row">
                 <span className="info-key">웨이팅 · 방문 문의</span>
                 <div className="info-val waiting-desc">
-                  <p><span className="visit-info-emphasis">시간 지정 예약은 받지 않습니다.</span></p>
-                  <p><span className="visit-info-emphasis">캐치테이블 웨이팅 또는 전화 문의</span>를 이용해 주세요.</p>
+                  <p><span className="visit-info-emphasis">단체 예약은 전화로 문의</span>해 주세요. 평일 11:30, 주말 11:00, 평일·주말 16:30에 가능합니다.</p>
+                  <p>단체가 아니면 시간 지정 예약 없이 <span className="visit-info-emphasis">캐치테이블 웨이팅</span>을 이용해 주세요.</p>
                   <p className="waiting-sub">캐치테이블 이용이 어려우신 분은 전화 주시면, 가능한 빠르게 입장하실 수 있도록 도와드립니다.</p>
                 </div>
               </div>
