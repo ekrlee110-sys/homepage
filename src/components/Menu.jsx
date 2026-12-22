@@ -19,7 +19,7 @@ export default function Menu() {
       subTitle: '매장에서 10분 거리, 농장에서 자란 싱싱한 추부깻잎',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '추부깻잎 돌짜장',
-      description: '향긋한 추부깻잎과 통들깨, 꼬소하고 깔끔하게 즐기는 새로운 조합',
+      description: '향긋한 추부깻잎과 통들깨를 올려 고소하고 깔끔하게 즐기는 돌짜장',
       image: '/images/menu-chubu.webp',
       imageScale: 0.94,
       imagePosition: 'center 51%',
@@ -28,10 +28,9 @@ export default function Menu() {
     {
       id: 'cheongyang-zzajang',
       name: '청양고추 돌짜장',
-      subTitle: '화끈한 매운맛',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
-      description: '청양고추의 매운맛을 더한 화끈한 돌짜장',
+      description: '청양고추를 올려 칼칼하게 즐기는 돌짜장',
       image: '/images/menu-cheongyang.webp',
       imageScale: 1.00,
       imagePosition: 'center 51%',
@@ -55,7 +54,7 @@ export default function Menu() {
       subTitle: '돌짜장과 함께 곁들이는 대표 메뉴.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '만인산 둥지 갈비찜',
-      description: '부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 맵칼한 갈비찜',
+      description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵칼한 갈비찜',
       image: '/images/menu-galbi.webp',
       imageScale: 1.00,
       imagePosition: 'center center',
@@ -108,7 +107,7 @@ export default function Menu() {
       name: '추부깻잎 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '추부깻잎 돌짜장 세트',
-      description: '깻잎의 깔끔함과 갈비찜의 맵칼함이 만난, 깔끔하고 맵칼한 세트',
+      description: '향긋한 깻잎과 맵칼한 갈비찜을 함께 즐기는 세트',
       image: '/images/set-chubu.webp',
 
     },
@@ -117,7 +116,7 @@ export default function Menu() {
       name: '192시간 숙성 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '192시간 숙성 돌짜장 세트',
-      description: '숙성 짜장의 담백함과 갈비찜의 맵칼함이 만난, 담백하고 맵칼한 세트',
+      description: '담백한 숙성 짜장과 맵칼한 갈비찜을 함께 즐기는 세트',
       image: '/images/set-aged.webp',
     },
     {
@@ -125,7 +124,7 @@ export default function Menu() {
       name: '청양고추 돌짜장 세트',
       photoTitle: '세트 사진 공간',
       photoGuide: '청양고추 돌짜장 세트',
-      description: '청양고추의 깔끔한 매운맛과 갈비찜의 맵칼함이 만난, 화끈하게 즐기는 세트',
+      description: '칼칼한 청양고추 짜장과 맵칼한 갈비찜을 함께 즐기는 세트',
       image: '/images/set-cheongyang.webp',
     }
   ];
@@ -162,10 +161,10 @@ export default function Menu() {
 
   const signatureDescriptionEmphasis = {
     'aged-zzajang': '담백하고 깊은 짜장 맛',
-    'chubu-perilla': '꼬소하고 깔끔하게',
-    'cheongyang-zzajang': '화끈한 돌짜장',
+    'chubu-perilla': '고소하고 깔끔하게',
+    'cheongyang-zzajang': '칼칼하게 즐기는 돌짜장',
     'mugeunji-zzajang': '24시간 더 숙성한 깊고 개운한 국내산 묵은지',
-    'maninsan-galbi': '맵칼한 갈비찜'
+    'maninsan-galbi': '부드럽고 맵칼한 갈비찜'
   };
 
   const renderSignatureDescription = (item) => {
@@ -195,36 +194,11 @@ export default function Menu() {
   };
 
   const renderSetDescription = (set) => {
-    const emphasizedPhrases = {
-      'set-aged': ['담백하고 맵칼한 세트'],
-      'set-mugeunji': ['함께 즐기는 세트'],
-      'set-chubu': ['깔끔하고 맵칼한 세트'],
-      'set-cheongyang': ['화끈하게 즐기는 세트']
-    }[set.id] || [];
-    const matches = emphasizedPhrases
-      .map((phrase) => ({ phrase, index: set.description.indexOf(phrase) }))
-      .filter(({ index }) => index >= 0)
-      .sort((first, second) => first.index - second.index);
-    const emphasizedDescription = [];
-    let cursor = 0;
-
-    matches.forEach(({ phrase, index }, matchIndex) => {
-      if (index > cursor) emphasizedDescription.push(set.description.slice(cursor, index));
-      emphasizedDescription.push(
-        <span
-          className="set-desc-emphasis"
-          key={`${set.id}-${matchIndex}`}
-          style={['set-mugeunji', 'set-chubu'].includes(set.id) ? { display: 'block', whiteSpace: 'nowrap' } : undefined}
-        >{phrase}</span>
-      );
-      cursor = index + phrase.length;
-    });
-    emphasizedDescription.push(set.description.slice(cursor));
-
+    const phrase = '함께 즐기는 세트';
     return (
       <>
-        <span className="set-description-desktop">{emphasizedDescription}</span>
-        <span className="set-description-mobile">{emphasizedDescription}</span>
+        {set.description.replace(phrase, '')}
+        <span className="set-desc-emphasis">{phrase}</span>
       </>
     );
   };
@@ -266,7 +240,7 @@ export default function Menu() {
           <div className="galbi-mobile-intro">
             <p className="galbi-mobile-heading">돌짜장과 <span>찰떡궁합</span></p>
             <p className="galbi-mobile-description">
-              부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 <strong>맵칼한 갈비찜</strong>
+              한돈 인증 돼지갈비와 파채를 함께 먹는 <strong>부드럽고 맵칼한 갈비찜</strong>
             </p>
           </div>
         )}
@@ -636,7 +610,6 @@ export default function Menu() {
         }
 
         .signature-description-mobile { display: none; }
-        .set-description-mobile { display: none; }
         .galbi-mobile-intro { display: none; }
         .mugeunji-mobile-heading { display: none; }
 
@@ -697,6 +670,7 @@ export default function Menu() {
         }
 
         .set-desc-emphasis {
+          display: block;
           color: var(--brand-card-body);
           font-weight: 600;
         }
@@ -1020,8 +994,6 @@ export default function Menu() {
           .signature-description-desktop { display: none; }
           .signature-description-mobile { display: inline; }
           .signature-desc-emphasis { font-weight: 700; }
-          .set-description-desktop { display: none; }
-          .set-description-mobile { display: inline; }
           .side-desc-emphasis { font-weight: 700; }
           .side-cabbage-desc {
             font-size: clamp(13px, calc(5vw - 3px), 15px);
