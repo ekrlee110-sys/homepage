@@ -49,7 +49,7 @@ export default function Social() {
         .social-title-mobile,
         .social-card-title-mobile { display: none; }
         @media (max-width: 767px) {
-          .social-section { margin-top: 0; padding: 24px 0 0; scroll-margin-top: 236px; }
+          .social-section { margin-top: 0; padding: 24px 0 0; scroll-margin-top: 70px; }
           .social-label,
           .social-intro { display: none; }
           .social-title {
