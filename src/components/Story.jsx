@@ -130,7 +130,7 @@ export default function Story() {
             <p className="story-poster-sign">
               <small>대한민국 최초 한식 짜장면</small><br />
               속이 편한 짜장, <strong>산내돌짜장</strong>
-              <img src="/images/story-seal.webp" alt="" width="44" height="52" loading="lazy" />
+              <img src="/images/story-seal.webp" alt="잇다" width="132" height="198" loading="lazy" />
             </p>
           </div>
         </article>
@@ -193,7 +193,7 @@ export default function Story() {
 .story-poster-closing img { width: 53.2cqw; height: auto; margin-left: -0.6cqw; }
 .story-poster-sign small { font-size: 0.88em; }
 .story-poster-sign strong { font-size: 1.25em; }
-.story-poster-sign img { width: 3.6cqw; height: auto; margin-left: 1.4cqw; vertical-align: middle; }
+.story-poster-sign img { width: 3.2cqw; height: auto; margin-left: 1.4cqw; vertical-align: middle; }
 .story-poster-side {
   position: absolute;
   top: 3.7cqw;
