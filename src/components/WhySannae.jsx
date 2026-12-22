@@ -8,39 +8,39 @@ export default function WhySannae() {
       imageAlt: '산내돌짜장 카운터 앞에서 함께 엄지를 든 할아버지와 손녀',
       imagePosition: 'center 30%',
       title: '한옥에서 즐기는 가족 외식',
-      desc: '부모님과 아이가 함께하기 좋은 공간.'
+      desc: '부모님과 아이가 함께 오기 좋습니다. 유아의자도 있습니다.'
     },
     {
       id: 2,
-      image: '/images/story-kitchen.webp',
-      imageAlt: '음식을 준비하는 주방 이미지',
+      image: '/images/set-mugeunji.webp',
+      imageAlt: '묵은지 쌈 돌짜장과 둥지 갈비찜',
       imagePosition: 'center',
-      title: '정성껏 준비하는 한 끼',
-      desc: '불 앞에서 차근차근 준비한 음식을 내어드립니다.'
+      title: '묵은지에 싸 먹는 돌짜장',
+      desc: '묵은지에 갈빗살과 짜장면을 올려 돌돌 말아 드십니다.'
     },
     {
       id: 3,
       image: '/images/why-parking.webp',
       imageAlt: '산내돌짜장 한옥 매장 앞 넓은 주차 공간',
       imagePosition: 'center 55%',
-      title: '넓은 주차 공간',
-      desc: '주차 걱정 없이 편하게 방문할 수 있습니다.'
+      title: '넓은 주차장, 주차 무료',
+      desc: '주차 걱정 없이 편하게 오실 수 있습니다.'
     },
     {
       id: 4,
       image: '/images/why-nearby.webp',
-      imageAlt: '산내의 한옥과 산 풍경 이미지',
+      imageAlt: '상소동 산림욕장 돌탑과 만인산 자연휴양림 연못 이미지',
       imagePosition: 'center center',
       title: '대전 동구 8경과 함께',
-      desc: '상소동 산림욕장·만인산 자연휴양림으로 이어지는 대전 근교 나들이길.'
+      desc: '상소동 산림욕장과 만인산 자연휴양림이 차로 약 5분 거리입니다.'
     }
   ];
 
   const reasonDescriptionEmphasis = {
     1: '부모님과 아이가 함께',
-    2: '차근차근 준비한 음식',
-    3: '편하게 방문',
-    4: '상소동 산림욕장·만인산 자연휴양림'
+    2: '돌돌 말아',
+    3: '편하게 오실 수',
+    4: '차로 약 5분'
   };
 
   const renderReasonDescription = (item) => {
@@ -63,7 +63,7 @@ export default function WhySannae() {
         {/* Header Row */}
         <div className="why-header-row animate-fade-in-up">
           <div className="why-header-left">
-            <span className="why-label">산내를 찾는 이유</span>
+            <span className="why-label">산내돌짜장 나들이</span>
             <h2 className="why-headline">
               한 끼를 위해<br />
               일부러 찾아오는 이유
@@ -188,6 +188,7 @@ export default function WhySannae() {
         }
 
         .why-item-desc {
+          word-break: keep-all;
           font-size: 13.5px;
           color: var(--brand-card-body);
           line-height: 1.55;
