@@ -318,6 +318,7 @@ export default function Menu() {
               <h2 className="menu-headline set-menu-headline">
                 돌짜장과 <span className="set-menu-heading-emphasis">둥지 갈비찜</span>을 함께
               </h2>
+              <p className="set-menu-sizes">2인, 3인, 4인 세트가 있습니다.</p>
             </div>
           </div>
 
@@ -765,6 +766,14 @@ export default function Menu() {
         .closing-line-red { color: #9B3A2E; font-weight: 700; }
 
         /* Set & Side Menu Blocks */
+        .set-menu-sizes {
+          margin: 12px 0 0;
+          color: var(--brand-card-body);
+          font-size: 20px;
+          font-weight: 600;
+          line-height: 1.5;
+        }
+
         .set-menu-block {
           padding-top: 20px;
           margin-bottom: 85px;
@@ -951,6 +960,7 @@ export default function Menu() {
           }
 
           .signature-intro-headline, .set-menu-headline { font-size: clamp(18px, 7vw, 28px); }
+          .set-menu-sizes { margin-top: 8px; font-size: 17px; }
           .menu-mobile-break { display: initial; }
 
           .signature-heading-emphasis { color: #9B3A2E; }
