@@ -11,7 +11,7 @@ export default function HanokSpace() {
           className="hanok-space-image"
         />
         <div className="hanok-space-copy">
-          <h2 id="hanok-space-title"><span>한옥에서 즐기는</span> <span>속이 편한 한식 돌짜장</span></h2>
+          <h2 id="hanok-space-title">한옥에서 즐기는 한식 돌짜장</h2>
         </div>
       </div>
 
@@ -50,9 +50,6 @@ export default function HanokSpace() {
           word-break: keep-all;
         }
 
-        /* 줄이 나뉘면 '한옥에서 즐기는' 뒤에서만 나뉜다. */
-        .hanok-space-copy h2 span { display: inline-block; }
-
         @media (max-width: 767px) {
           .hanok-space-section {
             padding-bottom: 60px;
@@ -72,8 +69,8 @@ export default function HanokSpace() {
           }
 
           .hanok-space-copy h2 {
-            font-size: min(5.6vw, 23px);
-            letter-spacing: -0.4px;
+            font-size: 23px;
+            letter-spacing: -0.3px;
           }
         }
       `}</style>
