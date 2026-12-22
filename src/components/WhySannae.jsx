@@ -12,9 +12,10 @@ export default function WhySannae() {
     },
     {
       id: 2,
-      image: '/images/why-mugeunji.webp',
+      image: '/images/why-mugeunji-lift.webp',
       imageAlt: '짜장면을 묵은지에 싸서 젓가락으로 들어 올린 모습',
-      imagePosition: 'center bottom',
+      imagePosition: 'center 18%',
+      tallPhoto: true,
       title: '묵은지에 싸 먹는 돌짜장',
       desc: '묵은지에 갈빗살과 짜장면을 올려 돌돌 말아 드십니다.'
     },
@@ -78,7 +79,7 @@ export default function WhySannae() {
         <div className="why-cards-grid animate-fade-in">
           {reasons.map((item) => (
             <div key={item.id} className="why-card">
-              <div className="why-photo-box">
+              <div className={item.tallPhoto ? 'why-photo-box why-photo-tall' : 'why-photo-box'}>
                 <img src={item.image} alt={item.imageAlt} style={{ objectPosition: item.imagePosition }} loading="lazy" />
               </div>
 
@@ -241,6 +242,9 @@ export default function WhySannae() {
           .why-photo-box {
             height: auto;
             aspect-ratio: 16 / 10;
+          }
+          .why-photo-tall {
+            aspect-ratio: 1 / 1;
           }
           .why-card-body {
             padding: 20px;
