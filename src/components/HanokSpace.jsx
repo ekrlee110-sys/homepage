@@ -11,8 +11,7 @@ export default function HanokSpace() {
           className="hanok-space-image"
         />
         <div className="hanok-space-copy">
-          <h2 id="hanok-space-title">한옥에서 즐기는 한식 돌짜장</h2>
-          <p><span>대전역에서 차로 20분대,</span> <span>자연 속 여유로운 한 끼</span></p>
+          <h2 id="hanok-space-title"><span>한옥에서 즐기는</span> <span>속이 편한 한식 돌짜장</span></h2>
         </div>
       </div>
 
@@ -42,7 +41,7 @@ export default function HanokSpace() {
         }
 
         .hanok-space-copy h2 {
-          margin: 0 0 8px;
+          margin: 0;
           color: #2b1e16;
           font-size: 34px;
           font-weight: 800;
@@ -51,17 +50,8 @@ export default function HanokSpace() {
           word-break: keep-all;
         }
 
-        .hanok-space-copy p {
-          margin: 0;
-          color: #55443b;
-          font-size: 17px;
-          line-height: 1.6;
-          letter-spacing: -0.3px;
-          word-break: keep-all;
-        }
-
-        /* 좁은 화면에서는 쉼표 뒤에서만 줄이 나뉜다. */
-        .hanok-space-copy p span { display: inline-block; }
+        /* 줄이 나뉘면 '한옥에서 즐기는' 뒤에서만 나뉜다. */
+        .hanok-space-copy h2 span { display: inline-block; }
 
         @media (max-width: 767px) {
           .hanok-space-section {
@@ -82,13 +72,8 @@ export default function HanokSpace() {
           }
 
           .hanok-space-copy h2 {
-            margin-bottom: 6px;
-            font-size: 23px;
-            letter-spacing: -0.3px;
-          }
-
-          .hanok-space-copy p {
-            font-size: 16px;
+            font-size: min(5.6vw, 23px);
+            letter-spacing: -0.4px;
           }
         }
       `}</style>
