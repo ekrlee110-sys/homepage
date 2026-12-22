@@ -98,7 +98,7 @@ export default function Navbar({ onOpenAuth }) {
         {[
           ['story', '브랜드 이야기'],
           ['menu', '대표 메뉴'],
-          ['philosophy', '192시간 숙성과학'],
+          ['philosophy', '다른 5가지'],
           ['trust', '인증·방송'],
           ['trust-sharing', '나눔·후원'],
           ['reservation', '매장 안내'],
