@@ -9,7 +9,7 @@ export default function Trust() {
   const support = [{"id": "red-cross-sharing", "image": "/trust/updated/red-cross-sharing.jpg", "title": "희망풍차 나눔음식점", "desc": "대한적십자사"}, {"id": "bridge-store", "image": "/trust/updated/bridge-store.jpg", "title": "브리지스토어", "desc": "희망을 잇다 · 산내돌짜장 대전본점"}];
   const serviceAwards = [{"id": "donggu-commendation", "image": "/trust/updated/donggu-commendation.jpg", "title": "장애인복지 증진 공로 표창", "desc": "대전광역시 동구청장 · 2025년"}, {"id": "junggu-commendation", "image": "/trust/updated/junggu-commendation.jpg", "title": "지역사회 공로 표창", "desc": "대전광역시 중구의회의장 · 2017년"}, {"id": "volunteer-commendation", "image": "/trust/updated/volunteer-commendation.jpg", "title": "봉사상 표창", "desc": "1004클럽나눔공동체 · 2026년"}, {"id": "fermentation-association-commendation", "image": "/trust/updated/fermentation-association-commendation.jpg", "title": "나눔·봉사 공로 표창", "desc": "한국전통치유발효협회 · 2025년"}];
   const relatedCertificates = [{"id": "korean-food-master-certificate", "image": "/trust/updated/korean-food-master-certificate.jpg", "title": "대한민국 한식대가 인증서", "desc": "현대음식·소스 · 대한민국한식포럼 · 2025년"}, {"id": "cuisine-master-certificate", "image": "/trust/updated/cuisine-master-certificate.jpg", "title": "대한민국 한식조리명인 인증서", "desc": "발효음식 · 국제명인조리사협회 · 2022년", "crop": {"viewBox": "791 0 745 1024", "width": 1536, "height": 1024}}];
-  const media = [{"image": "/trust/photo-12.jpg", "title": "KBS 2TV 생생정보", "desc": "묵은지 돌짜장"}, {"image": "/trust/photo-13.jpg", "title": "KBS 2TV 생생정보", "desc": "통닭 돌짜장"}, {"image": "/trust/photo-14.jpg", "title": "SBS 생방송 투데이", "desc": "돌짜장"}, {"image": "/trust/photo-15.jpg", "title": "SBS 생방송 투데이", "desc": "짜장 소스"}, {"image": "/trust/photo-16.jpg", "title": "MBC 오늘N", "desc": "묵은지 돌짜장"}, {"image": "/trust/photo-17.jpg", "title": "MBC 오늘N", "desc": "산내돌짜장 소개"}, {"image": "/trust/photo-18.jpg", "title": "충청신문", "desc": "산내돌짜장 소개 · 2025년"}];
+  const media = [{"image": "/trust/photo-12.jpg", "title": "KBS 2TV 생생정보", "desc": "묵은지 돌짜장"}, {"image": "/trust/photo-13.jpg", "title": "KBS 2TV 생생정보", "desc": "통닭 돌짜장 · 방송 당시 메뉴"}, {"image": "/trust/photo-14.jpg", "title": "SBS 생방송 투데이", "desc": "돌짜장"}, {"image": "/trust/photo-15.jpg", "title": "SBS 생방송 투데이", "desc": "짜장 소스"}, {"image": "/trust/photo-16.jpg", "title": "MBC 오늘N", "desc": "묵은지 돌짜장"}, {"image": "/trust/photo-17.jpg", "title": "MBC 오늘N", "desc": "산내돌짜장 소개"}, {"image": "/trust/photo-18.jpg", "title": "충청신문", "desc": "산내돌짜장 소개 · 2025년"}];
   const [selected, setSelected] = useState(null);
   const [expanded, setExpanded] = useState({});
   const viewer = useRef(null);
@@ -153,7 +153,7 @@ export default function Trust() {
           {more('나눔·봉사 표창 보기', serviceAwards)}
         </div>
 
-        {/* 2. REAL VOICE Section */}
+        {/* 2. 손님 후기 */}
         <div className="real-voice-block">
           <div className="real-voice-container">
             {/* Left Big Experience Photo Card */}
@@ -168,7 +168,7 @@ export default function Trust() {
 
             {/* Right Review List */}
             <div className="voice-content-right animate-fade-in-up">
-              <span className="trust-label">REAL VOICE</span>
+              <span className="trust-label">손님 후기</span>
               <h2 className="voice-headline">
                 먹어본 사람들의 말이<br />
                 가장 정확합니다.
@@ -554,6 +554,7 @@ export default function Trust() {
         }
 
         .review-quote {
+          word-break: keep-all;
           font-size: 15px;
           font-weight: 700;
           color: var(--brand-card-title);
