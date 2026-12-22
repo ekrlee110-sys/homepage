@@ -20,7 +20,7 @@ const reasons = [
     imageClass: 'aging-card-img',
     desc: [
       <>완성한 한식 짜장 소스를 <span className="promise-desc-emphasis">낮은 온도에서</span> 8일간 숙성합니다.</>,
-      '우리가 찾아낸 192시간, 깊은 감칠맛을 위해 기다리는 시간입니다.',
+      '깔끔하고 담백한 맛을 위해 우리가 찾아낸 기다림의 시간입니다.',
     ],
   },
   {
@@ -40,7 +40,7 @@ const reasons = [
     imageAlt: '주방에서 불 위의 팬에 짜장을 볶는 모습',
     desc: [
       '한 번에 많이 만들어 덜어내지 않고, 주문을 받은 뒤 한 테이블에 한 판씩 조리합니다.',
-      <>손이 더 가더라도 <span className="promise-desc-emphasis">한 분 한 분께 제대로 대접</span>하기 위한 방식입니다.</>,
+      <>그래서 갓 볶은 짜장을 <span className="promise-desc-emphasis">끝까지 뜨겁게</span> 드실 수 있습니다.</>,
     ],
   },
   {
