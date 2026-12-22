@@ -31,27 +31,34 @@ export default function HanokSpace() {
         .hanok-space-image {
           display: block;
           width: 100%;
-          height: 460px;
+          height: auto;
+          aspect-ratio: 9 / 5;
           object-fit: cover;
-          object-position: 58% 63%;
+          object-position: 50% 46%;
         }
 
-        /* 앞마당만 어둡게 하고, 건물과 하늘의 밝기는 그대로 둔다. */
+        /* 화단 끝선 아래의 앞마당만 어둡게 하고, 건물과 하늘의 밝기는 그대로 둔다. */
         .hanok-space-copy {
           position: absolute;
-          inset: auto 0 0;
-          padding: 56px 24px 20px;
-          background: linear-gradient(to top, rgba(25, 18, 14, 0.88), rgba(25, 18, 14, 0.66) 45%, transparent);
+          inset: 0;
+          background: linear-gradient(to bottom, transparent 68%, rgba(25, 18, 14, 0.64) 83%, rgba(25, 18, 14, 0.8));
           text-align: center;
         }
 
+        /* 글자의 가운데 높이. 사진 비율이 고정이라 어느 화면에서나 화단 바로 아래에 온다. */
         .hanok-space-copy h2 {
+          position: absolute;
+          top: 86%;
+          left: 0;
+          right: 0;
+          transform: translateY(-50%);
           margin: 0;
           color: #ffffff;
-          font-size: 40px;
+          font-size: min(4.2vw, 48px);
           font-weight: 800;
           line-height: 1.35;
           letter-spacing: -0.8px;
+          text-shadow: 0 1px 6px rgba(25, 18, 14, 0.55);
           word-break: keep-all;
         }
 
@@ -65,16 +72,13 @@ export default function HanokSpace() {
           }
 
           .hanok-space-image {
-            height: auto;
-            aspect-ratio: 4 / 3;
-          }
-
-          .hanok-space-copy {
-            padding: 36px 8px 14px;
+            aspect-ratio: 1.45;
+            object-position: 50% 0;
           }
 
           .hanok-space-copy h2 {
-            font-size: min(6.6vw, 30px);
+            top: 87.5%;
+            font-size: min(6.6vw, 44px);
             letter-spacing: -0.3px;
           }
         }
