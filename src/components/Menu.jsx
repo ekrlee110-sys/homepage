@@ -32,9 +32,9 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
       description: '청양고추를 올려 칼칼하게 즐기는 돌짜장',
-      image: '/images/menu-cheongyang-thick.webp',
+      image: '/images/menu-cheongyang-board.webp',
       imageScale: 1.00,
-      imagePosition: 'center 88%',
+      imagePosition: 'center',
       badge: '대표 메뉴'
     },
     {
