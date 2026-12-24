@@ -1,19 +1,15 @@
 import React from 'react';
-import chubuPerillaImage from '../pages/추부.png';
-import cheongyangImage from '../pages/ChatGPT Image 2026년 9월 7일 오후 08_41_12 (2).png';
-import mugeunjiImage from '../pages/ChatGPT Image 2026년 9월 7일 오후 08_41_13 (3).png';
-import maninsanGalbiImage from '../assets/maninsan-galbi.png';
+import MenuBoard from './MenuBoard';
 
 export default function Menu() {
   const signatureItems = [
     {
       id: 'aged-zzajang',
       name: '192시간 숙성 돌짜장',
-      subTitle: '192시간 숙성으로 완성한 담백함',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '192시간 숙성 돌짜장',
-      description: '192시간 숙성한 짜장 소스의 담백하고 깊은 맛을 즐기는 돌짜장',
-      image: '/ChatGPT Image 2026년 7월 26일 오전 08_46_40.png',
+      description: '담백하고 깊은 짜장 맛을 그대로 즐기는 기본 돌짜장',
+      image: '/images/menu-aged.webp',
       imageScale: 1.08,
       imagePosition: 'center 52%',
       badge: '대표 메뉴'
@@ -24,34 +20,33 @@ export default function Menu() {
       subTitle: '매장에서 10분 거리, 농장에서 자란 싱싱한 추부깻잎',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '추부깻잎 돌짜장',
-      description: '향긋한 추부깻잎과 통들깨, 꼬소하고 깔끔하게 즐기는 새로운 조합',
-      image: chubuPerillaImage,
-      imageScale: 0.94,
+      description: '향긋한 추부깻잎과 통들깨를 올려 고소하고 깔끔하게 즐기는 돌짜장',
+      image: '/images/menu-chubu.webp',
+      imageScale: 1.03,
       imagePosition: 'center 51%',
       badge: '한식 대표'
     },
     {
       id: 'cheongyang-zzajang',
       name: '청양고추 돌짜장',
-      subTitle: '화끈한 매운맛',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
-      description: '청양고추의 매운맛을 더한 화끈한 돌짜장',
-      image: cheongyangImage,
+      description: '청양고추를 올려 칼칼하게 즐기는 돌짜장',
+      image: '/images/menu-cheongyang-board.webp',
       imageScale: 1.00,
-      imagePosition: 'center 51%',
+      imagePosition: 'center',
       badge: '대표 메뉴'
     },
     {
       id: 'mugeunji-zzajang',
       name: '묵은지 쌈 돌짜장',
-      subTitle: '전국 최초 묵은지 돌짜장. 그 개운함을 즐기고 싶다면.',
+      subTitle: '대한민국 최초 묵은지 찜에 싸 먹는 한식 짜장면. 그 개운함을 즐기고 싶다면.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '묵은지 쌈 돌짜장',
-      description: '12시간 푹 쪄낸 뒤, 24시간 더 숙성한 깊고 개운한 국내산 묵은지로 감싸 먹는 돌짜장',
-     image: mugeunjiImage,
-      imageScale: 1.02,
-      imagePosition: 'center 51%',
+      description: '국내산 배추로 담가 6개월 이상 저온 숙성한 묵은지를 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
+      image: '/images/menu-mugeunji-hot.webp',
+      imageScale: 1,
+      imagePosition: 'center',
       badge: '시그니처'
     },
     {
@@ -60,9 +55,9 @@ export default function Menu() {
       subTitle: '돌짜장과 함께 곁들이는 대표 메뉴.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '만인산 둥지 갈비찜',
-      description: '부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 매콤한 갈비찜',
-      image: maninsanGalbiImage,
-      imageScale: 1.00,
+      description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵칼한 갈비찜',
+      image: '/images/menu-galbi.webp',
+      imageScale: 1.05,
       imagePosition: 'center center',
       imageTranslateY: -5,
       badge: '대표 곁들임'
@@ -99,42 +94,14 @@ export default function Menu() {
     );
   };
 
-  const setMenuItems = [
-    {
-      id: 'set-mugeunji',
-      name: '묵은지 쌈 돌짜장 한상',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '묵은지 쌈 세트',
-      description: '묵은지의 개운함과 갈비찜의 매콤함이 만난, 세상에 없던 한상',
-     image: '/묵은지 돌짜장 세트.png',
-    },
-    {
-      id: 'set-chubu',
-      name: '추부깻잎 돌짜장 한상',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '추부깻잎 돌짜장 세트',
-      description: '깻잎의 깔끔함과 갈비찜의 매콤함이 만난, 깔끔하고 매콤한 한상',
-      image: '/추부깻잎 돌짜장 세트.png',
-
-    },
-    {
-      id: 'set-aged',
-      name: '192시간 숙성 돌짜장 한상',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '192시간 숙성 돌짜장 세트',
-      description: '숙성 짜장의 담백함과 갈비찜의 매콤함이 만난, 담백하고 매콤한 한상',
-      image: '/192숙성 돌짜장 세트-가로.png',
-    },
-    {
-      id: 'set-cheongyang',
-      name: '청양고추 돌짜장 한상',
-      photoTitle: '세트 사진 공간',
-      photoGuide: '청양고추 돌짜장 세트',
-      description: '청양고추의 깔끔한 매운맛과 갈비찜의 매콤함이 만난, 화끈하게 즐기는 한상',
-      image: '/청양고추 돌짜장 세트.png',
-    }
-  ];
-
+  // 네 세트는 갈비찜이 같고 돌짜장만 다르다. 사진은 돌짜장만 나온 단품 사진을 쓴다.
+  const setChoices = [
+    // 단품의 어두운 사진은 네 장 가운데 혼자 튀어서, 여기서는 배경이 밝은 사진을 쓴다.
+    { id: 'mugeunji-zzajang', description: '개운한 묵은지에 싸 먹는 맛', image: '/images/menu-mugeunji.webp', imageScale: 1.02, imagePosition: 'center 51%' },
+    { id: 'chubu-perilla', description: '향긋한 깻잎과 고소한 통들깨' },
+    { id: 'aged-zzajang', description: '담백하고 깊은 짜장 맛' },
+    { id: 'cheongyang-zzajang', description: '칼칼하게 즐기는 맛' },
+  ].map((choice) => ({ ...signatureItems.find((item) => item.id === choice.id), ...choice }));
 
   const sideMenuItems = [
     {
@@ -144,7 +111,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '날치알 돌판 비빔밥',
       description: '돌판에 비벼 먹는 완벽한 마무리.',
-    image: '/side-rice.png'
+    image: '/images/side-rice.webp'
     },
     {
       id: 'side-cabbage',
@@ -152,7 +119,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '아삭 양배추 칠리',
       description: '새콤달콤한 양배추 샐러드에\n바삭한 튀김만두를 감싸 먹는 메뉴.\n입안이 산뜻하고 개운해지는 칠리 비빔만두.',
-    image: '/side-cabbage.png'
+    image: '/images/side-cabbage.webp'
     },
     {
       id: 'side-pancake',
@@ -161,16 +128,16 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '김치부침개',
       description: '돌짜장이 나오는 동안 따끈하게 즐겨보세요.',
-      image: '/side-pancake.png'
+      image: '/images/side-pancake.webp'
     }
   ];
 
   const signatureDescriptionEmphasis = {
-    'aged-zzajang': '담백하고 깊은 맛',
-    'chubu-perilla': '꼬소하고 깔끔하게',
-    'cheongyang-zzajang': '화끈한 돌짜장',
-    'mugeunji-zzajang': '24시간 더 숙성한 깊고 개운한 국내산 묵은지',
-    'maninsan-galbi': '매콤한 갈비찜'
+    'aged-zzajang': '담백하고 깊은 짜장 맛',
+    'chubu-perilla': '고소하고 깔끔하게',
+    'cheongyang-zzajang': '칼칼하게 즐기는 돌짜장',
+    'mugeunji-zzajang': '6개월 이상 저온 숙성한 묵은지',
+    'maninsan-galbi': '부드럽고 맵칼한 갈비찜'
   };
 
   const renderSignatureDescription = (item) => {
@@ -199,51 +166,16 @@ export default function Menu() {
     );
   };
 
-  const renderSetDescription = (set) => {
-    const emphasizedPhrases = {
-      'set-aged': ['담백하고 매콤한 한상'],
-      'set-mugeunji': ['세상에 없던 한상'],
-      'set-chubu': ['깔끔하고 매콤한 한상'],
-      'set-cheongyang': ['화끈하게 즐기는 한상']
-    }[set.id] || [];
-    const matches = emphasizedPhrases
-      .map((phrase) => ({ phrase, index: set.description.indexOf(phrase) }))
-      .filter(({ index }) => index >= 0)
-      .sort((first, second) => first.index - second.index);
-    const emphasizedDescription = [];
-    let cursor = 0;
-
-    matches.forEach(({ phrase, index }, matchIndex) => {
-      if (index > cursor) emphasizedDescription.push(set.description.slice(cursor, index));
-      emphasizedDescription.push(
-        <span
-          className="set-desc-emphasis"
-          key={`${set.id}-${matchIndex}`}
-          style={['set-mugeunji', 'set-chubu'].includes(set.id) ? { display: 'block', whiteSpace: 'nowrap' } : undefined}
-        >{phrase}</span>
-      );
-      cursor = index + phrase.length;
-    });
-    emphasizedDescription.push(set.description.slice(cursor));
-
-    return (
-      <>
-        <span className="set-description-desktop">{emphasizedDescription}</span>
-        <span className="set-description-mobile">{emphasizedDescription}</span>
-      </>
-    );
-  };
-
-  const topSignatureIds = ['mugeunji-zzajang', 'maninsan-galbi'];
-  const bottomSignatureIds = ['aged-zzajang', 'chubu-perilla', 'cheongyang-zzajang'];
-  const topSignatureRow = topSignatureIds.map((id) => signatureItems.find((item) => item.id === id));
-  const bottomSignatureRow = bottomSignatureIds.map((id) => signatureItems.find((item) => item.id === id));
+  // 대표 메뉴(묵은지 쌈)를 크게 두고, 나머지는 이 순서대로 작게 놓는다.
+  const signatureOrder = ['mugeunji-zzajang', 'maninsan-galbi', 'aged-zzajang', 'chubu-perilla', 'cheongyang-zzajang'];
+  const signatureCards = signatureOrder.map((id) => signatureItems.find((item) => item.id === id));
 
   const renderSignatureCard = (item) => (
     <div key={item.id} className={`signature-card ${item.id === 'chubu-perilla' ? 'signature-card-chubu' : ''} ${item.id === 'mugeunji-zzajang' ? 'signature-card-mugeunji' : ''} ${item.id === 'maninsan-galbi' ? 'signature-card-galbi' : ''}`}>
       <div className="sig-photo-box">
         <img
           src={item.image}
+          loading="lazy"
           alt={item.name}
           style={{
             width: '100%',
@@ -258,10 +190,9 @@ export default function Menu() {
         />
       </div>
       <div className="sig-card-body">
+        {item.id === 'mugeunji-zzajang' && <span className="sig-main-badge">대표 메뉴</span>}
         <h3 className="sig-item-name">{item.name}</h3>
-        <p className="sig-item-subtitle">
-         {item.subTitle}
-        </p>
+        {item.subTitle && <p className="sig-item-subtitle">{item.subTitle}</p>}
         {item.id === 'mugeunji-zzajang' && (
           <div className="mugeunji-mobile-heading">
             <span>개운한 묵은지에 싸 먹는</span>
@@ -272,7 +203,7 @@ export default function Menu() {
           <div className="galbi-mobile-intro">
             <p className="galbi-mobile-heading">돌짜장과 <span>찰떡궁합</span></p>
             <p className="galbi-mobile-description">
-              부드러운 갈비살과 파채, 돌짜장과 함께 즐기는 <strong>매콤한 갈비찜</strong>
+              한돈 인증 돼지갈비와 파채를 함께 먹는 <strong>부드럽고 맵칼한 갈비찜</strong>
             </p>
           </div>
         )}
@@ -288,26 +219,20 @@ export default function Menu() {
       <div className="container">
         <div className="menu-header-row animate-fade-in-up">
           <div className="menu-header-left">
-            <span className="menu-label signature-menu-label">단품 요리</span>
+            <span className="menu-label signature-menu-label">산내돌짜장의 한식 짜장면</span>
             <h2 className="menu-headline signature-intro-headline">
-              가볍게 즐기는{' '}
-              <span className="signature-heading-emphasis">단품 요리</span>
+              뜨거운 돌판에 담아내는{' '}<br className="menu-mobile-break" />
+              <span className="signature-heading-emphasis">한식 돌짜장</span>
             </h2>
           </div>
         </div>
 
         <div className="signature-cards-layout animate-fade-in">
-          <div className="signature-cards-grid signature-cards-grid-second">
-            {topSignatureRow.map(renderSignatureCard)}
-          </div>
-          <div className="signature-cards-grid">
-            {bottomSignatureRow.map(renderSignatureCard)}
-          </div>
+          {signatureCards.map(renderSignatureCard)}
         </div>
 
         <div className="menu-closing-statement text-center animate-fade-in-up">
           <div className="closing-row">
-            <span className="closing-emoji" aria-hidden="true">😊</span>
             <span className="closing-phrase closing-phrase-first">
               <span className="closing-line-plain">입은</span>{' '}
               <span className="closing-line-warm">즐겁게,</span>
@@ -316,50 +241,42 @@ export default function Menu() {
               <span className="closing-line-plain">속은</span>{' '}
               <span className="closing-line-red">편하게</span>
             </span>
-            <span className="closing-emoji closing-emoji-right" aria-hidden="true">😊</span>
           </div>
         </div>
 
         <div id="set-menu" className="set-menu-block">
           <div className="menu-header-row animate-fade-in-up">
             <div className="menu-header-left">
-              <span className="menu-label">색다른 한상 요리</span>
-              <h2 className="menu-headline">
-                함께 오셨다면,<br />
-                <span className="set-menu-heading-emphasis">색다른 한상 요리</span>로 더욱 풍성하게 즐겨보세요.
+              <h2 className="menu-headline set-menu-headline">
+                돌짜장과 <span className="set-menu-heading-emphasis">둥지 갈비찜</span>을 함께
               </h2>
+              <p className="set-menu-sizes">모든 세트에 2인, 3인, 4인이 있습니다.</p>
             </div>
           </div>
 
-          <p className="set-menu-intro">돌짜장과 매콤한 둥지갈비찜을 함께 즐기는 <span className="set-menu-intro-emphasis">색다른 한상 요리</span></p>
-
-          <div className="set-cards-grid animate-fade-in">
-            {setMenuItems.map((set) => (
-              <div key={set.id} className="set-card-item">
-                <div className="set-photo-box">
-                  <img
-                    src={set.image}
-                    alt={set.name}
-                    className={`set-card-img ${
-                      set.id === 'set-cheongyang'
-                        ? 'set-card-img-cheongyang'
-                        : set.id === 'set-aged'
-                        ? 'set-card-img-aged'
-                        : set.id === 'set-chubu'
-                        ? 'set-card-img-chubu'
-                        : set.id === 'set-mugeunji'
-                        ? 'set-card-img-mugeunji'
-                        : ''
-                    }`}
-                    onError={(e) => { e.target.style.display = 'none'; }}
-                  />
-                </div>
-                <div className="set-card-body">
-                  <h3 className="set-item-name" style={set.id === 'set-mugeunji' ? { color: '#000000' } : undefined}>{set.name}</h3>
-                  <p className="set-item-desc">{renderSetDescription(set)}</p>
-                </div>
-              </div>
-            ))}
+          <div className="set-picker animate-fade-in">
+            <img
+              src="/images/set-mugeunji.webp"
+              alt="묵은지 쌈 돌짜장과 만인산 둥지 갈비찜이 함께 나온 세트"
+              width="1200"
+              height="800"
+              loading="lazy"
+              className="set-picker-photo"
+            />
+            <div className="set-picker-body">
+              <h3 className="set-picker-title">돌짜장을 하나 골라 주세요</h3>
+              <ul className="set-choices">
+                {setChoices.map((choice) => (
+                  <li key={choice.id} className="set-choice">
+                    <span className="set-choice-photo">
+                      <img src={choice.image} alt={choice.name} loading="lazy" style={{ objectPosition: choice.imagePosition, transform: `scale(${choice.imageScale})` }} />
+                    </span>
+                    <strong>{choice.name}</strong>
+                    <span className="set-choice-desc">{choice.description}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -379,6 +296,7 @@ export default function Menu() {
                 <div className="side-photo-box">
                   <img
                     src={side.image}
+                    loading="lazy"
                     alt={side.name}
                     className="side-card-img"
                     onError={(e) => { e.target.style.display = 'none'; }}
@@ -399,6 +317,8 @@ export default function Menu() {
             ))}
           </div>
         </div>
+
+        <MenuBoard />
       </div>
 
       <style>{`
@@ -449,7 +369,8 @@ export default function Menu() {
           font-weight: 700;
         }
 
-        .signature-intro-headline { white-space: nowrap; }
+        .signature-intro-headline, .set-menu-headline { white-space: nowrap; }
+        .menu-mobile-break { display: none; }
 
         .menu-guide-text {
           font-size: 14px;
@@ -461,7 +382,7 @@ export default function Menu() {
         /* Signature Cards Grid */
         .signature-cards-layout {
           display: grid;
-          grid-template-columns: repeat(6, minmax(0, 1fr));
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 22px;
           margin-bottom: 75px;
           width: 100%;
@@ -470,20 +391,10 @@ export default function Menu() {
           margin-right: auto;
         }
 
-        .signature-cards-grid {
-          display: contents;
-        }
-
-        .signature-cards-grid .signature-card {
-          grid-column: span 2;
-        }
-
-        .signature-cards-grid-second .signature-card:first-child {
-          grid-column: 2 / span 2;
-        }
-
-        .signature-cards-grid-second .signature-card:last-child {
-          grid-column: 4 / span 2;
+        .signature-cards-layout .signature-card-mugeunji {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: 1.2fr 1fr;
         }
 
         .signature-card, .set-card-item, .side-card-item {
@@ -591,22 +502,6 @@ export default function Menu() {
           object-position: center;
         }
 
-        .set-card-img-cheongyang {
-          object-position: center;
-        }
-
-        .set-card-img-aged {
-          object-position: center;
-        }
-
-        .set-card-img-chubu {
-          object-position: center;
-        }
-
-        .set-card-img-mugeunji {
-          object-position: center;
-        }
-
         .signature-card:hover .sig-card-img-featured {
           opacity: 1;
         }
@@ -637,20 +532,36 @@ export default function Menu() {
         .sig-card-body {
           padding: 24px 20px 22px 20px;
           background-color: var(--brand-card-surface);
+          flex: 1;
           display: flex;
           flex-direction: column;
           text-align: left;
         }
 
+        .signature-card-mugeunji .sig-photo-box { height: 400px; }
+        .signature-card-mugeunji .sig-card-body {
+          justify-content: center;
+          padding: 40px;
+        }
+        .signature-card-mugeunji .sig-item-name { font-size: 30px; }
+        .signature-card-mugeunji .sig-item-subtitle { font-size: 16px; word-break: keep-all; }
+        .signature-card-mugeunji .sig-item-desc { font-size: 16px; }
+
+        .sig-main-badge {
+          align-self: flex-start;
+          margin-bottom: 14px;
+          padding: 5px 13px;
+          border-radius: 20px;
+          background: var(--brand-card-accent);
+          color: #ffffff;
+          font-size: 14px;
+          font-weight: 700;
+          line-height: 1.4;
+        }
+
         .signature-description-mobile { display: none; }
-        .set-description-mobile { display: none; }
         .galbi-mobile-intro { display: none; }
         .mugeunji-mobile-heading { display: none; }
-
-        .signature-card-chubu .sig-card-body {
-          flex: 1;
-          background-color: var(--brand-card-surface);
-        }
 
         .set-card-body {
           padding: 24px 20px 22px 20px;
@@ -695,6 +606,7 @@ export default function Menu() {
           line-height: 1.6;
           margin-bottom: 0;
           letter-spacing: -0.2px;
+          word-break: keep-all;
         }
 
         .galbi-desktop-description .signature-desc-emphasis { font-weight: 700; }
@@ -709,6 +621,7 @@ export default function Menu() {
         }
 
         .set-desc-emphasis {
+          display: block;
           color: var(--brand-card-body);
           font-weight: 600;
         }
@@ -763,19 +676,6 @@ export default function Menu() {
           white-space: nowrap;
         }
 
-        .closing-emoji {
-          flex: 0 0 auto;
-          margin-right: clamp(6px, 2vw, 8px);
-          font-size: clamp(24px, calc(2.5vw + 15px), 32px);
-          line-height: 1;
-          color: #6B5143;
-        }
-
-        .closing-emoji-right {
-          margin-right: 0;
-          margin-left: clamp(6px, 2vw, 8px);
-        }
-
         .closing-phrase {
           flex: 0 0 auto;
           font-size: clamp(22px, calc(2.5vw + 13px), 34px);
@@ -791,24 +691,19 @@ export default function Menu() {
         .closing-line-red { color: #9B3A2E; font-weight: 700; }
 
         /* Set & Side Menu Blocks */
+        .set-menu-sizes {
+          margin: 12px 0 0;
+          color: var(--brand-card-body);
+          font-size: 20px;
+          font-weight: 600;
+          line-height: 1.5;
+        }
+
         .set-menu-block {
           padding-top: 20px;
           margin-bottom: 85px;
           border-top: 1px dashed var(--brand-section-divider);
         }
-
-        .set-menu-intro {
-          margin: -28px 0 28px;
-          color: var(--brand-card-body);
-          font-family: inherit;
-          font-size: clamp(17.5px, calc(1.4vw + 12.46px), 20px);
-          font-weight: 400;
-          line-height: 1.6;
-          text-align: center;
-          word-break: keep-all;
-        }
-
-        .set-menu-intro-emphasis { font-weight: 600; }
 
         .side-menu-block {
           padding-top: 20px;
@@ -821,24 +716,31 @@ export default function Menu() {
           gap: 24px;
         }
 
+        .set-picker {
+          display: grid;
+          grid-template-columns: 1.4fr 1fr;
+          overflow: hidden;
+          border: 1px solid var(--brand-card-border);
+          border-radius: 22px;
+          background: var(--brand-card-surface);
+          box-shadow: var(--brand-card-shadow);
+        }
+        .set-picker-photo { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+        .set-picker-body { padding: 30px; }
+        .set-picker-title { margin: 0 0 18px; color: var(--brand-card-title); font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+        .set-choices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+        .set-choice { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-content: center; column-gap: 16px; }
+        .set-choice-photo { display: block; grid-row: 1 / span 2; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; }
+        .set-choice-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+        .set-choice strong { align-self: end; color: var(--brand-card-title); font-size: 16px; line-height: 1.35; letter-spacing: -0.4px; word-break: keep-all; }
+        .set-choice-desc { text-wrap: balance; margin-top: 4px; color: var(--brand-card-body); font-size: 14px; line-height: 1.5; word-break: keep-all; }
+
         @media (max-width: 1024px) {
           .menu-headline {
             font-size: 38px;
           }
-          .signature-cards-grid {
-            display: contents;
-          }
           .signature-cards-layout {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-          }
-          .signature-cards-grid .signature-card {
-            grid-column: span 2;
-          }
-          .signature-cards-grid-second .signature-card:first-child {
-            grid-column: 1 / span 2;
-          }
-          .signature-cards-grid-second .signature-card:last-child {
-            grid-column: 3 / span 2;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
           }
           .set-cards-grid, .side-cards-grid {
             grid-template-columns: 1fr;
@@ -853,17 +755,6 @@ export default function Menu() {
           }
           .menu-headline {
             font-size: 30px;
-          }
-          .signature-cards-grid {
-            display: contents;
-          }
-          .signature-cards-layout {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-          .signature-cards-grid .signature-card,
-          .signature-cards-grid-second .signature-card:first-child,
-          .signature-cards-grid-second .signature-card:last-child {
-            grid-column: 1 / span 2;
           }
         }
 
@@ -928,20 +819,6 @@ export default function Menu() {
             padding-top: 22px;
             margin-bottom: 32px;
           }
-          .set-menu-block .menu-header-left,
-          .set-menu-block .set-menu-intro {
-            width: 87%;
-            max-width: 560px;
-            margin-left: auto;
-            margin-right: auto;
-            box-sizing: border-box;
-            text-align: left;
-          }
-          .set-menu-intro {
-            margin-top: -8px;
-            margin-bottom: 24px;
-            padding: 0;
-          }
           .side-menu-block { padding-top: 22px; }
 
           .side-pancake-subtitle {
@@ -975,12 +852,6 @@ export default function Menu() {
             margin-bottom: 12px;
           }
 
-          .set-menu-block .menu-label {
-            color: var(--brand-card-accent);
-            font-size: 20px;
-            font-weight: 600;
-          }
-
           .signature-menu-label {
             color: var(--brand-card-accent);
             font-size: 20px;
@@ -1009,22 +880,16 @@ export default function Menu() {
             text-align: center;
           }
 
-          .signature-intro-headline { font-size: clamp(18px, 7vw, 28px); }
+          .signature-intro-headline, .set-menu-headline { font-size: clamp(18px, 7vw, 28px); }
+          .set-menu-sizes { margin-top: 8px; font-size: 17px; }
+          .menu-mobile-break { display: initial; }
 
           .signature-heading-emphasis { color: #9B3A2E; }
           .set-menu-heading-emphasis { color: #9B3A2E; }
           .side-menu-heading-emphasis { color: #9B3A2E; }
 
-          .signature-cards-layout {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 20px;
-          }
-
-          .signature-cards-grid .signature-card,
-          .signature-cards-grid-second .signature-card:first-child,
-          .signature-cards-grid-second .signature-card:last-child {
-            grid-column: 1;
-          }
+          .signature-cards-layout { gap: 12px; }
+          .signature-cards-layout .signature-card-mugeunji { display: flex; }
 
           .sig-photo-box {
             height: auto;
@@ -1065,11 +930,32 @@ export default function Menu() {
             overflow-wrap: normal;
           }
 
+          .signature-card-mugeunji .sig-photo-box { height: auto; aspect-ratio: 5 / 4; }
+          .signature-card-mugeunji .sig-card-body { padding: 20px; }
+          .signature-card-mugeunji .sig-item-desc { font-size: 15px; }
+          .mugeunji-mobile-heading strong { font-size: 24px; }
+          .sig-main-badge { margin-bottom: 10px; }
+
+          .signature-card:not(.signature-card-mugeunji) .sig-photo-box { aspect-ratio: 1 / 1; }
+          .signature-card:not(.signature-card-mugeunji) .sig-card-body { padding: 14px 13px 16px; }
+          .signature-card:not(.signature-card-mugeunji) .sig-item-name { font-size: 16.5px; line-height: 1.35; }
+          .signature-card:not(.signature-card-mugeunji) .sig-item-subtitle,
+          .signature-card-galbi .galbi-mobile-heading { margin-bottom: 6px; font-size: 13.5px; }
+          .signature-card:not(.signature-card-mugeunji) .sig-item-desc,
+          .signature-card-galbi .galbi-mobile-description { margin-bottom: 0; font-size: 14px; line-height: 1.55; }
+
+          .set-picker { display: block; }
+          .set-picker-photo { height: auto; aspect-ratio: 3 / 2; }
+          .set-picker-body { padding: 20px 16px 22px; }
+          .set-picker-title { margin-bottom: 14px; font-size: 20px; }
+          .set-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+          .set-choice { display: flex; flex-direction: column; }
+          .set-choice-photo { margin-bottom: 10px; }
+          .set-choice strong { align-self: auto; }
+
           .signature-description-desktop { display: none; }
           .signature-description-mobile { display: inline; }
           .signature-desc-emphasis { font-weight: 700; }
-          .set-description-desktop { display: none; }
-          .set-description-mobile { display: inline; }
           .side-desc-emphasis { font-weight: 700; }
           .side-cabbage-desc {
             font-size: clamp(13px, calc(5vw - 3px), 15px);
@@ -1110,19 +996,6 @@ export default function Menu() {
           }
         }
 
-        @media (max-width: 340px) {
-          .closing-row { padding-inline: 0; }
-          .closing-emoji {
-            margin-right: 4px;
-            font-size: 20px;
-          }
-          .closing-emoji-right {
-            margin-right: 0;
-            margin-left: 4px;
-          }
-          .closing-phrase { font-size: 20px; }
-          .closing-phrase-second { margin-left: 4px; }
-        }
       `}</style>
     </section>
   );

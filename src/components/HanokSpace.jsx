@@ -3,17 +3,15 @@ import React from 'react';
 export default function HanokSpace() {
   return (
     <section className="hanok-space-section" aria-labelledby="hanok-space-title">
-      <div className="hanok-space-image-wrap">
+      <div className="hanok-space-content">
         <img
-            src="/전통 한옥 식당과 푸른 산 풍경.png"
+          src="/images/hanok.webp"
+          loading="lazy"
           alt="푸른 산을 배경으로 한 산내돌짜장 한옥 매장 전경"
           className="hanok-space-image"
         />
-        <div className="hanok-space-overlay">
-          <div className="hanok-space-copy">
-            <h2 id="hanok-space-title">한옥에서 즐기는 산내돌짜장</h2>
-            <p>자연과 한옥의 여유 속에서 속이 편한 짜장을 즐겨보세요.</p>
-          </div>
+        <div className="hanok-space-copy">
+          <h2 id="hanok-space-title">한옥에서 즐기는 한식 돌짜장</h2>
         </div>
       </div>
 
@@ -23,53 +21,44 @@ export default function HanokSpace() {
           padding: 0 0 100px;
         }
 
-        .hanok-space-image-wrap {
+        .hanok-space-content {
           position: relative;
           width: calc(100% - 48px);
           max-width: 1152px;
           margin: 0 auto;
-          height: 460px;
-          overflow: hidden;
-          background-color: #2b1e16;
         }
 
         .hanok-space-image {
           display: block;
           width: 100%;
-          height: 100%;
+          height: auto;
+          aspect-ratio: 9 / 5;
           object-fit: cover;
-          object-position: 58% center;
+          object-position: 50% 46%;
         }
 
-        .hanok-space-overlay {
+        /* 화단 끝선 아래의 앞마당만 어둡게 하고, 건물과 하늘의 밝기는 그대로 둔다. */
+        .hanok-space-copy {
           position: absolute;
           inset: 0;
-          display: flex;
-          align-items: flex-end;
-          padding: 72px max(24px, calc((100% - 1200px) / 2 + 24px));
-          background: linear-gradient(to top, rgba(25, 18, 14, 0.78), rgba(25, 18, 14, 0.12) 58%, transparent 78%);
+          background: linear-gradient(to bottom, transparent 68%, rgba(25, 18, 14, 0.64) 83%, rgba(25, 18, 14, 0.8));
+          text-align: center;
         }
 
-        .hanok-space-copy {
-          color: #ffffff;
-        }
-
+        /* 화단 끝선과 사진 아래 끝선의 가운데. 사진 비율이 고정이라 어느 화면에서나 같은 자리에 온다. */
         .hanok-space-copy h2 {
-          margin: 0 0 12px;
-          color: #ffffff;
-          font-size: clamp(32px, 4vw, 52px);
-          font-weight: 900;
-          line-height: 1.25;
-          letter-spacing: -1.2px;
-          word-break: keep-all;
-        }
-
-        .hanok-space-copy p {
+          position: absolute;
+          top: 90%;
+          left: 0;
+          right: 0;
+          transform: translateY(-50%);
           margin: 0;
-          color: rgba(255, 255, 255, 0.9);
-          font-size: 17px;
-          line-height: 1.6;
-          letter-spacing: -0.3px;
+          color: #ffffff;
+          font-size: min(4.2vw, 48px);
+          font-weight: 800;
+          line-height: 1.35;
+          letter-spacing: -0.8px;
+          text-shadow: 0 1px 6px rgba(25, 18, 14, 0.55);
           word-break: keep-all;
         }
 
@@ -78,33 +67,19 @@ export default function HanokSpace() {
             padding-bottom: 60px;
           }
 
-          .hanok-space-image-wrap {
+          .hanok-space-content {
             width: calc(100% - 40px);
-            height: clamp(280px, 72vw, 380px);
           }
 
           .hanok-space-image {
-            object-position: 61% center;
-          }
-
-          .hanok-space-overlay {
-            padding: 32px 16px;
-            background: linear-gradient(to top, rgba(25, 18, 14, 0.82), rgba(25, 18, 14, 0.08) 68%, transparent 86%);
+            aspect-ratio: 1.45;
+            object-position: 50% 0;
           }
 
           .hanok-space-copy h2 {
-            margin-bottom: 16px;
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.35;
-            letter-spacing: 0;
-          }
-
-          .hanok-space-copy p {
-            font-size: 16px;
-            font-weight: 400;
-            line-height: 1.65;
-            letter-spacing: 0;
+            top: 88.6%;
+            font-size: min(6.6vw, 44px);
+            letter-spacing: -0.3px;
           }
         }
       `}</style>

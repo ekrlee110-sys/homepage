@@ -4,43 +4,44 @@ export default function WhySannae() {
   const reasons = [
     {
       id: 1,
-      image: '/20220901_123551.jpg',
+      image: '/images/why-family.webp',
       imageAlt: '산내돌짜장 카운터 앞에서 함께 엄지를 든 할아버지와 손녀',
       imagePosition: 'center 30%',
       title: '한옥에서 즐기는 가족 외식',
-      desc: '부모님과 아이가 함께하기 좋은 공간.'
+      desc: '부모님과 아이가 함께 오기 좋습니다. 유아의자도 있습니다.'
     },
     {
       id: 2,
-      image: '/brand_story_main.jpg.jpg',
-      imageAlt: '음식을 준비하는 주방 이미지',
-      imagePosition: 'center',
-      title: '정성껏 준비하는 한 끼',
-      desc: '불 앞에서 차근차근 준비한 음식을 내어드립니다.'
+      image: '/images/why-mugeunji-full.webp',
+      imageAlt: '짜장면과 버섯, 파채를 묵은지로 감싸 젓가락으로 든 모습',
+      imagePosition: 'center 72%',
+      tallPhoto: true,
+      title: '비벼 먹고, 싸 먹는 돌짜장',
+      desc: '맛을 따라 하기보다 맛있게 먹는 방법을 만듭니다. 짜장면을 맵칼한 갈비 양념에 비빈 뒤, 갈빗살과 파채를 올려 개운한 묵은지에 말아 드십니다.'
     },
     {
       id: 3,
-      image: '/sannae-parking-lot.jpg.jpg',
+      image: '/images/why-parking.webp',
       imageAlt: '산내돌짜장 한옥 매장 앞 넓은 주차 공간',
       imagePosition: 'center 55%',
-      title: '넓은 주차 공간',
-      desc: '주차 걱정 없이 편하게 방문할 수 있습니다.'
+      title: '넓은 주차장, 주차 무료',
+      desc: '주차 걱정 없이 편하게 오실 수 있습니다.'
     },
     {
       id: 4,
-      image: '/nearby-trip.png.png',
-      imageAlt: '산내의 한옥과 산 풍경 이미지',
+      image: '/images/why-nearby.webp',
+      imageAlt: '상소동 산림욕장 돌탑과 만인산 자연휴양림 연못 이미지',
       imagePosition: 'center center',
       title: '대전 동구 8경과 함께',
-      desc: '상소동 산림욕장·만인산 자연휴양림으로 이어지는 대전 근교 나들이길.'
+      desc: '상소동 산림욕장과 만인산 자연휴양림이 차로 약 5분 거리입니다.'
     }
   ];
 
   const reasonDescriptionEmphasis = {
     1: '부모님과 아이가 함께',
-    2: '차근차근 준비한 음식',
-    3: '편하게 방문',
-    4: '상소동 산림욕장·만인산 자연휴양림'
+    2: '맛있게 먹는 방법',
+    3: '편하게 오실 수',
+    4: '차로 약 5분'
   };
 
   const renderReasonDescription = (item) => {
@@ -63,7 +64,7 @@ export default function WhySannae() {
         {/* Header Row */}
         <div className="why-header-row animate-fade-in-up">
           <div className="why-header-left">
-            <span className="why-label">산내를 찾는 이유</span>
+            <span className="why-label">산내돌짜장 나들이</span>
             <h2 className="why-headline">
               한 끼를 위해<br />
               일부러 찾아오는 이유
@@ -78,7 +79,7 @@ export default function WhySannae() {
         <div className="why-cards-grid animate-fade-in">
           {reasons.map((item) => (
             <div key={item.id} className="why-card">
-              <div className="why-photo-box">
+              <div className={item.tallPhoto ? 'why-photo-box why-photo-tall' : 'why-photo-box'}>
                 <img src={item.image} alt={item.imageAlt} style={{ objectPosition: item.imagePosition }} loading="lazy" />
               </div>
 
@@ -188,6 +189,7 @@ export default function WhySannae() {
         }
 
         .why-item-desc {
+          word-break: keep-all;
           font-size: 13.5px;
           color: var(--brand-card-body);
           line-height: 1.55;
@@ -240,6 +242,9 @@ export default function WhySannae() {
           .why-photo-box {
             height: auto;
             aspect-ratio: 16 / 10;
+          }
+          .why-photo-tall {
+            aspect-ratio: 1 / 1;
           }
           .why-card-body {
             padding: 20px;

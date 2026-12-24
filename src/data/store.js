@@ -1,0 +1,93 @@
+// 매장 정보와 손님 질문의 원본. 화면(FAQ·오시는 길)과 구조화 데이터가 함께 사용한다.
+export const SITE_URL = 'https://homepage-mu-fawn-13.vercel.app';
+
+export const NAVER_PLACE_URL = 'https://map.naver.com/p/entry/place/1247811128';
+
+export const store = {
+  name: '산내돌짜장 대전본점',
+  phone: '042-282-0457',
+  address: '대전광역시 동구 산내로 457',
+  intro: '산내돌짜장은 대전 동구 산내로에 있는 한식 짜장면 전문점으로, 돌판에 낸 짜장면을 묵은지 찜에 싸 먹습니다.',
+};
+
+export const faqs = [
+  {
+    q: '산내돌짜장은 어디에 있나요?',
+    a: '산내돌짜장은 대전광역시 동구 산내로 457(하소동)에 있습니다. 대전역에서 차로 20분대, 상소동 산림욕장과 만인산 자연휴양림에서 각각 차로 약 5분 거리입니다.',
+  },
+  {
+    q: '영업시간과 휴무일은 언제인가요?',
+    a: '산내돌짜장은 화~금 11시 30분, 토·일 11시에 열고 20시에 닫습니다. 브레이크타임은 주말을 포함해 15시 30분~16시 30분이고, 라스트오더는 19시 20분입니다. 매주 월요일에 쉬며, 월요일이 공휴일이면 정상영업합니다.',
+  },
+  {
+    q: '3명, 4명이 가면 돌판이 몇 개 나오나요?',
+    a: '산내돌짜장은 3인, 4인 세트도 돌짜장이 돌판 하나에 나오고, 인원에 맞춰 양이 늘어납니다. 한 테이블에 한 판씩 조리해 뜨거운 돌판 그대로 내어 드립니다. 갈비찜이 함께 나오는 세트는 모두 2인, 3인, 4인이 있습니다.',
+  },
+  {
+    q: '묵은지 쌈 돌짜장 세트는 어떻게 먹나요?',
+    a: '덜어 놓은 짜장면을 맵칼한 갈비 양념과 먼저 잘 섞은 뒤, 묵은지에 갈빗살, 파채와 함께 올려 돌돌 말아 드시면 됩니다. 묵은지는 국내산 배추로 담가 6개월 이상 저온 숙성한 것을 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
+  },
+  {
+    q: '짜장에 고기가 들어가나요?',
+    a: '산내돌짜장의 짜장에는 고기가 들어가지 않습니다. 해물과 야채를 식물성 기름에 볶습니다. 갈비찜에는 한돈 인증 돼지갈비를 씁니다.',
+  },
+  {
+    q: '192시간 숙성은 무엇을 숙성한다는 뜻인가요?',
+    a: '완성한 짜장 소스를 낮은 온도에서 192시간, 곧 8일 동안 숙성한다는 뜻입니다. 소스에는 상황버섯을 9시간 달인 육수를 씁니다.',
+  },
+  {
+    q: '주차할 수 있나요?',
+    a: '네, 산내돌짜장은 주차가 무료입니다.',
+  },
+  {
+    q: '예약할 수 있나요?',
+    a: `단체는 전화(${store.phone})로 예약 문의를 받습니다. 예약 시간은 평일 11시 30분, 주말 11시, 그리고 평일과 주말 모두 오후 4시 30분입니다. 단체가 아니면 시간 지정 예약 없이 캐치테이블 웨이팅을 이용해 주세요.`,
+  },
+  {
+    q: '아이와 함께 가도 되나요?',
+    a: '네, 산내돌짜장에는 유아의자가 있습니다. 인원이 많으면 전화로 문의해 주세요.',
+  },
+  {
+    q: '식사 전후에 들를 만한 곳이 있나요?',
+    a: '만인산 자연휴양림, 상소동 산림욕장, 상소오토캠핑장이 산내돌짜장에서 각각 차로 약 5분 거리입니다. 금산 추부면의 하늘물빛정원은 차로 약 15분 걸립니다.',
+  },
+  {
+    q: '산내돌짜장면과 산내돌짜장은 같은 곳인가요?',
+    a: "네, 대전 동구 산내로 457에 있는 같은 가게입니다. 관광 안내 사이트에는 '산내돌짜장면 대전본점'으로 나오기도 합니다.",
+  },
+];
+
+const weekdays = ['Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const weekend = ['Saturday', 'Sunday'];
+const hours = (dayOfWeek, opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes });
+
+export const restaurantJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': `${SITE_URL}/#restaurant`,
+  name: store.name,
+  alternateName: ['산내돌짜장', '산내돌짜장면 대전본점'],
+  description: store.intro,
+  url: `${SITE_URL}/`,
+  image: [`${SITE_URL}/images/og-sannaedol.jpg`],
+  telephone: `+82-${store.phone.replace(/^0/, '')}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '산내로 457',
+    addressLocality: '동구',
+    addressRegion: '대전광역시',
+    addressCountry: 'KR',
+  },
+  servesCuisine: ['한식', '짜장면'],
+  menu: `${SITE_URL}/#menu`,
+  openingHoursSpecification: [
+    hours(weekdays, '11:30', '15:30'),
+    hours(weekend, '11:00', '15:30'),
+    hours([...weekdays, ...weekend], '16:30', '20:00'),
+  ],
+  sameAs: [
+    NAVER_PLACE_URL,
+    'https://blog.naver.com/sannaedol_zzajang',
+    'https://www.instagram.com/sannaedol_zzajang/',
+  ],
+};

@@ -1,15 +1,8 @@
 import React from 'react';
 import { MapPin } from 'lucide-react';
-import mugeunjiImage from '../pages/ChatGPT Image 2026년 9월 7일 오후 08_41_13 (3).png';
+import { NAVER_PLACE_URL, store } from '../data/store';
 
 export default function Hero() {
-  const scrollToMenu = () => {
-    const element = document.getElementById('menu');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section className="hero-draft-section">
       <div className="hero-draft-container container">
@@ -26,18 +19,20 @@ export default function Hero() {
               8일 밤낮, 192시간의 정성을 짜장에 담았습니다.
             </span>
             <span className="hero-narrative-mobile">
-              한식대가의 경험과 192시간 숙성<br />
-              <strong>속이 편한 짜장</strong>을 위한 정성입니다
+              <strong>한식대가의 경험</strong>으로 만든 짜장 소스를<br />
+              192시간 저온 숙성합니다
             </span>
           </p>
 
+          <p className="hero-store-intro">{store.intro}</p>
+
           {/* CTA Buttons */}
           <div className="hero-cta-buttons">
-            <button onClick={scrollToMenu} className="hero-btn-dark">
+            <a href="#menu" className="hero-btn-dark">
               대표 메뉴 보기
-            </button>
+            </a>
             <a 
-              href="https://map.naver.com/p/search/%EC%82%B0%EB%82%B4%EB%8F%8C%EC%A7%9C%EC%9E%A5" 
+              href={NAVER_PLACE_URL}
               target="_blank" 
               rel="noopener noreferrer" 
               className="hero-btn-outline"
@@ -53,8 +48,11 @@ export default function Hero() {
           <div className="main-photo-card">
             <div className="photo-image-container">
               <img 
-                src={mugeunjiImage}
-                alt="지글지글 끓는 산내돌짜장과 365 묵은지 쌈 대표 음식 사진" 
+                src="/images/menu-mugeunji.webp"
+                alt="돌판에 담긴 산내돌짜장과 개운한 묵은지 찜"
+                width="1200"
+                height="1200"
+                fetchPriority="high"
                 className="main-food-img"
                 style={{ objectPosition: 'center 51%' }}
               />
@@ -108,6 +106,17 @@ export default function Hero() {
           color: #55443b;
           margin-bottom: 32px;
           letter-spacing: -0.3px;
+        }
+
+        .hero-store-intro {
+          max-width: 460px;
+          margin: -12px 0 28px;
+          text-wrap: balance;
+          color: #66554b;
+          font-size: 14px;
+          line-height: 1.65;
+          letter-spacing: -0.3px;
+          word-break: keep-all;
         }
 
         .hero-narrative-mobile { display: none; }
@@ -202,7 +211,7 @@ export default function Hero() {
         }
 
         .hero-headline { animation: heroReveal 0.7s ease-out 0.18s both; }
-        .hero-narrative { animation: heroReveal 0.7s ease-out 0.35s both; }
+        .hero-narrative, .hero-store-intro { animation: heroReveal 0.7s ease-out 0.35s both; }
         .hero-cta-buttons { animation: heroReveal 0.7s ease-out 0.5s both; }
         .hero-right-visual { animation: heroReveal 0.8s ease-out 0.25s both; }
 
@@ -221,7 +230,7 @@ export default function Hero() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero-headline, .hero-narrative,
+          .hero-headline, .hero-narrative, .hero-store-intro,
           .hero-cta-buttons, .hero-right-visual { animation: none; }
         }
 

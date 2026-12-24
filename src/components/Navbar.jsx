@@ -1,13 +1,41 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MapPin, UserCheck, LogOut } from 'lucide-react';
+import { MapPin, Menu as MenuIcon, UserCheck, LogOut, X } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { NAVER_PLACE_URL } from '../data/store';
 import logoImg from '../assets/logo.png';
+
+// 휴대폰에서 아래로 내렸을 때의 얇은 상단 줄 높이. 아래 CSS와 함께 쓴다.
+const COMPACT_HEADER_HEIGHT = 54;
 
 export default function Navbar({ onOpenAuth }) {
   const location = useLocation();
   const isAdmin = location.pathname.startsWith('/admin');
   const [user, setUser] = useState(null);
+  const [compact, setCompact] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // 접히는 지점과 펴지는 지점을 다르게 두어 경계에서 깜빡이지 않게 한다.
+  useEffect(() => {
+    const onScroll = () => setCompact((current) => window.scrollY > (current ? 40 : 120));
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // 펼친 메뉴는 다시 내려 읽기 시작하거나 Esc를 누르면 닫힌다.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const openedAt = window.scrollY;
+    const onScroll = () => { if (Math.abs(window.scrollY - openedAt) > 60) setMenuOpen(false); };
+    const onKeyDown = (event) => { if (event.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     // Check current session
@@ -33,25 +61,37 @@ export default function Navbar({ onOpenAuth }) {
   // Do not show user navbar in admin pages
   if (isAdmin) return null;
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (event, id) => {
     const element = document.getElementById(id);
     if (element) {
+      event.preventDefault();
+      setMenuOpen(false);
       const header = document.querySelector('.navbar-container');
-      const top = element.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 75) - 16;
+      const headerHeight = window.matchMedia('(max-width: 860px)').matches ? COMPACT_HEADER_HEIGHT : (header?.offsetHeight || 75);
+      const top = element.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
       window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    } else {
-      window.location.href = `/#${id}`;
     }
   };
 
   return (
-    <nav className="navbar-container glass-panel" aria-label="주요 메뉴">
+    <nav className={`navbar-container glass-panel ${compact ? 'nav-compact' : ''} ${menuOpen ? 'nav-menu-open' : ''}`} aria-label="주요 메뉴">
       <div className="navbar-content container">
         <Link to="/" className="nav-logo">
-          <img src={logoImg} alt="산내돌짜장 로고" className="logo-img" />
+          <img src={logoImg} alt="산내돌짜장 로고" className="logo-img" width="320" height="320" />
         </Link>
 
-        <span className="nav-brand-copy">대한민국 최초 <strong>韓食</strong> 짜장면</span>
+        <span className="nav-brand-copy">대한민국 최초 <strong>한식</strong> 짜장면</span>
+
+        <button
+          type="button"
+          className="nav-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-shortcuts"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={20} aria-hidden="true" /> : <MenuIcon size={20} aria-hidden="true" />}
+          <span>{menuOpen ? '닫기' : '메뉴'}</span>
+        </button>
 
         <div className="nav-actions">
           {user ? (
@@ -70,7 +110,7 @@ export default function Navbar({ onOpenAuth }) {
           )}
 
           <a
-            href="https://map.naver.com/p/search/%EC%82%B0%EB%82%B4%EB%8F%8C%EC%A7%9C%EC%9E%A5"
+            href={NAVER_PLACE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="nav-map-btn"
@@ -83,26 +123,27 @@ export default function Navbar({ onOpenAuth }) {
 
       <div className="nav-links-row">
         <div className="nav-links">
-          <button onClick={() => scrollToSection('story')} className="nav-link-btn">브랜드 이야기</button>
-          <button onClick={() => scrollToSection('philosophy')} className="nav-link-btn">산내돌짜장의 고집 5가지</button>
-          <button onClick={() => scrollToSection('menu')} className="nav-link-btn">대표 메뉴</button>
-          <button onClick={() => scrollToSection('set-menu')} className="nav-link-btn">세트 메뉴</button>
-          <button onClick={() => scrollToSection('trust')} className="nav-link-btn">인증과 신뢰</button>
-          <button onClick={() => scrollToSection('social')} className="nav-link-btn">영상·소식</button>
-          <button onClick={() => scrollToSection('reservation')} className="nav-link-btn">오시는 길</button>
+          <a href="#story" onClick={(event) => scrollToSection(event, 'story')} className="nav-link-btn">브랜드 이야기</a>
+          <a href="#philosophy" onClick={(event) => scrollToSection(event, 'philosophy')} className="nav-link-btn">산내돌짜장의 다른 5가지</a>
+          <a href="#menu" onClick={(event) => scrollToSection(event, 'menu')} className="nav-link-btn">대표 메뉴</a>
+          <a href="#set-menu" onClick={(event) => scrollToSection(event, 'set-menu')} className="nav-link-btn">세트 메뉴</a>
+          <a href="#trust" onClick={(event) => scrollToSection(event, 'trust')} className="nav-link-btn">인증과 신뢰</a>
+          <a href="#social" onClick={(event) => scrollToSection(event, 'social')} className="nav-link-btn">영상·소식</a>
+          <a href="#faq" onClick={(event) => scrollToSection(event, 'faq')} className="nav-link-btn">자주 묻는 질문</a>
+          <a href="#reservation" onClick={(event) => scrollToSection(event, 'reservation')} className="nav-link-btn">오시는 길</a>
         </div>
       </div>
 
-      <div className="mobile-shortcuts container" aria-label="내용 바로가기">
+      <div id="mobile-shortcuts" className="mobile-shortcuts container" aria-label="내용 바로가기">
         {[
           ['story', '브랜드 이야기'],
           ['menu', '대표 메뉴'],
-          ['philosophy', '192시간 숙성과학'],
+          ['philosophy', '다른 5가지'],
           ['trust', '인증·방송'],
           ['trust-sharing', '나눔·후원'],
           ['reservation', '매장 안내'],
         ].map(([id, label]) => (
-          <button type="button" key={id} onClick={() => scrollToSection(id)}>{label}</button>
+          <a href={`#${id}`} key={id} onClick={(event) => scrollToSection(event, id)}>{label}</a>
         ))}
       </div>
 
@@ -144,7 +185,7 @@ export default function Navbar({ onOpenAuth }) {
           top: 50%;
           transform: translate(-50%, -50%);
           color: #3b2c25;
-          font-size: clamp(38px, 6.95vw, 100px);
+          font-size: clamp(38px, calc((100vw - 420px) / 10.9), 100px);
           font-weight: 800;
           line-height: 1;
           white-space: nowrap;
@@ -185,6 +226,7 @@ export default function Navbar({ onOpenAuth }) {
           background: none;
           border: none;
           font-size: 14.5px;
+          line-height: normal;
           font-weight: 600;
           color: #3b2c25;
           cursor: pointer;
@@ -292,7 +334,7 @@ export default function Navbar({ onOpenAuth }) {
           color: #1f1916;
         }
 
-        .mobile-shortcuts { display: none; }
+        .mobile-shortcuts, .nav-menu-toggle { display: none; }
 
         .home-page [id] { scroll-margin-top: 174px !important; }
 
@@ -340,7 +382,12 @@ export default function Navbar({ onOpenAuth }) {
             padding-top: 8px;
             padding-bottom: 8px;
           }
-          .mobile-shortcuts button {
+          .mobile-shortcuts a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.2;
             min-height: 44px;
             min-width: 0;
             padding: 6px 3px;
@@ -354,17 +401,38 @@ export default function Navbar({ onOpenAuth }) {
             letter-spacing: -0.5px;
             cursor: pointer;
           }
-          .mobile-shortcuts button:hover,
-          .mobile-shortcuts button:focus-visible {
+          .mobile-shortcuts a:hover,
+          .mobile-shortcuts a:focus-visible {
             background: #efe2d3;
             border-color: #a24b33;
           }
-          .home-page [id] { scroll-margin-top: 236px !important; }
+          .home-page [id] { scroll-margin-top: 70px !important; }
+
+          .nav-compact .navbar-content {
+            display: flex;
+            height: 53px;
+            padding-top: 0;
+            padding-bottom: 0;
+          }
+          .nav-compact .nav-brand-copy { display: none; }
+          .nav-compact .nav-menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 0 4px 0 14px;
+            border: 0;
+            background: none;
+            color: #3b2c25;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+          }
+          .nav-compact:not(.nav-menu-open) .mobile-shortcuts { display: none; }
+          .nav-compact .mobile-shortcuts { padding-top: 0; }
         }
 
-        @media (min-width: 861px) and (max-width: 1000px) {
-          .nav-brand-copy { font-size: clamp(34px, 6vw, 62px); }
-        }
 
         @media (max-width: 360px) {
           .nav-brand-copy { font-size: clamp(17px, 5.6vw, 20px); }

@@ -2,11 +2,15 @@ import React from 'react';
 
 export default function BrandPhilosophy() {
   return (
-    <section className="brand-philosophy-section" aria-label="산내돌짜장의 브랜드 철학">
+    <section className="brand-philosophy-section" aria-labelledby="brand-philosophy-title">
       <div className="brand-philosophy-content container">
+        <h2 id="brand-philosophy-title" className="brand-philosophy-label">산내돌짜장의 철학</h2>
        <img
-  src="/brand-frame.png"
-  alt="천시일도·명전만리"
+  src="/images/brand-frame.webp"
+  width="1800"
+  height="600"
+  loading="lazy"
+  alt="천시일도 명전만리를 붓글씨로 쓴 액자"
   style={{
     display: 'block',
     width: '100%',
@@ -15,10 +19,10 @@ export default function BrandPhilosophy() {
     margin: '0 auto 16px',
   }}
 />
-        <p className="brand-philosophy-korean">천시일도 · 명전만리</p>
+        <p className="brand-philosophy-korean">천시일도 명전만리</p>
         <p className="brand-philosophy-meaning">
-          시간을 들여 한 길을 만들면,<br />
-          그 이름은 멀리 전해진다.
+          오랜 시간 한 길을 걸으면,{' '}<br className="brand-philosophy-break" />그 이름은 멀리 전해진다.<br />
+          192시간을 기다려{' '}<br className="brand-philosophy-break" />짜장 소스를 만드는 이유입니다.
         </p>
       </div>
 
@@ -48,11 +52,22 @@ export default function BrandPhilosophy() {
           white-space: nowrap;
         }
 
-        .brand-philosophy-korean {
-          margin: 4px 0 14px;
-          color: #806b5c;
+        .brand-philosophy-label {
+          margin: 0 0 14px;
+          color: #a24b33;
           font-size: 15px;
-          font-weight: 600;
+          font-weight: 700;
+          line-height: 1.4;
+          letter-spacing: 0;
+        }
+
+        .brand-philosophy-break { display: none; }
+
+        .brand-philosophy-korean {
+          margin: 4px 0 10px;
+          color: #3b2c25;
+          font-size: 20px;
+          font-weight: 700;
           letter-spacing: 0.02em;
         }
 
@@ -79,10 +94,12 @@ export default function BrandPhilosophy() {
             margin: 4px 0 8px;
             color: #3b2c25;
             font-size: 20px;
-            font-weight: 600;
+            font-weight: 700;
             line-height: 1.4;
             letter-spacing: 0;
           }
+
+          .brand-philosophy-break { display: inline; }
 
           .brand-philosophy-meaning {
             color: #6B6259;

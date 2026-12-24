@@ -1,5 +1,4 @@
 import React from 'react';
-import storyPoster from '../assets/sannae-story-love-care.png';
 export default function Story() {
   return (
     <section id="story" className="story-draft-section section-padding">
@@ -10,8 +9,8 @@ export default function Story() {
           <div className="photo-card top-main-card">
             <div className="photo-inner">
               <img 
-               src="/brand_story_main.jpg.jpg"
-
+               src="/images/story-kitchen.webp"
+               loading="lazy"
                 alt="산내돌짜장 브랜드 메인 스토리 대표 사진" 
                 className="card-bg-img"
                 onError={(e) => { e.target.style.display = 'none'; }}
@@ -25,7 +24,8 @@ export default function Story() {
             <div className="photo-card bottom-card">
               <div className="photo-inner">
                 <img 
-                  src="/ChatGPT%20Image%202026년%209월%203일%20오전%2012_30_55.png"
+                  src="/images/story-mugeunji.webp"
+                  loading="lazy"
                   alt="묵은지 끓이는 과정 사진" 
                   className="card-bg-img"
                   onError={(e) => { e.target.style.display = 'none'; }}
@@ -37,7 +37,8 @@ export default function Story() {
             <div className="photo-card bottom-card">
               <div className="photo-inner">
                 <img 
-                  src="/Edit_set-menu_image_composition_202608080730.jpeg" 
+                  src="/images/story-set.webp"
+                  loading="lazy"
                   alt="묵은지 돌짜장과 갈비찜 세트" 
                   className="card-bg-img story-set-card-img"
                   onError={(e) => { e.target.style.display = 'none'; }}
@@ -100,13 +101,39 @@ export default function Story() {
         </div>
       </div>
 <div className="story-poster-section">
-  <div className="story-poster-divider">산내의 시작</div>
-  <img
-    src={storyPoster}
-    alt="사랑, 정성, 잇다 - 산내돌짜장 브랜드 이야기"
-    className="story-poster-image"
-  />
-</div>
+        <div className="story-poster-divider">산내의 시작</div>
+        <article className="story-poster">
+          <img
+            src="/images/story-hearth.webp"
+            alt="초가집 아궁이에 장작불을 때고 상황버섯을 달이며 솥 곁을 지키는 어머니 그림"
+            width="1024"
+            height="1536"
+            loading="lazy"
+            className="story-poster-art"
+          />
+          <p className="story-poster-side">어머니의 아궁이에서<br />이어진 정성입니다.</p>
+          <div className="story-poster-text">
+            <h2>
+              <img src="/images/story-title.webp" alt="사랑, 정성, 잇다" width="675" height="130" loading="lazy" className="story-poster-title" />
+            </h2>
+            <p>사십 년 전, 외할아버지는<br />3년의 실패 끝에 상황버섯을 키워내셨다.</p>
+            <p>그 무렵 아버지는 가족을 위해<br />객지에서 오랜 세월 고생하시다 돌아오셨고,<br />기력도 많이 쇠해 계셨다.</p>
+            <p>어머니는 어렵게 키워낸 외할아버지의 상황버섯을 들고{' '}<br className="story-poster-wide-break" />아궁이 앞에 앉으셨고,<br />사흘 밤낮 아궁이 곁을 떠나지 않으셨다고 한다.</p>
+            <p className="story-poster-quote">“그때는 너희 아버지를 살려야겠다는 생각밖에 없었어.”</p>
+            <p>팔순을 넘기신 어머니는<br />지금도 그렇게 말씀하신다.</p>
+            <p>무엇 덕분에 아버지가 다시 일어나셨는지<br />나는 정말 모른다.<br />다만 그 사흘 동안 달여진 것이<br />버섯만이 아니었다는 것은 안다.</p>
+            <p>이제 나도 상황버섯을 달인다.<br />그리고 그 마음을 나의 짜장에 담는다.</p>
+            <p>외할아버지에게서 어머니로 전해진<br />그 <strong className="story-poster-love">사랑.</strong></p>
+            <p className="story-poster-closing">
+              <img src="/images/story-closing.webp" alt="산내돌짜장이 잇습니다." width="545" height="78" loading="lazy" />
+            </p>
+            <p className="story-poster-sign">
+              <small>대한민국 최초 한식 짜장면</small><br />
+              속이 편한 짜장, <strong>산내돌짜장</strong>
+            </p>
+          </div>
+        </article>
+      </div>
       <style>{`
       .story-poster-section {
   width: 100%;
@@ -116,13 +143,66 @@ export default function Story() {
   align-items: center;
 }
 
-.story-poster-image {
-  display: block;
+/* 글자 크기와 간격은 포스터 너비(cqw)에 맞춰 함께 커지고 작아진다. */
+.story-poster {
+  position: relative;
   width: 100%;
   max-width: 1120px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #f4ebdc;
+  color: #1d1512;
+  font-family: 'Noto Serif KR', serif;
+  container-type: inline-size;
+}
+
+.story-poster-art {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
   height: auto;
-  object-fit: contain;
-  border-radius: 0;
+}
+
+.story-poster-text {
+  position: relative;
+  padding: 7cqw 7.7cqw 0;
+  font-size: 2.65cqw;
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.story-poster-text h2 { margin-bottom: 2.6cqw; line-height: 0; }
+.story-poster-title { width: 65.9cqw; height: auto; margin-left: -0.8cqw; }
+.story-poster-text p { margin-bottom: 2.75cqw; }
+.story-poster-text .story-poster-quote { color: #8c1c12; font-size: 3.05cqw; font-weight: 700; }
+.story-poster-text strong { color: #8c1c12; font-weight: 700; }
+.story-poster-love { font-size: 1.35em; line-height: 1; }
+.story-poster-closing::before {
+  content: '';
+  display: block;
+  width: 7.6cqw;
+  height: 1px;
+  margin-bottom: 3cqw;
+  background: #1d1512;
+}
+.story-poster-closing { line-height: 0; }
+.story-poster-closing img { width: 53.2cqw; height: auto; margin-left: -0.6cqw; }
+.story-poster-sign small { font-size: 0.88em; }
+.story-poster-sign strong { font-size: 1.25em; }
+.story-poster-side {
+  position: absolute;
+  top: 3.7cqw;
+  right: 2.6cqw;
+  padding: 2.6cqw 0 1.4cqw 0;
+  border-left: 1px solid #8a7a6a;
+  padding-left: 1.4cqw;
+  color: #7a6a5a;
+  font-size: 1.75cqw;
+  line-height: 1.55;
+  writing-mode: vertical-rl;
 }
 
 .story-poster-divider { display: none; }
@@ -163,10 +243,30 @@ export default function Story() {
     background: #B9A797;
   }
 
-  .story-poster-image {
-    width: 100%;
-    max-width: 100%;
+  .story-poster { aspect-ratio: auto; }
+  .story-poster-art {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%);
   }
+  .story-poster-wide-break { display: none; }
+  .story-poster-side {
+    top: 14px;
+    right: 8px;
+    padding: 8px 5px 4px;
+    font-size: clamp(9.5px, 3.2cqw, 11.5px);
+    line-height: 1.4;
+  }
+  .story-poster-text {
+    padding: 32px 20px 70cqw;
+    font-size: clamp(14px, 4.4cqw, 20px);
+    line-height: 1.7;
+  }
+  .story-poster-text h2 { margin-bottom: 34px; }
+  .story-poster-title { width: min(calc(100cqw - 84px), 420px); }
+  .story-poster-text p { margin-bottom: 1.15em; }
+  .story-poster-text .story-poster-quote { font-size: 1.12em; }
+  .story-poster-closing::before { width: 40px; margin-bottom: 20px; }
+  .story-poster-closing img { width: min(66cqw, 360px); }
 }
         .story-draft-section {
           background-color: #fbf8f3;
