@@ -1,4 +1,5 @@
 import React from 'react';
+import MenuBoard from './MenuBoard';
 
 export default function Menu() {
   const signatureItems = [
@@ -316,6 +317,8 @@ export default function Menu() {
             ))}
           </div>
         </div>
+
+        <MenuBoard />
       </div>
 
       <style>{`
