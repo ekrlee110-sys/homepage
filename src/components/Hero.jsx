@@ -31,11 +31,14 @@ export default function Hero() {
             <a href="#menu" className="hero-btn-dark">
               대표 메뉴 보기
             </a>
+            <a href="#menu-board" className="hero-btn-outline">
+              메뉴판과 가격 보기
+            </a>
             <a 
               href={NAVER_PLACE_URL}
               target="_blank" 
               rel="noopener noreferrer" 
-              className="hero-btn-outline"
+              className="hero-btn-outline hero-btn-map"
             >
               <MapPin size={16} />
               <span>네이버 길찾기</span>
@@ -128,9 +131,12 @@ export default function Hero() {
 
         .hero-cta-buttons {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
           gap: 12px;
         }
+
+        .hero-cta-buttons a { white-space: nowrap; }
 
         .hero-btn-dark {
           background-color: #1f1916;
@@ -295,7 +301,6 @@ export default function Hero() {
           .hero-narrative-mobile br { display: initial; }
 
           .hero-cta-buttons {
-            flex-wrap: wrap;
             justify-content: center;
           }
 
@@ -328,14 +333,25 @@ export default function Hero() {
 
         @media (max-width: 420px) {
           .hero-cta-buttons {
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
             width: 100%;
           }
 
           .hero-btn-dark,
           .hero-btn-outline {
             width: 100%;
+            padding-left: 6px;
+            padding-right: 6px;
           }
+
+          .hero-btn-map { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 350px) {
+          .hero-btn-dark,
+          .hero-btn-outline { font-size: 14px; }
         }
 
         .photo-caption-overlay {
