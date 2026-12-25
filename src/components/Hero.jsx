@@ -16,7 +16,8 @@ export default function Hero() {
 
           <p className="hero-narrative">
             뜨거운 돌판 짜장에 갈빗살과 파채를 올려<br />
-            개운한 묵은지에 돌돌 말아 한입.
+            개운한 묵은지에 돌돌 말아 한입 먹으면,
+            <strong className="hero-wow">“이야, 이거지!”</strong>
           </p>
 
           <ul className="hero-facts">
@@ -134,6 +135,16 @@ export default function Hero() {
         .hero-narrative strong {
           color: #2b1e16;
           font-weight: 600;
+        }
+
+        .hero-narrative .hero-wow {
+          display: block;
+          margin-top: 6px;
+          color: #a3271a;
+          font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif;
+          font-size: 28px;
+          font-weight: 700;
+          line-height: 1.4;
         }
 
         .hero-cta-buttons {
