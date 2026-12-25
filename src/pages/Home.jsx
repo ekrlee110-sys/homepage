@@ -35,9 +35,9 @@ export default function Home() {
       <main>
         <Hero />
         <Benefits />
+        <Social />
         <Menu />
         <Trust part="proof" />
-        <Social />
         <WhySannae />
         <Philosophy />
         <Story />
