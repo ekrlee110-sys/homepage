@@ -7,6 +7,7 @@ import BrandPhilosophy from '../components/BrandPhilosophy';
 import Philosophy from '../components/Philosophy';
 import Menu from '../components/Menu';
 import Trust from '../components/Trust';
+import Social from '../components/Social';
 import WhySannae from '../components/WhySannae';
 import Faq from '../components/Faq';
 import Reservation from '../components/Reservation';
@@ -32,13 +33,15 @@ export default function Home() {
       
       <main>
         <Hero />
+        <Menu />
+        <Trust part="proof" />
+        <WhySannae />
+        <Philosophy />
         <Story />
         <HanokSpace />
         <BrandPhilosophy />
-        <Philosophy />
-        <Menu />
-        <Trust />
-        <WhySannae />
+        <Trust part="credentials" />
+        <Social />
         <Faq />
         <Reservation />
       </main>

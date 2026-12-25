@@ -17,7 +17,7 @@ export default function Menu() {
     {
       id: 'chubu-perilla',
       name: '추부깻잎 돌짜장',
-      subTitle: '매장에서 10분 거리, 농장에서 자란 싱싱한 추부깻잎',
+      subTitle: '매장에서 10분 거리, 추부에서 자란 깻잎',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '추부깻잎 돌짜장',
       description: '향긋한 추부깻잎과 통들깨를 올려 고소하고 깔끔하게 즐기는 돌짜장',
@@ -250,7 +250,7 @@ export default function Menu() {
               <h2 className="menu-headline set-menu-headline">
                 돌짜장과 <span className="set-menu-heading-emphasis">둥지 갈비찜</span>을 함께
               </h2>
-              <p className="set-menu-sizes">모든 세트에 2인, 3인, 4인이 있습니다.</p>
+              <p className="set-menu-sizes">세트, 이렇게 고르시면 됩니다.</p>
             </div>
           </div>
 
@@ -264,7 +264,7 @@ export default function Menu() {
               className="set-picker-photo"
             />
             <div className="set-picker-body">
-              <h3 className="set-picker-title">돌짜장을 하나 골라 주세요</h3>
+              <h3 className="set-picker-title">1. 돌짜장을 고릅니다</h3>
               <ul className="set-choices">
                 {setChoices.map((choice) => (
                   <li key={choice.id} className="set-choice">
@@ -276,6 +276,17 @@ export default function Menu() {
                   </li>
                 ))}
               </ul>
+              <h3 className="set-picker-title set-picker-next">2. 인원을 고릅니다</h3>
+              <p className="set-options">2인 · 3인 · 4인</p>
+              <h3 className="set-picker-title set-picker-next">3. 갈비찜 크기를 고릅니다</h3>
+              <p className="set-options">소 · 중 · 대</p>
+              <div className="set-examples">
+                <p>192시간 숙성 돌짜장으로 고르면</p>
+                <dl>
+                  <div><dt>2인 + 갈비찜(소)</dt><dd>49,000원</dd></div>
+                  <div><dt>3인 + 갈비찜(중)</dt><dd>68,000원</dd></div>
+                </dl>
+              </div>
             </div>
           </div>
         </div>
@@ -316,6 +327,17 @@ export default function Menu() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="free-block">
+          <h2 className="free-title">짜장면 시켰을 뿐인데,<br />부침개부터 부칩니다</h2>
+          <ul className="free-list">
+            <li><strong>김치부침개 반죽</strong><span>테이블당 하나</span></li>
+            <li><strong>상황차</strong><span>셀프</span></li>
+            <li><strong>커피</strong><span>셀프</span></li>
+            <li><strong>강냉이</strong><span>셀프</span></li>
+          </ul>
+          <p className="free-note">네 가지 모두 <strong>무료</strong>로 드립니다.</p>
         </div>
 
         <MenuBoard />
@@ -728,6 +750,23 @@ export default function Menu() {
         .set-picker-photo { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
         .set-picker-body { padding: 30px; }
         .set-picker-title { margin: 0 0 18px; color: var(--brand-card-title); font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+        .set-picker-next { margin: 24px 0 4px; }
+        .set-options { margin: 0; color: var(--brand-card-accent); font-size: 18px; font-weight: 700; }
+        .set-examples { margin-top: 24px; padding: 16px 18px; border-radius: 14px; background: #fffdf8; color: var(--brand-card-title); }
+        .set-examples p { margin: 0 0 6px; color: var(--brand-card-body); font-size: 14px; }
+        .set-examples dl { margin: 0; }
+        .set-examples dl div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 16px; }
+        .set-examples dd { margin: 0; font-weight: 800; white-space: nowrap; }
+
+        .free-block { margin-top: 85px; padding: 36px 28px; border-radius: 22px; background: var(--brand-card-surface); border: 1px solid var(--brand-card-border); text-align: center; }
+        .free-title { margin: 0 0 24px; color: var(--brand-card-title); font-size: 34px; font-weight: 900; line-height: 1.3; letter-spacing: -0.8px; word-break: keep-all; }
+        .free-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+        .free-list li { display: flex; flex-direction: column; gap: 4px; padding: 16px 8px; border-radius: 14px; background: #fffdf8; }
+        .free-list strong { color: var(--brand-card-title); font-size: 17px; word-break: keep-all; }
+        .free-list span { color: var(--brand-card-body); font-size: 14px; }
+        .free-note { margin: 18px 0 0; color: var(--brand-card-body); font-size: 17px; }
+        .free-note strong { color: var(--brand-card-accent); }
+
         .set-choices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
         .set-choice { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-content: center; column-gap: 16px; }
         .set-choice-photo { display: block; grid-row: 1 / span 2; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; }
@@ -944,6 +983,9 @@ export default function Menu() {
           .signature-card:not(.signature-card-mugeunji) .sig-item-desc,
           .signature-card-galbi .galbi-mobile-description { margin-bottom: 0; font-size: 14px; line-height: 1.55; }
 
+          .free-block { margin-top: 36px; padding: 26px 16px; }
+          .free-title { margin-bottom: 18px; font-size: 26px; }
+          .free-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
           .set-picker { display: block; }
           .set-picker-photo { height: auto; aspect-ratio: 3 / 2; }
           .set-picker-body { padding: 20px 16px 22px; }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapPin } from 'lucide-react';
-import { NAVER_PLACE_URL, store } from '../data/store';
+import { NAVER_PLACE_URL } from '../data/store';
 
 export default function Hero() {
   return (
@@ -8,30 +8,26 @@ export default function Hero() {
       <div className="hero-draft-container container">
         {/* Left Text Content */}
         <div className="hero-left-content">
+          <p className="hero-tagline">대전 동구 한옥 짜장면집, 산내돌짜장</p>
           <h1 className="hero-headline">
-            좋아하는 짜장면,<br />
-            <span className="hero-headline-emphasis">속까지 편했으면</span> 했습니다.
+            짜장면을<br />
+            <span className="hero-headline-emphasis">묵은지에 싸</span> 먹습니다
           </h1>
 
           <p className="hero-narrative">
-            <span className="hero-narrative-desktop">
-              전통의 지혜와 <strong>한식대가의 경험</strong>을 오늘의 방식으로 풀어내,<br />
-              8일 밤낮, 192시간의 정성을 짜장에 담았습니다.
-            </span>
-            <span className="hero-narrative-mobile">
-              <strong>한식대가의 경험</strong>으로 만든 짜장 소스를<br />
-              192시간 저온 숙성합니다
-            </span>
+            뜨거운 돌판 짜장에 갈빗살과 파채를 올려<br />
+            개운한 묵은지에 돌돌 말아 한입.
           </p>
 
-          <p className="hero-store-intro">{store.intro}</p>
+          <ul className="hero-facts">
+            <li>돌짜장 2인 <strong>29,000원</strong> · 4인이면 1인당 <strong>12,250원</strong></li>
+            <li>부침개 반죽은 테이블당 하나 <strong>그냥 드립니다</strong></li>
+            <li>만인산·상소동에서 차로 <strong>5분</strong> · 주차 <strong>무료</strong></li>
+          </ul>
 
           {/* CTA Buttons */}
           <div className="hero-cta-buttons">
-            <a href="#menu" className="hero-btn-dark">
-              대표 메뉴 보기
-            </a>
-            <a href="#menu-board" className="hero-btn-outline">
+            <a href="#menu-board" className="hero-btn-dark">
               메뉴판과 가격 보기
             </a>
             <a 
@@ -111,18 +107,29 @@ export default function Hero() {
           letter-spacing: -0.3px;
         }
 
-        .hero-store-intro {
-          max-width: 460px;
-          margin: -12px 0 28px;
-          text-wrap: balance;
-          color: #66554b;
-          font-size: 14px;
-          line-height: 1.65;
-          letter-spacing: -0.3px;
+        .hero-tagline {
+          margin: 0 0 12px;
+          color: var(--brand-card-accent);
+          font-size: 17px;
+          font-weight: 700;
+          line-height: 1.5;
           word-break: keep-all;
         }
 
-        .hero-narrative-mobile { display: none; }
+        .hero-facts {
+          display: grid;
+          gap: 8px;
+          margin: 0 0 30px;
+          padding: 16px 20px;
+          border-radius: 16px;
+          background: #f3eadd;
+          color: #3f3028;
+          font-size: 16px;
+          line-height: 1.5;
+          list-style: none;
+          word-break: keep-all;
+        }
+        .hero-facts strong { color: #8c2d19; font-weight: 700; }
 
         .hero-narrative strong {
           color: #2b1e16;
@@ -217,7 +224,8 @@ export default function Hero() {
         }
 
         .hero-headline { animation: heroReveal 0.7s ease-out 0.18s both; }
-        .hero-narrative, .hero-store-intro { animation: heroReveal 0.7s ease-out 0.35s both; }
+        .hero-tagline { animation: heroReveal 0.7s ease-out 0.1s both; }
+        .hero-narrative, .hero-facts { animation: heroReveal 0.7s ease-out 0.35s both; }
         .hero-cta-buttons { animation: heroReveal 0.7s ease-out 0.5s both; }
         .hero-right-visual { animation: heroReveal 0.8s ease-out 0.25s both; }
 
@@ -236,14 +244,11 @@ export default function Hero() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero-headline, .hero-narrative, .hero-store-intro,
+          .hero-tagline, .hero-headline, .hero-narrative, .hero-facts,
           .hero-cta-buttons, .hero-right-visual { animation: none; }
         }
 
         @media (max-width: 767px) {
-          .hero-narrative-desktop { display: none; }
-          .hero-narrative-mobile { display: inline; }
-
           .hero-draft-section {
             min-height: 0;
             padding: 204px 0 36px;
@@ -261,8 +266,8 @@ export default function Hero() {
           }
 
           .hero-headline {
-            margin-bottom: 20px;
-            font-size: 28px;
+            margin-bottom: 14px;
+            font-size: 32px;
             font-weight: 700;
             line-height: 1.35;
             letter-spacing: 0;
@@ -277,7 +282,7 @@ export default function Hero() {
 
           .hero-narrative {
             width: 100%;
-            margin: 0 0 24px;
+            margin: 0 0 16px;
             color: #55443b;
             font-size: 16px;
             font-weight: 400;
@@ -288,17 +293,8 @@ export default function Hero() {
             overflow-wrap: normal;
           }
 
-          .hero-narrative-mobile strong {
-            color: inherit;
-            font-size: inherit;
-            font-weight: 700;
-          }
-
-          .hero-narrative br {
-            display: none;
-          }
-
-          .hero-narrative-mobile br { display: initial; }
+          .hero-tagline { margin-bottom: 8px; font-size: 16px; }
+          .hero-facts { width: 100%; margin-bottom: 20px; padding: 14px 12px; font-size: clamp(14px, 4vw, 16px); }
 
           .hero-cta-buttons {
             justify-content: center;
@@ -346,7 +342,6 @@ export default function Hero() {
             padding-right: 6px;
           }
 
-          .hero-btn-map { grid-column: 1 / -1; }
         }
 
         @media (max-width: 350px) {
