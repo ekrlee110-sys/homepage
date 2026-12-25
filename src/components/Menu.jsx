@@ -31,7 +31,7 @@ export default function Menu() {
       name: '청양고추 돌짜장',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
-      description: '청양고추를 올려 칼칼하게 즐기는 돌짜장',
+      description: '청양고추를 올려 화끈하고 칼칼하게 즐기는 돌짜장',
       image: '/images/menu-cheongyang-board.webp',
       imageScale: 1.00,
       imagePosition: 'center',
@@ -100,7 +100,7 @@ export default function Menu() {
     { id: 'mugeunji-zzajang', description: '개운한 묵은지에 싸 먹는 맛', image: '/images/menu-mugeunji.webp', imageScale: 1.02, imagePosition: 'center 51%' },
     { id: 'chubu-perilla', description: '향긋한 깻잎과 고소한 통들깨' },
     { id: 'aged-zzajang', description: '담백하고 깊은 짜장 맛' },
-    { id: 'cheongyang-zzajang', description: '칼칼하게 즐기는 맛' },
+    { id: 'cheongyang-zzajang', description: '화끈하고 칼칼하게 즐기는 맛' },
   ].map((choice) => ({ ...signatureItems.find((item) => item.id === choice.id), ...choice }));
 
   const sideMenuItems = [
@@ -135,7 +135,7 @@ export default function Menu() {
   const signatureDescriptionEmphasis = {
     'aged-zzajang': '담백하고 깊은 짜장 맛',
     'chubu-perilla': '고소하고 깔끔하게',
-    'cheongyang-zzajang': '칼칼하게 즐기는 돌짜장',
+    'cheongyang-zzajang': '화끈하고 칼칼하게',
     'mugeunji-zzajang': '6개월 이상 저온 숙성한 묵은지',
     'maninsan-galbi': '부드럽고 맵칼한 갈비찜'
   };

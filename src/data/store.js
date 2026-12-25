@@ -3,6 +3,23 @@ export const SITE_URL = 'https://homepage-mu-fawn-13.vercel.app';
 
 export const NAVER_PLACE_URL = 'https://map.naver.com/p/entry/place/1247811128';
 
+export const NAVER_REVIEW_URL = 'https://m.place.naver.com/restaurant/1247811128/review/visitor';
+
+// 한국 시각 기준 영업 안내. 영업시간이 바뀌면 아래 FAQ·hours와 함께 고친다.
+export function visitStatus(now = new Date()) {
+  const korea = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const day = korea.getUTCDay();
+  const minute = korea.getUTCHours() * 60 + korea.getUTCMinutes();
+  const opens = day === 0 || day === 6 ? 660 : 690;
+  const openText = opens === 660 ? '오전 11시' : '오전 11시 30분';
+  if (day === 1) return '월요일은 쉽니다 (공휴일이면 정상영업)';
+  if (minute < opens) return `오늘 ${openText}에 문을 엽니다`;
+  if (minute < 930) return '지금 영업시간 · 준비시간 오후 3:30~4:30';
+  if (minute < 990) return '지금은 준비시간 · 오후 4시 30분에 엽니다';
+  if (minute <= 1160) return '지금 영업시간 · 마지막 주문 저녁 7:20';
+  return day === 0 ? '오늘은 마감 · 월요일은 쉽니다' : '오늘은 마감 · 내일 뵙겠습니다';
+}
+
 export const store = {
   name: '산내돌짜장 대전본점',
   phone: '042-282-0457',
@@ -38,6 +55,10 @@ export const faqs = [
   {
     q: '192시간 숙성은 무엇을 숙성한다는 뜻인가요?',
     a: '완성한 짜장 소스를 낮은 온도에서 192시간, 곧 8일 동안 숙성한다는 뜻입니다. 소스에는 상황버섯을 9시간 달인 육수를 씁니다.',
+  },
+  {
+    q: '무료로 주는 것은 무엇인가요?',
+    a: '국내산 배추로 담근 김치를 넣은 김치부침개 반죽을 테이블마다 하나씩 드립니다. 상황버섯차, 옥수수 강냉이, 원두커피도 셀프 코너에서 무료로 드실 수 있습니다.',
   },
   {
     q: '주차할 수 있나요?',

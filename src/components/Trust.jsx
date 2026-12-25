@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { NAVER_REVIEW_URL } from '../data/store';
+import VisitCta from './VisitCta';
 
 // 한 원본을 두 자리에 나누어 보여 준다.
 // proof: 손님 후기와 방송(메뉴 바로 아래), credentials: 인증과 나눔(뒤쪽)
@@ -153,13 +155,16 @@ export default function Trust({ part }) {
                   </div>
                 ))}
               </div>
+              <a className="review-more" href={NAVER_REVIEW_URL} target="_blank" rel="noopener noreferrer">네이버에서 손님 후기 더 보기</a>
             </div>
           </div>
         </div>
         <div className="evidence-block" id="trust-media">
-          <span className="trust-label">방송·언론</span><h2 className="trust-headline"><span className="trust-media-headline-emphasis">방송이 소개한</span> 산내돌짜장</h2>
+          <span className="trust-label">방송·언론</span><h2 className="trust-headline"><span className="trust-media-headline-emphasis">KBS도, SBS도, MBC도</span><br />이 짜장면을 찾아왔습니다</h2>
+          <p className="evidence-intro">대전 CMB 방송과 교통방송 라디오에서도 산내돌짜장을 소개했습니다.</p>
           {cards(media.slice(0, 3), 'media-evidence')}
           {more('방송·언론 더 보기', media.slice(3), 'media-evidence')}
+          <VisitCta title="방송에 나온 그 짜장면집입니다" />
         </div>
         </> : <>
         <div className="evidence-block" id="trust-certificates">
@@ -538,6 +543,8 @@ export default function Trust({ part }) {
           flex-direction: column;
           gap: 16px;
         }
+
+        .review-more { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 16px; border-radius: 999px; background: #03a94d; color: #ffffff; font-size: 17px; font-weight: 800; }
 
         .review-card {
           background-color: var(--brand-card-frame);

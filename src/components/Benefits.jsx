@@ -1,12 +1,30 @@
 import React from 'react';
+import VisitCta from './VisitCta';
 
 // 가격은 메뉴판 그림, MenuBoard.jsx와 똑같이 맞춘다.
-const teaHerbs = ['상황버섯', '엄나무', '황기', '감초', '대추'];
+const teaHerbs = ['엄나무', '황기', '감초', '대추'];
 const prices = [
   { people: '2인', total: '29,000원', each: '14,500원' },
   { people: '3인', total: '39,000원', each: '13,000원' },
   { people: '4인', total: '49,000원', each: '12,250원' },
 ];
+
+// 국내산 배추를 한눈에 알아보게 하는 그림
+function Cabbage() {
+  return (
+    <svg className="cabbage" viewBox="0 0 120 150" aria-hidden="true">
+      <path d="M60 146C28 146 8 118 10 80 11 48 22 20 40 12c8 6 12 2 20-4 8 6 12 10 20 4 18 8 29 36 30 68 2 38-18 66-50 66Z" fill="#6fa844" />
+      <path d="M60 146C36 146 22 118 23 84c1-30 9-52 24-60 5 5 8 2 13-3 5 5 8 8 13 3 15 8 23 30 24 60 1 34-13 62-37 62Z" fill="#a9cf6b" />
+      <path d="M60 146c-17 0-26-26-25-56 1-26 6-42 16-49 4 4 6 2 9-2 3 4 5 6 9 2 10 7 15 23 16 49 1 30-8 56-25 56Z" fill="#dcebaa" />
+      <path d="M60 146c-9 0-14-22-13-46 0-18 4-34 13-42 9 8 13 24 13 42 1 24-4 46-13 46Z" fill="#fbfbef" />
+      <g fill="none" strokeLinecap="round" strokeWidth="2.5">
+        <path d="M60 138V72M60 112l-7-12M60 112l7-12M60 92l-5-9M60 92l5-9" stroke="#d3dfb0" />
+        <path d="M41 128c-7-22-6-46 2-68M79 128c7-22 6-46-2-68" stroke="#f4f8dd" />
+        <path d="M27 118c-6-22-5-46 4-68M93 118c6-22 5-46-4-68" stroke="#d2e6a3" />
+      </g>
+    </svg>
+  );
+}
 
 export default function Benefits() {
   return (
@@ -17,34 +35,49 @@ export default function Benefits() {
 
         <div className="benefits-grid">
           <article className="benefit benefit-pancake">
-            <img src="/images/side-pancake.webp" alt="노릇하게 부친 김치부침개" loading="lazy" />
-            <div>
-              <p className="pancake-intro"><strong>국내산 배추</strong>로 담근<br />맛깔난 김치로 부치는</p>
-              <div className="benefit-head"><h3>김치부침개</h3><span className="benefit-zero">0원</span></div>
-              <p><strong>바삭하고 쫀득한</strong> 김치부침개 반죽을 테이블마다 하나씩 드립니다. 돌짜장을 기다리는 동안 직접 부쳐 드세요.</p>
-              <p className="benefit-value">하나 더 추가하면 5,000원, <strong>첫 하나는 0원</strong></p>
+            <div className="cabbage-banner">
+              <Cabbage />
+              <p><strong>국내산 배추로</strong> 담근 맛깔난 김치</p>
+            </div>
+            <div className="pancake-body">
+              <img src="/images/benefit-pancake.webp" alt="매장에서 노릇하게 부친 김치부침개를 팬째 들어 보인 모습" width="840" height="470" loading="lazy" />
+              <div>
+                <p className="benefit-intro">고소하게 부쳐 먹는</p>
+                <div className="benefit-head"><h3>김치부침개</h3><span className="benefit-zero">0원</span></div>
+                <p><strong>바삭하고 쫀득한</strong> 부침개 반죽을 테이블마다 하나씩 드립니다.</p>
+                <p className="benefit-value"><strong>처음은 0원</strong>맛있어서 하나 더 추가하면 5,000원</p>
+              </div>
             </div>
           </article>
 
           <article className="benefit benefit-tea">
-            <div className="benefit-head"><h3>9시간 우린 상황버섯 한방차</h3><span className="benefit-zero">0원</span></div>
-            <p className="benefit-lead">어머니께 드리는 마음으로 달입니다</p>
-            <p>9시간 우린 상황버섯에 엄나무, 황기, 감초, 대추를 넣고, 내가 마신다는 생각으로 <strong>한 번 더 정성껏</strong> 달였습니다.</p>
-            <ul className="tea-herbs" aria-label="차에 들어가는 재료">
-              {teaHerbs.map((herb) => <li key={herb}>{herb}</li>)}
-            </ul>
+            <img src="/images/benefit-mushroom.webp" alt="차를 달이는 데 쓰는 말린 상황버섯" width="1200" height="672" loading="lazy" />
+            <div>
+              <p className="benefit-intro">진시황도 탐냈을</p>
+              <div className="benefit-head"><h3>9시간 우린 상황버섯차</h3><span className="benefit-zero">0원</span></div>
+              <ul className="tea-herbs" aria-label="차에 더 넣는 재료">
+                {teaHerbs.map((herb) => <li key={herb}>{herb}</li>)}
+              </ul>
+              <p>네 가지를 더 넣고, 어머니께 드리는 마음으로 <strong>한 번 더 정성껏</strong> 달였습니다.</p>
+            </div>
           </article>
 
-          <article className="benefit">
-            <div className="benefit-head"><h3>추억의 옥수수 강냉이</h3><span className="benefit-zero">0원</span></div>
-            <p className="benefit-lead">“뻥이요!” 소리에 귀를 막던 그 시절</p>
-            <p>장날이면 한 봉지 안고 오던 고소한 뻥튀기, 그 맛 그대로 셀프로 즐기세요.</p>
+          <article className="benefit benefit-side">
+            <img src="/images/benefit-popcorn.webp" alt="매장 셀프 코너의 추억의 뻥튀기 통" width="340" height="340" loading="lazy" />
+            <div>
+              <p className="benefit-intro">어린 시절 즐겨 먹던</p>
+              <div className="benefit-head"><h3>추억의 옥수수 강냉이</h3><span className="benefit-zero">0원</span></div>
+              <p>“뻥이요!” 소리에 귀를 막던 그 시절의 고소한 맛. 식사 후 바깥에서 한 줌 즐기세요.</p>
+            </div>
           </article>
 
-          <article className="benefit">
-            <div className="benefit-head"><h3>최고급 원두커피</h3><span className="benefit-zero">0원</span></div>
-            <p className="benefit-lead">커피 전문점은 아니지만, 원두만은 최고급</p>
-            <p>식사의 마지막 한 잔까지 좋은 원두로 내립니다. 셀프로 즐기세요.</p>
+          <article className="benefit benefit-side">
+            <img src="/images/benefit-coffee.webp" alt="매장 셀프 코너의 원두커피 기계" width="400" height="400" loading="lazy" />
+            <div>
+              <p className="benefit-intro">식사 후에 한 잔</p>
+              <div className="benefit-head"><h3>갓 내린 원두커피</h3><span className="benefit-zero">0원</span></div>
+              <p>커피 전문점은 아니지만, <strong>원두만은 이름난 카페 부럽지 않습니다.</strong></p>
+            </div>
           </article>
         </div>
 
@@ -61,6 +94,7 @@ export default function Benefits() {
             ))}
           </ul>
         </div>
+        <VisitCta title="만인산·상소동에서 차로 5분" />
       </div>
 
       <style>{`
@@ -70,24 +104,33 @@ export default function Benefits() {
         .benefits-joke br { display: none; }
         .benefits-joke strong { color: #c80000; font-weight: 900; }
         .benefits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-        .benefit { padding: 24px; border-radius: 18px; background: #ffffff; }
-        .benefit-pancake { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 28px; padding: 0; overflow: hidden; }
-        .benefit-pancake img { display: block; width: 100%; height: 100%; min-height: 250px; max-height: 300px; object-fit: cover; }
-        .benefit-pancake > div { padding: 20px 28px 20px 0; }
-        .benefit-tea { grid-column: 1 / -1; }
-        .benefit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-        .benefit h3 { margin: 0; color: #17130f; font-size: 24px; font-weight: 900; line-height: 1.3; letter-spacing: -0.6px; }
-        .benefit-zero { flex: none; padding: 4px 14px; border-radius: 8px; background: #c80000; color: #ffffff; font-size: 22px; font-weight: 900; line-height: 1.4; }
+        .benefit { overflow: hidden; border-radius: 18px; background: #ffffff; }
+        .benefit img { display: block; width: 100%; object-fit: cover; }
+        .benefit-pancake, .benefit-tea { grid-column: 1 / -1; }
+        .cabbage-banner { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 18px 28px; background: #2f6b2f; }
+        .cabbage { flex: none; width: 92px; height: auto; }
+        .benefit .cabbage-banner p { color: #ffffff; font-size: 26px; font-weight: 700; line-height: 1.35; }
+        .benefit .cabbage-banner strong { color: #ffe680; font-size: 46px; font-weight: 900; letter-spacing: -1.4px; }
+        .pancake-body { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; gap: 26px; padding: 24px; }
+        .pancake-body img { height: auto; aspect-ratio: 16 / 9; border-radius: 14px; }
+        .benefit-tea { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; }
+        .benefit-tea > img { height: 100%; min-height: 230px; }
+        .benefit-tea > div { padding: 24px; }
+        .benefit-side { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; }
+        .benefit-side > img { height: 100%; min-height: 190px; }
+        .benefit-side > img { object-position: 62% center; }
+        .benefit-side > div { padding: 20px; }
+        .benefit .benefit-intro { margin-bottom: 2px; color: #a3271a; font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif; font-size: 20px; font-weight: 700; line-height: 1.45; }
+        .benefit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .benefit h3 { margin: 0; color: #17130f; font-size: 26px; font-weight: 900; line-height: 1.3; letter-spacing: -0.8px; }
+        .benefit-side h3 { font-size: 22px; }
+        .benefit-zero { flex: none; padding: 4px 13px; border-radius: 8px; background: #c80000; color: #ffffff; font-size: 21px; font-weight: 900; line-height: 1.4; }
         .benefit p { margin: 0; color: #443830; font-size: 17px; line-height: 1.6; }
-        .benefit .benefit-lead { margin-bottom: 4px; color: #8c2d19; font-size: 18px; font-weight: 800; line-height: 1.45; }
         .benefit p strong { color: #17130f; font-weight: 800; }
-        .benefit .pancake-intro { margin-bottom: 2px; color: #6b3a22; font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif; font-size: 23px; font-weight: 500; line-height: 1.5; }
-        .benefit .pancake-intro strong { color: #a3271a; font-weight: 700; box-shadow: inset 0 -0.42em 0 #ffe09a; }
-        .benefit-pancake .benefit-head h3 { font-size: 34px; }
-        .benefit .benefit-value { margin-top: 10px; color: #17130f; font-weight: 500; }
-        .benefit .benefit-value strong { color: #c80000; font-weight: 800; }
-        .tea-herbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-        .tea-herbs li { padding: 7px 15px; border-radius: 8px; background: #f6ead2; color: #5a3313; font-size: 16px; font-weight: 700; }
+        .benefit .benefit-value { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; color: #17130f; font-weight: 500; }
+        .benefit .benefit-value strong { color: #c80000; font-size: 22px; font-weight: 900; }
+        .tea-herbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+        .tea-herbs li { padding: 6px 15px; border-radius: 8px; background: #f6ead2; color: #5a3313; font-size: 16px; font-weight: 700; }
         .benefits-price { margin-top: 16px; padding: 28px 24px; border-radius: 18px; background: #17130f; text-align: center; }
         .benefits-price h3 { margin: 0; color: #ffffff; font-size: 26px; font-weight: 900; letter-spacing: -0.6px; }
         .benefits-price > p { margin: 6px 0 18px; color: #ffe09a; font-size: 17px; font-weight: 700; }
@@ -102,20 +145,29 @@ export default function Benefits() {
           .benefits-title { font-size: clamp(26px, 8.2vw, 34px); }
           .benefits-joke { margin: 10px 0 20px; font-size: 19px; line-height: 1.45; }
           .benefits-joke br { display: initial; }
-          .benefits-grid { gap: 10px; }
-          .benefit { padding: 18px 16px; border-radius: 14px; }
-          .benefit-pancake { display: block; padding: 0; }
-          .benefit-pancake img { height: 180px; min-height: 0; }
-          .benefit-pancake > div { padding: 16px; }
-          .benefit h3 { font-size: 20px; }
-          .benefit .pancake-intro { font-size: 20px; }
-          .benefit-pancake .benefit-head h3 { font-size: 30px; }
-          .benefit-zero { padding: 3px 10px; font-size: 18px; }
+          .benefits-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+          .benefit { border-radius: 14px; }
+          .cabbage-banner { gap: 14px; padding: 14px 12px; }
+          .cabbage { width: 70px; }
+          .benefit .cabbage-banner p { font-size: 18px; }
+          .benefit .cabbage-banner strong { display: block; font-size: clamp(30px, 9.6vw, 40px); line-height: 1.2; }
+          .pancake-body { display: block; padding: 0; }
+          .pancake-body img { height: 165px; aspect-ratio: auto; border-radius: 0; object-position: center 60%; }
+          .pancake-body > div { padding: 14px 16px 18px; }
+          .benefit-tea { display: block; }
+          .benefit-tea > img { height: 165px; min-height: 0; }
+          .benefit-tea > div { padding: 14px 16px 18px; }
+          .benefit-side { grid-template-columns: 112px minmax(0, 1fr); }
+          .benefit-side > img { min-height: 170px; }
+          .benefit-side > div { padding: 14px; }
+          .benefit .benefit-intro { font-size: 17.5px; }
+          .benefit h3 { font-size: 22px; }
+          .benefit-side h3 { font-size: 19px; word-break: keep-all; }
+          .benefit-zero { padding: 3px 9px; font-size: 17px; }
           .benefit p { font-size: 16px; }
-          .benefits-grid { grid-template-columns: minmax(0, 1fr); }
-          .benefit .benefit-lead { font-size: 16.5px; }
+          .benefit-side p:last-child { font-size: 15.5px; }
           .tea-herbs { gap: 6px; }
-          .tea-herbs li { padding: 6px 10px; font-size: 15px; }
+          .tea-herbs li { padding: 5px 12px; font-size: 15px; }
           .benefits-price { margin-top: 10px; padding: 22px 12px; border-radius: 14px; }
           .benefits-price h3 { font-size: 20px; }
           .benefits-price ul { grid-template-columns: 1fr; gap: 8px; }

@@ -12,3 +12,5 @@
 - 세트는 돌짜장, 인원, 갈비찜 크기(소·중·대)를 차례로 고릅니다. 가격 예시는 `src/components/Menu.jsx`에 있습니다.
 - 무료 혜택과 인원별 가격은 `src/components/Benefits.jsx`에 글자로 적혀 있으므로 바뀌면 메뉴판과 함께 고칩니다.
 - 혜택을 먼저, 가격을 나중에 보여 줍니다. 차는 재료만 적고 몸에 좋다는 효능은 적지 않습니다.
+- 길찾기 안내 상자는 `src/components/VisitCta.jsx`, 지금 영업 중인지 알려 주는 글은 `src/data/store.js`의 `visitStatus`가 맡습니다. 임시휴무는 자동으로 알 수 없습니다.
+- 혜택 사진(`benefit-*.webp`)은 매장에서 찍은 실제 사진입니다. 배추는 그림입니다.
