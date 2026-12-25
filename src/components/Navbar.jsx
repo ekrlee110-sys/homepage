@@ -123,12 +123,12 @@ export default function Navbar({ onOpenAuth }) {
 
       <div className="nav-links-row">
         <div className="nav-links">
-          <a href="#story" onClick={(event) => scrollToSection(event, 'story')} className="nav-link-btn">브랜드 이야기</a>
-          <a href="#philosophy" onClick={(event) => scrollToSection(event, 'philosophy')} className="nav-link-btn">산내돌짜장의 다른 5가지</a>
           <a href="#menu" onClick={(event) => scrollToSection(event, 'menu')} className="nav-link-btn">대표 메뉴</a>
           <a href="#set-menu" onClick={(event) => scrollToSection(event, 'set-menu')} className="nav-link-btn">세트 메뉴</a>
-          <a href="#trust" onClick={(event) => scrollToSection(event, 'trust')} className="nav-link-btn">인증과 신뢰</a>
-          <a href="#social" onClick={(event) => scrollToSection(event, 'social')} className="nav-link-btn">영상·소식</a>
+          <a href="#reviews" onClick={(event) => scrollToSection(event, 'reviews')} className="nav-link-btn">후기·방송</a>
+          <a href="#philosophy" onClick={(event) => scrollToSection(event, 'philosophy')} className="nav-link-btn">산내돌짜장의 다른 5가지</a>
+          <a href="#story" onClick={(event) => scrollToSection(event, 'story')} className="nav-link-btn">브랜드 이야기</a>
+          <a href="#trust" onClick={(event) => scrollToSection(event, 'trust')} className="nav-link-btn">인증·나눔</a>
           <a href="#faq" onClick={(event) => scrollToSection(event, 'faq')} className="nav-link-btn">자주 묻는 질문</a>
           <a href="#reservation" onClick={(event) => scrollToSection(event, 'reservation')} className="nav-link-btn">오시는 길</a>
         </div>
@@ -136,11 +136,11 @@ export default function Navbar({ onOpenAuth }) {
 
       <div id="mobile-shortcuts" className="mobile-shortcuts container" aria-label="내용 바로가기">
         {[
-          ['story', '브랜드 이야기'],
           ['menu', '대표 메뉴'],
+          ['reviews', '후기·방송'],
           ['philosophy', '다른 5가지'],
-          ['trust', '인증·방송'],
-          ['trust-sharing', '나눔·후원'],
+          ['story', '브랜드 이야기'],
+          ['trust', '인증·나눔'],
           ['reservation', '매장 안내'],
         ].map(([id, label]) => (
           <a href={`#${id}`} key={id} onClick={(event) => scrollToSection(event, id)}>{label}</a>

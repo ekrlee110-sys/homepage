@@ -3,6 +3,32 @@ export const SITE_URL = 'https://homepage-mu-fawn-13.vercel.app';
 
 export const NAVER_PLACE_URL = 'https://map.naver.com/p/entry/place/1247811128';
 
+export const NAVER_REVIEW_URL = 'https://m.place.naver.com/restaurant/1247811128/review/visitor';
+
+// 한국 시각 기준 영업 안내. 영업시간이 바뀌면 아래 FAQ·hours와 함께 고친다.
+export function visitStatus(now = new Date()) {
+  const korea = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const day = korea.getUTCDay();
+  const minute = korea.getUTCHours() * 60 + korea.getUTCMinutes();
+  const opens = day === 0 || day === 6 ? 660 : 690;
+  const openText = opens === 660 ? '오전 11시' : '오전 11시 30분';
+  if (day === 1) return '월요일은 쉽니다 (공휴일이면 정상영업)';
+  if (minute < opens) return `오늘 ${openText}에 문을 엽니다`;
+  if (minute < 930) return '지금 영업시간 · 준비시간 오후 3:30~4:30';
+  if (minute < 990) return '지금은 준비시간 · 오후 4시 30분에 엽니다';
+  if (minute <= 1160) return '지금 영업시간 · 마지막 주문 저녁 7:20';
+  return day === 0 ? '오늘은 마감 · 월요일은 쉽니다' : '오늘은 마감 · 내일 뵙겠습니다';
+}
+
+// 바깥 채널 주소. 틱톡은 주소를 받으면 넣는다. 비워 두면 화면에 나오지 않는다.
+export const channelUrls = {
+  naverPlace: 'https://m.place.naver.com/restaurant/1247811128/home',
+  blog: 'https://blog.naver.com/sannaedol_zzajang',
+  instagram: 'https://www.instagram.com/sannaedol_zzajang/',
+  youtube: 'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA/shorts',
+  tiktok: '',
+};
+
 export const store = {
   name: '산내돌짜장 대전본점',
   phone: '042-282-0457',
@@ -13,7 +39,7 @@ export const store = {
 export const faqs = [
   {
     q: '산내돌짜장은 어디에 있나요?',
-    a: '산내돌짜장은 대전광역시 동구 산내로 457(하소동)에 있습니다. 대전역에서 차로 20분대, 상소동 산림욕장과 만인산 자연휴양림에서 각각 차로 약 5분 거리입니다.',
+    a: '산내돌짜장은 대전광역시 동구 산내로 457(하소동)에 있는 한식 짜장면 전문점입니다. 대전역에서 차로 20분대, 상소동 산림욕장과 만인산 자연휴양림에서 각각 차로 약 5분 거리입니다.',
   },
   {
     q: '영업시간과 휴무일은 언제인가요?',
@@ -22,6 +48,10 @@ export const faqs = [
   {
     q: '3명, 4명이 가면 돌판이 몇 개 나오나요?',
     a: '산내돌짜장은 3인, 4인 세트도 돌짜장이 돌판 하나에 나오고, 인원에 맞춰 양이 늘어납니다. 한 테이블에 한 판씩 조리해 뜨거운 돌판 그대로 내어 드립니다. 갈비찜이 함께 나오는 세트는 모두 2인, 3인, 4인이 있습니다.',
+  },
+  {
+    q: '세트의 갈비찜 양은 정해져 있나요?',
+    a: '아니요, 소·중·대 중에서 고르시면 됩니다. 돌짜장 종류와 인원을 정하신 뒤, 드시고 싶은 만큼 갈비찜 크기를 선택해 주세요.',
   },
   {
     q: '묵은지 쌈 돌짜장 세트는 어떻게 먹나요?',
@@ -34,6 +64,10 @@ export const faqs = [
   {
     q: '192시간 숙성은 무엇을 숙성한다는 뜻인가요?',
     a: '완성한 짜장 소스를 낮은 온도에서 192시간, 곧 8일 동안 숙성한다는 뜻입니다. 소스에는 상황버섯을 9시간 달인 육수를 씁니다.',
+  },
+  {
+    q: '무료로 주는 것은 무엇인가요?',
+    a: '국내산 배추로 담근 김치를 넣은 김치부침개 반죽을 테이블마다 하나씩 드립니다. 상황버섯차, 옥수수 강냉이, 원두커피도 셀프 코너에서 무료로 드실 수 있습니다.',
   },
   {
     q: '주차할 수 있나요?',
@@ -89,5 +123,6 @@ export const restaurantJsonLd = {
     NAVER_PLACE_URL,
     'https://blog.naver.com/sannaedol_zzajang',
     'https://www.instagram.com/sannaedol_zzajang/',
+    'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA',
   ],
 };

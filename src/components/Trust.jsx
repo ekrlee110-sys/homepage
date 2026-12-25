@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Social from './Social';
+import { NAVER_REVIEW_URL } from '../data/store';
+import VisitCta from './VisitCta';
 
-export default function Trust() {
+// 한 원본을 두 자리에 나누어 보여 준다.
+// proof: 손님 후기와 방송(메뉴 바로 아래), credentials: 인증과 나눔(뒤쪽)
+export default function Trust({ part }) {
+  const isProof = part === 'proof';
   const certificates = [{"id": "korean-food-master", "image": "/trust/updated/korean-food-master.jpg", "title": "대한민국 한식대가", "desc": "현대음식·소스 · 대한민국한식포럼 · 2025년"}, {"id": "korean-cuisine-master", "image": "/trust/updated/korean-cuisine-master.jpg", "title": "대한민국 한식조리명인", "desc": "발효음식 · 국제명인조리사협회 · 2022년"}, {"id": "fermentation-master", "image": "/trust/updated/fermentation-master.jpg", "title": "대한민국 발효대가", "desc": "한국장류발효인협회 · 2025년"}];
   const qualifications = [{"id": "kimchi-instructor", "image": "/trust/updated/kimchi-instructor.jpg", "title": "김치지도사", "desc": "대한민국한식포럼 · 민간자격 · 2024년", "crop": {"viewBox": "0 0 730 1055", "width": 1536, "height": 1055}}, {"id": "local-food-instructor", "image": "/trust/updated/local-food-instructor.jpg", "title": "향토음식지도사", "desc": "대한민국한식포럼 · 민간자격 · 2024년", "crop": {"viewBox": "791 0 745 1055", "width": 1536, "height": 1055}}, {"id": "soy-sauce-appraiser", "image": "/trust/updated/soy-sauce-appraiser.jpg", "title": "씨간장평가사", "desc": "한국장류발효인협회 · 2025년"}, {"id": "traditional-sauce-manager", "image": "/trust/updated/traditional-sauce-manager.jpg", "title": "전통장류관리사 2급", "desc": "한국전통치유발효협회 · 민간자격 · 2025년", "crop": {"viewBox": "0 0 730 1076", "width": 1536, "height": 1076}}, {"id": "traditional-sauce-maker", "image": "/trust/updated/traditional-sauce-maker.jpg", "title": "전통장류제조사 2급", "desc": "한국전통치유발효협회 · 민간자격 · 2025년", "crop": {"viewBox": "791 0 745 1076", "width": 1536, "height": 1076}}];
   const awards = [{"id": "local-food-award", "image": "/trust/updated/local-food-award.jpg", "title": "향토음식 부문 최우수상", "desc": "해양수산부장관상 · 한국조리과학연구회팀 · 2025년", "crop": {"viewBox": "791 0 745 1023", "width": 1536, "height": 1023}}, {"id": "master-chef-award", "image": "/trust/updated/master-chef-award.jpg", "title": "코리아마스터셰프챔피언십 최우수상", "desc": "한국조리기능장협회 · 2025년"}, {"id": "healing-food-award", "image": "/trust/updated/healing-food-award.jpg", "title": "대한민국 치유식품대전 최우수상", "desc": "서울특별시의회의장상 · 2025년"}, {"id": "knowledge-recognition", "image": "/trust/updated/knowledge-recognition.jpg", "title": "대한민국 신지식인", "desc": "한국신지식인협회중앙회 · K-푸드 미슐랭 분야"}, {"id": "consumer-assessment", "image": "/trust/updated/consumer-assessment.jpg", "title": "KCIA 외식업 우수 평가", "desc": "한국소비자산업평가 · 대전 동구 중식당 부문 · 2022년"}];
@@ -119,41 +123,10 @@ export default function Trust() {
   ];
 
   return (
-    <section id="trust" className="trust-draft-section section-padding">
+    <section id={isProof ? 'reviews' : 'trust'} className="trust-draft-section section-padding">
       <div className="container">
-        <nav className="trust-shortcuts" aria-label="인증과 나눔 바로가기">
-          <a href="#trust-certificates">인증·수상</a><a href="#trust-media">방송·언론</a><a href="#trust-sharing">나눔·후원</a>
-        </nav>
-        <div className="evidence-block" id="trust-certificates">
-          <span className="trust-label">인증·수상</span><h2 className="trust-headline"><span className="trust-mobile-emphasis">한식의 경험</span>을 한 그릇에 담습니다</h2>
-          <p className="evidence-intro">한식과 발효의 경험에 <span className="trust-copy-emphasis">192시간 숙성의 정성</span>을 더했습니다.</p>
-          {cards(certificates, 'main-certificates')}
-          <p className="evidence-hint">사진을 누르면 문서를 크게 볼 수 있습니다</p>
-          {more('대표 인증서 보기', relatedCertificates)}
-          {more('한식·발효 자격', qualifications)}
-          {more('수상·평가', awards)}
-          {more('교육·대외활동', education)}
-        </div>
-        <div className="evidence-block" id="trust-media">
-          <span className="trust-label">방송·언론</span><h2 className="trust-headline"><span className="trust-media-headline-emphasis">방송이 소개한</span> 산내돌짜장</h2>
-          {cards(media.slice(0, 3), 'media-evidence')}
-          {more('방송·언론 더 보기', media.slice(3), 'media-evidence')}
-        </div>
-        <div className="evidence-block" id="trust-sharing">
-          <span className="trust-label">나눔·후원</span><h2 className="trust-headline">따뜻한 한 끼를 함께 나눕니다</h2>
-          <div className="sharing-story">
-            <div><h3><span className="support-org-emphasis">동구아름다운복지관</span>과 함께합니다</h3>
-              <p>지역사회 장애인분들과 일상을 나누며 <span className="trust-copy-emphasis">꾸준히 후원</span>하고 있습니다.</p>
-              <ul className="sharing-actions"><li>후원금 전달</li><li>매장 식사 지원</li><li>매달 감자탕용 등뼈 지원</li></ul>
-              <p>직접 짜장면을 만들어 대접하는 <span className="trust-copy-emphasis">식사 봉사</span>에도 함께했습니다.</p>
-            </div>
-            <figure><img src="/trust/photo-19.jpg" alt="짜장면 식사 봉사를 위해 준비한 재료" loading="lazy" /><figcaption>식사 봉사를 위해 준비한 재료</figcaption></figure>
-          </div>
-          {cards(support, 'support-evidence')}
-          {more('나눔·봉사 표창 보기', serviceAwards)}
-        </div>
-
-        {/* 2. 손님 후기 */}
+        {isProof ? <>
+        {/* 손님 후기 */}
         <div className="real-voice-block">
           <div className="real-voice-container">
             {/* Left Big Experience Photo Card */}
@@ -182,12 +155,44 @@ export default function Trust() {
                   </div>
                 ))}
               </div>
+              <a className="review-more" href={NAVER_REVIEW_URL} target="_blank" rel="noopener noreferrer">네이버에서 손님 후기 더 보기</a>
             </div>
           </div>
         </div>
-      </div>
+        <div className="evidence-block" id="trust-media">
+          <span className="trust-label">방송·언론</span><h2 className="trust-headline"><span className="trust-media-headline-emphasis">KBS도, SBS도, MBC도</span><br />이 짜장면을 찾아왔습니다</h2>
+          <p className="evidence-intro">대전 CMB 방송과 교통방송 라디오에서도 산내돌짜장을 소개했습니다.</p>
+          {cards(media.slice(0, 3), 'media-evidence')}
+          {more('방송·언론 더 보기', media.slice(3), 'media-evidence')}
+          <VisitCta title="방송에 나온 그 짜장면집입니다" />
+        </div>
+        </> : <>
+        <div className="evidence-block" id="trust-certificates">
+          <span className="trust-label">인증·수상</span><h2 className="trust-headline"><span className="trust-mobile-emphasis">한식의 경험</span>을 한 그릇에 담습니다</h2>
+          <p className="evidence-intro">한식과 발효의 경험에 <span className="trust-copy-emphasis">192시간 숙성의 정성</span>을 더했습니다.</p>
+          {cards(certificates, 'main-certificates')}
+          <p className="evidence-hint">사진을 누르면 문서를 크게 볼 수 있습니다</p>
+          {more('대표 인증서 보기', relatedCertificates)}
+          {more('한식·발효 자격', qualifications)}
+          {more('수상·평가', awards)}
+          {more('교육·대외활동', education)}
+        </div>
+        <div className="evidence-block" id="trust-sharing">
+          <span className="trust-label">나눔·후원</span><h2 className="trust-headline">따뜻한 한 끼를 함께 나눕니다</h2>
+          <div className="sharing-story">
+            <div><h3><span className="support-org-emphasis">동구아름다운복지관</span>과 함께합니다</h3>
+              <p>지역사회 장애인분들과 일상을 나누며 <span className="trust-copy-emphasis">꾸준히 후원</span>하고 있습니다.</p>
+              <ul className="sharing-actions"><li>후원금 전달</li><li>매장 식사 지원</li><li>매달 감자탕용 등뼈 지원</li></ul>
+              <p>직접 짜장면을 만들어 대접하는 <span className="trust-copy-emphasis">식사 봉사</span>에도 함께했습니다.</p>
+            </div>
+            <figure><img src="/trust/photo-19.jpg" alt="짜장면 식사 봉사를 위해 준비한 재료" loading="lazy" /><figcaption>식사 봉사를 위해 준비한 재료</figcaption></figure>
+          </div>
+          {cards(support, 'support-evidence')}
+          {more('나눔·봉사 표창 보기', serviceAwards)}
+        </div>
 
-      <Social />
+        </>}
+      </div>
 
       <dialog ref={viewer} className="evidence-viewer" onClose={() => setSelected(null)} onClick={event => { if (event.target === event.currentTarget) viewer.current.close(); }}>
         {selected && <>
@@ -198,10 +203,9 @@ export default function Trust() {
       </dialog>
 
       <style>{`
-        .trust-shortcuts { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
-        .trust-shortcuts a { padding:10px 18px; border:1px solid #d8d3c9; border-radius:24px; color:#285342; text-decoration:none; font-size:14px; font-weight:700; }
-        .trust-shortcuts a:hover { background:#ecefe9; }
         .evidence-block { margin-bottom:80px; scroll-margin-top:100px; }
+        .evidence-block:last-child { margin-bottom:0; }
+        .real-voice-block { margin-bottom:80px; }
         .evidence-intro { max-width:760px; line-height:1.8; margin:0 0 28px; color:#444; word-break:keep-all; }
         .evidence-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
         .evidence-card { min-width:0; display:flex; flex-direction:column; border:1px solid #ded8ce; border-radius:10px; overflow:hidden; background:#fffdf8; }
@@ -237,13 +241,13 @@ export default function Trust() {
         .viewer-picture { height:65dvh; }
         .viewer-picture img { width:100%; height:100%; object-fit:contain; }
         .viewer-original { display:inline-block; margin-top:14px; color:#285342; font-size:13px; }
-        .trust-shortcuts a:focus-visible, .evidence-photo:focus-visible, .evidence-more summary:focus-visible, .viewer-header button:focus-visible { outline:3px solid #39795d; outline-offset:-3px; }
+        .evidence-photo:focus-visible, .evidence-more summary:focus-visible, .viewer-header button:focus-visible { outline:3px solid #39795d; outline-offset:-3px; }
         @media(max-width:900px) { .evidence-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .main-certificates { grid-template-columns:repeat(3,minmax(0,1fr)); } .main-certificates .evidence-photo { height:240px; padding:12px; } .sharing-story { grid-template-columns:1fr; } }
-        @media(max-width:540px) { .evidence-grid, .main-certificates, .support-evidence { grid-template-columns:1fr; } .evidence-block { margin-bottom:56px; } .main-certificates .evidence-photo { height:240px; } .evidence-photo { height:260px; } .evidence-card > div { padding:16px; } .evidence-more > .evidence-grid { padding:12px; } .sharing-story { padding:20px; } .sharing-story h3 { font-size:20px; } .evidence-viewer { padding:16px; } .viewer-header h2 { font-size:17px; } .trust-shortcuts a { padding:10px 14px; } }
+        @media(max-width:540px) { .evidence-grid, .main-certificates, .support-evidence { grid-template-columns:1fr; } .evidence-block { margin-bottom:56px; } .main-certificates .evidence-photo { height:240px; } .evidence-photo { height:260px; } .evidence-card > div { padding:16px; } .evidence-more > .evidence-grid { padding:12px; } .sharing-story { padding:20px; } .sharing-story h3 { font-size:20px; } .evidence-viewer { padding:16px; } .viewer-header h2 { font-size:17px; } }
 
         .trust-draft-section {
           background-color: var(--brand-section-bg);
-          padding: 100px 0 0;
+          padding: 100px 0;
           position: relative;
           border-top: 1px solid var(--brand-section-divider);
         }
@@ -540,6 +544,8 @@ export default function Trust() {
           gap: 16px;
         }
 
+        .review-more { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 16px; border-radius: 999px; background: #03a94d; color: #ffffff; font-size: 17px; font-weight: 800; }
+
         .review-card {
           background-color: var(--brand-card-frame);
           border: 1px solid var(--brand-card-border);
@@ -580,7 +586,8 @@ export default function Trust() {
         }
 
         @media (max-width: 767px) {
-          .trust-draft-section { padding: 24px 0; }
+          .trust-draft-section { padding: 24px 0 40px; }
+          .real-voice-block { margin-bottom: 48px; }
 
           .credential-title-emphasis,
           .trust-media-headline-emphasis { color: #9B3A2E; }
