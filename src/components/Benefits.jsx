@@ -13,7 +13,7 @@ export default function Benefits() {
     <section id="benefits" className="benefits-section" aria-labelledby="benefits-title">
       <div className="container">
         <h2 id="benefits-title" className="benefits-title">짜장면 시켰을 뿐인데,<br />부침개부터 부칩니다</h2>
-        <p className="benefits-joke">기분 좋게 웃어 주시면 <strong>0원</strong>, <br />인상 쓰시면 <strong>빵원</strong></p>
+        <p className="benefits-joke">기분 좋게 웃어 주시면 <strong>0원</strong>, <br />미소를 아끼셔도 <strong>빵원</strong></p>
 
         <div className="benefits-grid">
           <article className="benefit benefit-pancake">
