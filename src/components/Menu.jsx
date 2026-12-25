@@ -9,7 +9,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '192시간 숙성 돌짜장',
       description: '담백하고 깊은 짜장 맛을 그대로 즐기는 기본 돌짜장',
-      image: '/images/menu-aged.webp',
+      image: '/images/menu-aged-cream.webp',
       imageScale: 1.08,
       imagePosition: 'center 52%',
       badge: '대표 메뉴'
@@ -21,7 +21,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '추부깻잎 돌짜장',
       description: '향긋한 추부깻잎과 통들깨를 올려 고소하고 깔끔하게 즐기는 돌짜장',
-      image: '/images/menu-chubu.webp',
+      image: '/images/menu-chubu-cream.webp',
       imageScale: 1.03,
       imagePosition: 'center 51%',
       badge: '한식 대표'
@@ -32,7 +32,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
       description: '청양고추를 올려 화끈하고 칼칼하게 즐기는 돌짜장',
-      image: '/images/menu-cheongyang-board.webp',
+      image: '/images/menu-cheongyang-cream.webp',
       imageScale: 1.00,
       imagePosition: 'center',
       badge: '대표 메뉴'
@@ -56,7 +56,7 @@ export default function Menu() {
       photoTitle: '메뉴 사진 공간',
       photoGuide: '만인산 둥지 갈비찜',
       description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵칼한 갈비찜',
-      image: '/images/menu-galbi.webp',
+      image: '/images/menu-galbi-cream.webp',
       imageScale: 1.05,
       imagePosition: 'center center',
       imageTranslateY: -5,
@@ -111,7 +111,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '날치알 돌판 비빔밥',
       description: '돌판에 비벼 먹는 완벽한 마무리.',
-    image: '/images/side-rice.webp'
+    image: '/images/side-rice-real.webp'
     },
     {
       id: 'side-cabbage',
@@ -119,7 +119,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '아삭 양배추 칠리',
       description: '새콤달콤한 양배추 샐러드에\n바삭한 튀김만두를 감싸 먹는 메뉴.\n입안이 산뜻하고 개운해지는 칠리 비빔만두.',
-    image: '/images/side-cabbage.webp'
+    image: '/images/side-dumpling-real.webp'
     },
     {
       id: 'side-pancake',
@@ -128,7 +128,7 @@ export default function Menu() {
       photoTitle: '사이드 사진 공간',
       photoGuide: '김치부침개',
       description: '돌짜장이 나오는 동안 따끈하게 즐겨보세요.',
-      image: '/images/side-pancake.webp'
+      image: '/images/side-pancake-real.webp'
     }
   ];
 
@@ -256,7 +256,7 @@ export default function Menu() {
 
           <div className="set-picker animate-fade-in">
             <img
-              src="/images/set-mugeunji.webp"
+              src="/images/set-mugeunji-cream.webp"
               alt="묵은지 쌈 돌짜장과 만인산 둥지 갈비찜이 함께 나온 세트"
               width="1200"
               height="800"
