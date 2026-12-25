@@ -329,17 +329,6 @@ export default function Menu() {
           </div>
         </div>
 
-        <div className="free-block">
-          <h2 className="free-title">짜장면 시켰을 뿐인데,<br />부침개부터 부칩니다</h2>
-          <ul className="free-list">
-            <li><strong>김치부침개 반죽</strong><span>테이블당 하나</span></li>
-            <li><strong>상황차</strong><span>셀프</span></li>
-            <li><strong>커피</strong><span>셀프</span></li>
-            <li><strong>강냉이</strong><span>셀프</span></li>
-          </ul>
-          <p className="free-note">네 가지 모두 <strong>무료</strong>로 드립니다.</p>
-        </div>
-
         <MenuBoard />
       </div>
 
@@ -758,15 +747,6 @@ export default function Menu() {
         .set-examples dl div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 16px; }
         .set-examples dd { margin: 0; font-weight: 800; white-space: nowrap; }
 
-        .free-block { margin-top: 85px; padding: 36px 28px; border-radius: 22px; background: var(--brand-card-surface); border: 1px solid var(--brand-card-border); text-align: center; }
-        .free-title { margin: 0 0 24px; color: var(--brand-card-title); font-size: 34px; font-weight: 900; line-height: 1.3; letter-spacing: -0.8px; word-break: keep-all; }
-        .free-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-        .free-list li { display: flex; flex-direction: column; gap: 4px; padding: 16px 8px; border-radius: 14px; background: #fffdf8; }
-        .free-list strong { color: var(--brand-card-title); font-size: 17px; word-break: keep-all; }
-        .free-list span { color: var(--brand-card-body); font-size: 14px; }
-        .free-note { margin: 18px 0 0; color: var(--brand-card-body); font-size: 17px; }
-        .free-note strong { color: var(--brand-card-accent); }
-
         .set-choices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
         .set-choice { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-content: center; column-gap: 16px; }
         .set-choice-photo { display: block; grid-row: 1 / span 2; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; }
@@ -982,10 +962,6 @@ export default function Menu() {
           .signature-card-galbi .galbi-mobile-heading { margin-bottom: 6px; font-size: 13.5px; }
           .signature-card:not(.signature-card-mugeunji) .sig-item-desc,
           .signature-card-galbi .galbi-mobile-description { margin-bottom: 0; font-size: 14px; line-height: 1.55; }
-
-          .free-block { margin-top: 36px; padding: 26px 16px; }
-          .free-title { margin-bottom: 18px; font-size: 26px; }
-          .free-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
           .set-picker { display: block; }
           .set-picker-photo { height: auto; aspect-ratio: 3 / 2; }
           .set-picker-body { padding: 20px 16px 22px; }

@@ -7,6 +7,7 @@ import BrandPhilosophy from '../components/BrandPhilosophy';
 import Philosophy from '../components/Philosophy';
 import Menu from '../components/Menu';
 import Trust from '../components/Trust';
+import Benefits from '../components/Benefits';
 import Social from '../components/Social';
 import WhySannae from '../components/WhySannae';
 import Faq from '../components/Faq';
@@ -33,6 +34,7 @@ export default function Home() {
       
       <main>
         <Hero />
+        <Benefits />
         <Menu />
         <Trust part="proof" />
         <WhySannae />

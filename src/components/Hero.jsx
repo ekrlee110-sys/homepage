@@ -20,8 +20,8 @@ export default function Hero() {
           </p>
 
           <ul className="hero-facts">
-            <li>돌짜장 2인 <strong>29,000원</strong> · 4인이면 1인당 <strong>12,250원</strong></li>
-            <li>부침개 반죽은 테이블당 하나 <strong>그냥 드립니다</strong></li>
+            <li>김치부침개 반죽 테이블당 하나 <strong>0원</strong></li>
+            <li>상황버섯 약재차·커피·강냉이 <strong>0원</strong></li>
             <li>만인산·상소동에서 차로 <strong>5분</strong> · 주차 <strong>무료</strong></li>
           </ul>
 
