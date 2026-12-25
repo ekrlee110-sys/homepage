@@ -20,27 +20,31 @@ export default function Benefits() {
             <img src="/images/side-pancake.webp" alt="노릇하게 부친 김치부침개" loading="lazy" />
             <div>
               <div className="benefit-head"><h3>김치부침개 반죽</h3><span className="benefit-zero">0원</span></div>
-              <p>테이블마다 하나씩 드립니다. 돌짜장을 기다리는 동안 직접 부쳐 드세요.</p>
+              <p className="benefit-lead">0원이어도 배추는 국내산입니다</p>
+              <p><strong>국내산 배추로 담근 김치</strong>를 넣은 반죽을 테이블마다 하나씩 드립니다. 돌짜장을 기다리는 동안 직접 부쳐 드세요.</p>
               <p className="benefit-value">하나 더 추가하면 5,000원, <strong>첫 하나는 0원</strong></p>
             </div>
           </article>
 
           <article className="benefit benefit-tea">
-            <div className="benefit-head"><h3>상황버섯 약재차</h3><span className="benefit-zero">0원</span></div>
-            <p>상황버섯 달인 물에 네 가지 약재를 더 넣고 우렸습니다. 따끈하게 한 잔 드세요.</p>
+            <div className="benefit-head"><h3>9시간 우린 상황버섯 한방차</h3><span className="benefit-zero">0원</span></div>
+            <p className="benefit-lead">어머니께 드리는 마음으로 달입니다</p>
+            <p>9시간 우린 상황버섯에 엄나무, 황기, 감초, 대추를 넣고, 내가 마신다는 생각으로 <strong>한 번 더 정성껏</strong> 달였습니다.</p>
             <ul className="tea-herbs" aria-label="차에 들어가는 재료">
               {teaHerbs.map((herb) => <li key={herb}>{herb}</li>)}
             </ul>
           </article>
 
           <article className="benefit">
-            <div className="benefit-head"><h3>강냉이</h3><span className="benefit-zero">0원</span></div>
-            <p>고소한 옥수수 뻥튀기, 셀프로 드세요.</p>
+            <div className="benefit-head"><h3>추억의 옥수수 강냉이</h3><span className="benefit-zero">0원</span></div>
+            <p className="benefit-lead">“뻥이요!” 소리에 귀를 막던 그 시절</p>
+            <p>장날이면 한 봉지 안고 오던 고소한 뻥튀기, 그 맛 그대로 셀프로 즐기세요.</p>
           </article>
 
           <article className="benefit">
-            <div className="benefit-head"><h3>원두커피</h3><span className="benefit-zero">0원</span></div>
-            <p>식사 뒤 커피 한 잔, 셀프로 드세요.</p>
+            <div className="benefit-head"><h3>최고급 원두커피</h3><span className="benefit-zero">0원</span></div>
+            <p className="benefit-lead">커피 전문점은 아니지만, 원두만은 최고급</p>
+            <p>식사의 마지막 한 잔까지 좋은 원두로 내립니다. 셀프로 즐기세요.</p>
           </article>
         </div>
 
@@ -75,8 +79,10 @@ export default function Benefits() {
         .benefit h3 { margin: 0; color: #17130f; font-size: 24px; font-weight: 900; line-height: 1.3; letter-spacing: -0.6px; }
         .benefit-zero { flex: none; padding: 4px 14px; border-radius: 8px; background: #c80000; color: #ffffff; font-size: 22px; font-weight: 900; line-height: 1.4; }
         .benefit p { margin: 0; color: #443830; font-size: 17px; line-height: 1.6; }
+        .benefit .benefit-lead { margin-bottom: 4px; color: #8c2d19; font-size: 18px; font-weight: 800; line-height: 1.45; }
+        .benefit p strong { color: #17130f; font-weight: 800; }
         .benefit .benefit-value { margin-top: 10px; color: #17130f; font-weight: 500; }
-        .benefit-value strong { color: #c80000; font-weight: 800; }
+        .benefit .benefit-value strong { color: #c80000; font-weight: 800; }
         .tea-herbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
         .tea-herbs li { padding: 7px 15px; border-radius: 8px; background: #f6ead2; color: #5a3313; font-size: 16px; font-weight: 700; }
         .benefits-price { margin-top: 16px; padding: 28px 24px; border-radius: 18px; background: #17130f; text-align: center; }
@@ -101,9 +107,8 @@ export default function Benefits() {
           .benefit h3 { font-size: 20px; }
           .benefit-zero { padding: 3px 10px; font-size: 18px; }
           .benefit p { font-size: 16px; }
-          .benefit:not(.benefit-pancake):not(.benefit-tea) { padding: 16px 12px; }
-          .benefit:not(.benefit-pancake):not(.benefit-tea) h3 { font-size: 18px; }
-          .benefit:not(.benefit-pancake):not(.benefit-tea) .benefit-head { gap: 4px; }
+          .benefits-grid { grid-template-columns: minmax(0, 1fr); }
+          .benefit .benefit-lead { font-size: 16.5px; }
           .tea-herbs { gap: 6px; }
           .tea-herbs li { padding: 6px 10px; font-size: 15px; }
           .benefits-price { margin-top: 10px; padding: 22px 12px; border-radius: 14px; }

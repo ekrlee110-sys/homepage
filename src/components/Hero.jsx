@@ -20,8 +20,8 @@ export default function Hero() {
           </p>
 
           <ul className="hero-facts">
-            <li>김치부침개 반죽 테이블당 하나 <strong>0원</strong></li>
-            <li>상황버섯 약재차·커피·강냉이 <strong>0원</strong></li>
+            <li>국내산 배추 김치부침개 반죽 <strong>0원</strong></li>
+            <li>상황버섯 한방차·커피·강냉이 <strong>0원</strong></li>
             <li>만인산·상소동에서 차로 <strong>5분</strong> · 주차 <strong>무료</strong></li>
           </ul>
 
