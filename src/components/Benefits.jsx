@@ -21,7 +21,7 @@ export default function Benefits() {
             <div>
               <div className="benefit-head"><h3>김치부침개 반죽</h3><span className="benefit-zero">0원</span></div>
               <p className="benefit-lead">0원이어도 배추는 국내산입니다</p>
-              <p><strong>국내산 배추로 담근 김치</strong>를 넣은 반죽을 테이블마다 하나씩 드립니다. 돌짜장을 기다리는 동안 직접 부쳐 드세요.</p>
+              <p><strong>국내산 배추로 담근 맛깔난 김치</strong>를 넣은 반죽을 테이블마다 하나씩 드립니다. 돌짜장을 기다리는 동안 직접 부쳐 드세요.</p>
               <p className="benefit-value">하나 더 추가하면 5,000원, <strong>첫 하나는 0원</strong></p>
             </div>
           </article>
