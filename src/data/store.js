@@ -20,6 +20,15 @@ export function visitStatus(now = new Date()) {
   return day === 0 ? '오늘은 마감 · 월요일은 쉽니다' : '오늘은 마감 · 내일 뵙겠습니다';
 }
 
+// 바깥 채널 주소. 틱톡은 주소를 받으면 넣는다. 비워 두면 화면에 나오지 않는다.
+export const channelUrls = {
+  naverPlace: 'https://m.place.naver.com/restaurant/1247811128/home',
+  blog: 'https://blog.naver.com/sannaedol_zzajang',
+  instagram: 'https://www.instagram.com/sannaedol_zzajang/',
+  youtube: 'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA/shorts',
+  tiktok: '',
+};
+
 export const store = {
   name: '산내돌짜장 대전본점',
   phone: '042-282-0457',
@@ -114,5 +123,6 @@ export const restaurantJsonLd = {
     NAVER_PLACE_URL,
     'https://blog.naver.com/sannaedol_zzajang',
     'https://www.instagram.com/sannaedol_zzajang/',
+    'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA',
   ],
 };

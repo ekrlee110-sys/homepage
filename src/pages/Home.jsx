@@ -37,13 +37,13 @@ export default function Home() {
         <Benefits />
         <Menu />
         <Trust part="proof" />
+        <Social />
         <WhySannae />
         <Philosophy />
         <Story />
         <HanokSpace />
         <BrandPhilosophy />
         <Trust part="credentials" />
-        <Social />
         <Faq />
         <Reservation />
       </main>
