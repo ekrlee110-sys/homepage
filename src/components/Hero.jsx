@@ -16,8 +16,8 @@ export default function Hero() {
 
           <p className="hero-narrative">
             뜨거운 돌판 짜장에 갈빗살과 파채를 올려<br />
-            개운한 묵은지에 돌돌 말아 한입 먹으면,
-            <strong className="hero-wow">“아, 이래서 한식 짜장면이구나!”</strong>
+            개운한 묵은지에 푸짐하게 쌈 싸 드시면,
+            <strong className="hero-wow">“아, 이래서<br />싸 먹는 한식 짜장면이구나!”</strong>
           </p>
 
           <ul className="hero-facts">
@@ -142,7 +142,7 @@ export default function Hero() {
           margin-top: 6px;
           color: #a3271a;
           font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif;
-          font-size: clamp(18px, 5.9vw, 28px);
+          font-size: clamp(20px, 6.6vw, 30px);
           white-space: nowrap;
           font-weight: 700;
           line-height: 1.4;
