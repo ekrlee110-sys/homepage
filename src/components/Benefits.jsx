@@ -19,9 +19,9 @@ export default function Benefits() {
           <article className="benefit benefit-pancake">
             <img src="/images/side-pancake.webp" alt="노릇하게 부친 김치부침개" loading="lazy" />
             <div>
-              <div className="benefit-head"><h3>김치부침개 반죽</h3><span className="benefit-zero">0원</span></div>
-              <p className="benefit-lead">0원이어도 배추는 국내산입니다</p>
-              <p><strong>국내산 배추로 담근 맛깔난 김치</strong>를 넣은 반죽을 테이블마다 하나씩 드립니다. 돌짜장을 기다리는 동안 직접 부쳐 드세요.</p>
+              <p className="pancake-intro"><strong>국내산 배추</strong>로 담근<br />맛깔난 김치로 부치는</p>
+              <div className="benefit-head"><h3>김치부침개</h3><span className="benefit-zero">0원</span></div>
+              <p><strong>바삭하고 쫀득한</strong> 김치부침개 반죽을 테이블마다 하나씩 드립니다. 돌짜장을 기다리는 동안 직접 부쳐 드세요.</p>
               <p className="benefit-value">하나 더 추가하면 5,000원, <strong>첫 하나는 0원</strong></p>
             </div>
           </article>
@@ -72,7 +72,7 @@ export default function Benefits() {
         .benefits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
         .benefit { padding: 24px; border-radius: 18px; background: #ffffff; }
         .benefit-pancake { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 28px; padding: 0; overflow: hidden; }
-        .benefit-pancake img { display: block; width: 100%; height: 250px; object-fit: cover; }
+        .benefit-pancake img { display: block; width: 100%; height: 100%; min-height: 250px; max-height: 300px; object-fit: cover; }
         .benefit-pancake > div { padding: 20px 28px 20px 0; }
         .benefit-tea { grid-column: 1 / -1; }
         .benefit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
@@ -81,6 +81,9 @@ export default function Benefits() {
         .benefit p { margin: 0; color: #443830; font-size: 17px; line-height: 1.6; }
         .benefit .benefit-lead { margin-bottom: 4px; color: #8c2d19; font-size: 18px; font-weight: 800; line-height: 1.45; }
         .benefit p strong { color: #17130f; font-weight: 800; }
+        .benefit .pancake-intro { margin-bottom: 2px; color: #6b3a22; font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif; font-size: 23px; font-weight: 500; line-height: 1.5; }
+        .benefit .pancake-intro strong { color: #a3271a; font-weight: 700; box-shadow: inset 0 -0.42em 0 #ffe09a; }
+        .benefit-pancake .benefit-head h3 { font-size: 34px; }
         .benefit .benefit-value { margin-top: 10px; color: #17130f; font-weight: 500; }
         .benefit .benefit-value strong { color: #c80000; font-weight: 800; }
         .tea-herbs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
@@ -102,9 +105,11 @@ export default function Benefits() {
           .benefits-grid { gap: 10px; }
           .benefit { padding: 18px 16px; border-radius: 14px; }
           .benefit-pancake { display: block; padding: 0; }
-          .benefit-pancake img { height: 180px; }
+          .benefit-pancake img { height: 180px; min-height: 0; }
           .benefit-pancake > div { padding: 16px; }
           .benefit h3 { font-size: 20px; }
+          .benefit .pancake-intro { font-size: 20px; }
+          .benefit-pancake .benefit-head h3 { font-size: 30px; }
           .benefit-zero { padding: 3px 10px; font-size: 18px; }
           .benefit p { font-size: 16px; }
           .benefits-grid { grid-template-columns: minmax(0, 1fr); }
