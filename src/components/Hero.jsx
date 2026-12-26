@@ -1,13 +1,26 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapPin } from 'lucide-react';
-import { NAVER_PLACE_URL } from '../data/store';
+import { NAVER_PLACE_URL, heroNotice } from '../data/store';
 
 export default function Hero() {
+  // 만들어 둔 첫 화면과 어긋나지 않도록 날짜가 지났는지는 화면이 뜬 뒤에 확인한다.
+  const [showNotice, setShowNotice] = useState(Boolean(heroNotice));
+  useEffect(() => {
+    if (!heroNotice) return undefined;
+    const update = () => setShowNotice(Date.now() < Date.parse(heroNotice.until));
+    update();
+    const timer = setInterval(update, 60000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="hero-draft-section">
       <div className="hero-draft-container container">
         {/* Left Text Content */}
         <div className="hero-left-content">
+          {showNotice && (
+            <p className="hero-notice"><b>{heroNotice.greeting}</b> <strong>{heroNotice.title}</strong> <span>{heroNotice.detail}</span></p>
+          )}
           <p className="hero-tagline">대전 동구 한옥 짜장면집, 산내돌짜장</p>
           <h1 className="hero-headline">
             짜장면을<br />
@@ -107,6 +120,19 @@ export default function Hero() {
           margin-bottom: 32px;
           letter-spacing: -0.3px;
         }
+
+        .hero-notice {
+          margin: 0 0 16px;
+          padding: 12px 18px;
+          border-radius: 14px;
+          background: #8c2d19;
+          color: #ffffff;
+          font-size: 16px;
+          line-height: 1.5;
+          word-break: keep-all;
+        }
+        .hero-notice b, .hero-notice strong, .hero-notice span { display: block; }
+        .hero-notice b { color: #ffe3bd; font-size: 20px; font-weight: 800; }
 
         .hero-tagline {
           margin: 0 0 12px;
@@ -305,6 +331,7 @@ export default function Hero() {
             overflow-wrap: normal;
           }
 
+          .hero-notice { width: 100%; margin-bottom: 12px; }
           .hero-tagline { margin-bottom: 8px; font-size: 16px; }
           .hero-facts { width: 100%; margin-bottom: 20px; padding: 14px 12px; font-size: clamp(14px, 4vw, 16px); }
 
