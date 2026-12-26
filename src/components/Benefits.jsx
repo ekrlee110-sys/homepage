@@ -62,21 +62,23 @@ export default function Benefits() {
             </div>
           </article>
 
-          <article className="benefit benefit-side">
-            <img src="/images/benefit-popcorn.webp" alt="매장 셀프 코너의 추억의 뻥튀기 통" width="340" height="340" loading="lazy" />
+          <article className="benefit benefit-side benefit-popcorn">
+            <img src="/images/benefit-popcorn-1952.webp" alt="1952년 부산, 뻥튀기 터지는 소리에 귀를 막은 아이들과 뻥튀기 장수" width="1000" height="960" loading="lazy" />
             <div>
               <p className="benefit-intro">어린 시절 즐겨 먹던</p>
               <div className="benefit-head"><h3>추억의 옥수수 강냉이</h3><span className="benefit-zero">0원</span></div>
               <p>“뻥이요!” 소리에 귀를 막던 그 시절의 고소한 맛. 식사 후 바깥에서 한 줌 즐기세요.</p>
+              <p className="benefit-credit">사진은 1952년 부산의 뻥튀기 장수입니다. 부경근대사료연구소 김한근 · 한국저작권위원회 · 공유마당 CC BY (일부 자름)</p>
             </div>
           </article>
 
           <article className="benefit benefit-side">
-            <img src="/images/benefit-coffee.webp" alt="매장 셀프 코너의 원두커피 기계" width="400" height="400" loading="lazy" />
+            <img src="/images/benefit-coffee-beans.webp" alt="가까이에서 본 커피 원두" width="1000" height="960" loading="lazy" />
             <div>
               <p className="benefit-intro">식사 후에 한 잔</p>
               <div className="benefit-head"><h3>갓 내린 원두커피</h3><span className="benefit-zero">0원</span></div>
               <p>커피 전문점은 아니지만, <strong>원두만은 이름난 카페 부럽지 않습니다.</strong></p>
+              <p className="benefit-credit">사진 Theo Crazzolara · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (일부 자름)</p>
             </div>
           </article>
         </div>
@@ -116,9 +118,11 @@ export default function Benefits() {
         .benefit-tea { display: grid; grid-template-columns: 1fr 1.5fr; align-items: center; }
         .benefit-tea > img { height: 100%; min-height: 230px; }
         .benefit-tea > div { padding: 24px; }
-        .benefit-side { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: center; }
+        .benefit-side { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; }
         .benefit-side > img { height: 100%; min-height: 190px; }
-        .benefit-side > img { object-position: 62% center; }
+        .benefit-side > img { object-position: center 20%; }
+        .benefit .benefit-credit { margin-top: 8px; color: #6b5d52; font-size: 12.5px; line-height: 1.45; }
+        .benefit-credit a { color: inherit; }
         .benefit-side > div { padding: 20px; }
         .benefit .benefit-intro { margin-bottom: 2px; color: #a3271a; font-family: 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif; font-size: 20px; font-weight: 700; line-height: 1.45; }
         .benefit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
@@ -157,15 +161,16 @@ export default function Benefits() {
           .benefit-tea { display: block; }
           .benefit-tea > img { height: 165px; min-height: 0; }
           .benefit-tea > div { padding: 14px 16px 18px; }
-          .benefit-side { grid-template-columns: 112px minmax(0, 1fr); }
-          .benefit-side > img { min-height: 170px; }
-          .benefit-side > div { padding: 14px; }
+          .benefit-side { display: block; }
+          .benefit-side > img { height: 165px; min-height: 0; }
+          .benefit-popcorn > img { height: auto; aspect-ratio: 3 / 2; object-position: center 12%; }
+          .benefit-side > div { padding: 14px 16px 18px; }
           .benefit .benefit-intro { font-size: 17.5px; }
           .benefit h3 { font-size: 22px; }
-          .benefit-side h3 { font-size: 19px; word-break: keep-all; }
+          .benefit-side h3 { font-size: 22px; }
           .benefit-zero { padding: 3px 9px; font-size: 17px; }
           .benefit p { font-size: 16px; }
-          .benefit-side p:last-child { font-size: 15.5px; }
+          .benefit-side p:not(.benefit-intro, .benefit-credit) { font-size: 15.5px; }
           .tea-herbs { gap: 6px; }
           .tea-herbs li { padding: 5px 12px; font-size: 15px; }
           .benefits-price { margin-top: 10px; padding: 22px 12px; border-radius: 14px; }
