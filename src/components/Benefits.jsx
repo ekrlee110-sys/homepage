@@ -40,7 +40,7 @@ export default function Benefits() {
               <p><strong>국내산 배추로</strong> 담근 맛깔난 김치</p>
             </div>
             <div className="pancake-body">
-              <img src="/images/benefit-pancake.webp" alt="매장에서 노릇하고 바삭하게 부친 김치부침개" width="1200" height="675" loading="lazy" />
+              <img src="/images/benefit-pancake.webp" alt="국내산 배추로 담근 맛깔난 김치로 노릇하고 바삭하게 부친 김치부침개" width="1200" height="675" loading="lazy" />
               <div>
                 <p className="benefit-intro">고소하게 부쳐 먹는</p>
                 <div className="benefit-head"><h3>김치부침개</h3><span className="benefit-zero">0원</span></div>
