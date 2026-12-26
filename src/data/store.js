@@ -20,6 +20,14 @@ export function visitStatus(now = new Date()) {
   return day === 0 ? '오늘은 마감 · 월요일은 쉽니다' : '오늘은 마감 · 내일 뵙겠습니다';
 }
 
+// 첫 화면 알림. until(한국 시각)이 지나면 화면에서 저절로 사라진다. 알릴 것이 없으면 null로 둔다.
+export const heroNotice = {
+  greeting: '새해 복 많이 받으세요',
+  title: '1월 1일(금) 새해 첫날 정상영업합니다.',
+  detail: '11:00~20:00, 마지막 주문 19:20',
+  until: '2027-01-02T00:00:00+09:00',
+};
+
 export const CATCHTABLE_URL = 'https://app.catchtable.co.kr/ct/shop/sndjj_daejeon';
 
 // 바깥 채널 주소. 비워 두면 화면에 나오지 않는다.
