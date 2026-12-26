@@ -11,9 +11,9 @@ export function visitStatus(now = new Date()) {
   const day = korea.getUTCDay();
   const minute = korea.getUTCHours() * 60 + korea.getUTCMinutes();
   const opens = day === 0 || day === 6 ? 660 : 690;
-  const openText = opens === 660 ? '오전 11시' : '오전 11시 30분';
-  if (day === 1) return '월요일은 쉽니다 (공휴일이면 정상영업)';
-  if (minute < opens) return `오늘 ${openText}에 문을 엽니다`;
+  const openText = opens === 660 ? '오늘 오전 11시에 문을 엽니다' : '오늘 오전 11시 30분에 엽니다 (공휴일은 11시)';
+  if (day === 1) return '월요일은 쉽니다 (공휴일이면 11시에 엽니다)';
+  if (minute < opens) return openText;
   if (minute < 930) return '지금 영업시간 · 준비시간 오후 3:30~4:30';
   if (minute < 990) return '지금은 준비시간 · 오후 4시 30분에 엽니다';
   if (minute <= 1160) return '지금 영업시간 · 마지막 주문 저녁 7:20';
@@ -24,17 +24,19 @@ export function visitStatus(now = new Date()) {
 export const heroNotice = {
   greeting: '새해 복 많이 받으세요',
   title: '1월 1일(금) 새해 첫날 정상영업합니다.',
-  detail: '11:30~20:00, 마지막 주문 19:20',
+  detail: '11:00~20:00, 마지막 주문 19:20',
   until: '2027-01-02T00:00:00+09:00',
 };
 
-// 바깥 채널 주소. 틱톡은 주소를 받으면 넣는다. 비워 두면 화면에 나오지 않는다.
+export const CATCHTABLE_URL = 'https://app.catchtable.co.kr/ct/shop/sndjj_daejeon';
+
+// 바깥 채널 주소. 비워 두면 화면에 나오지 않는다.
 export const channelUrls = {
   naverPlace: 'https://m.place.naver.com/restaurant/1247811128/home',
   blog: 'https://blog.naver.com/sannaedol_zzajang',
   instagram: 'https://www.instagram.com/sannaedol_zzajang/',
   youtube: 'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA/shorts',
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@sannae_dolljjajang',
 };
 
 export const store = {
@@ -47,23 +49,27 @@ export const store = {
 export const faqs = [
   {
     q: '산내돌짜장은 어디에 있나요?',
-    a: '산내돌짜장은 대전광역시 동구 산내로 457(하소동)에 있는 한식 짜장면 전문점입니다. 대전역에서 차로 20분대, 상소동 산림욕장과 만인산 자연휴양림에서 각각 차로 약 5분 거리입니다.',
+    a: '산내돌짜장은 대전광역시 동구 산내로 457(하소동)에 있는 한식 짜장면 전문점입니다. 대전역에서 차로 20분대, 만인산 자연휴양림과 상소동 산림욕장에서 각각 차로 약 5분 거리입니다.',
   },
   {
     q: '영업시간과 휴무일은 언제인가요?',
-    a: '산내돌짜장은 화~금 11시 30분, 토·일 11시에 열고 20시에 닫습니다. 브레이크타임은 주말을 포함해 15시 30분~16시 30분이고, 라스트오더는 19시 20분입니다. 매주 월요일에 쉬며, 월요일이 공휴일이면 정상영업합니다.',
+    a: '산내돌짜장은 화~금 11시 30분, 토·일과 공휴일 11시에 열고 20시에 닫습니다. 브레이크타임은 주말을 포함해 15시 30분~16시 30분이고, 라스트오더는 19시 20분입니다. 매주 월요일에 쉬며, 월요일이 공휴일이면 11시에 열어 정상영업합니다.',
+  },
+  {
+    q: '가격은 얼마인가요?',
+    a: '192숙성 돌짜장은 2인 29,000원, 3인 39,000원, 4인 49,000원입니다. 다른 돌짜장은 2인 기준 33,000원부터 39,000원까지이고, 1인 추가 시 10,000원이 더해집니다. 둥지갈비찜(소)이 함께 나오는 2인 세트는 49,000원부터 있습니다.',
   },
   {
     q: '3명, 4명이 가면 돌판이 몇 개 나오나요?',
     a: '산내돌짜장은 3인, 4인 세트도 돌짜장이 돌판 하나에 나오고, 인원에 맞춰 양이 늘어납니다. 한 테이블에 한 판씩 조리해 뜨거운 돌판 그대로 내어 드립니다. 갈비찜이 함께 나오는 세트는 모두 2인, 3인, 4인이 있습니다.',
   },
   {
-    q: '세트의 갈비찜 양은 정해져 있나요?',
-    a: '아니요, 소·중·대 중에서 고르시면 됩니다. 돌짜장 종류와 인원을 정하신 뒤, 드시고 싶은 만큼 갈비찜 크기를 선택해 주세요.',
+    q: '세트의 갈비찜을 더 큰 것으로 바꿀 수 있나요?',
+    a: '네, 소·중·대 중에서 고르실 수 있습니다. 세트 가격은 갈비찜(소) 기준이고, 중으로 바꾸시면 9,000원, 대로 바꾸시면 22,000원이 더해집니다. 예를 들어 192숙성 돌짜장 2인 세트는 소 49,000원, 중 58,000원, 대 71,000원입니다.',
   },
   {
     q: '묵은지 쌈 돌짜장 세트는 어떻게 먹나요?',
-    a: '덜어 놓은 짜장면을 맵칼한 갈비 양념과 먼저 잘 섞은 뒤, 묵은지에 갈빗살, 파채와 함께 올려 돌돌 말아 드시면 됩니다. 묵은지는 국내산 배추로 담가 6개월 이상 저온 숙성한 것을 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
+    a: '덜어 놓은 짜장면을 맵달한 갈비 양념과 먼저 잘 섞은 뒤, 묵은지에 갈빗살, 파채와 함께 올려 돌돌 말아 드시면 됩니다. 묵은지는 국내산 배추로 담근 맛깔난 김치를 6개월 이상 저온에서 숙성하고, 푹 쪄낸 뒤 12시간 더 숙성해 부드럽고 개운합니다.',
   },
   {
     q: '짜장에 고기가 들어가나요?',
@@ -75,11 +81,11 @@ export const faqs = [
   },
   {
     q: '무료로 주는 것은 무엇인가요?',
-    a: '국내산 배추로 담근 김치를 넣은 김치부침개 반죽을 테이블마다 하나씩 드립니다. 상황버섯차, 옥수수 강냉이, 원두커피도 셀프 코너에서 무료로 드실 수 있습니다.',
+    a: '국내산 배추로 담근 맛깔난 김치를 듬뿍 넣은 김치부침개 반죽을 테이블마다 하나씩 드립니다. 상황버섯차, 옥수수 강냉이, 원두커피도 셀프 코너에서 무료로 드실 수 있습니다.',
   },
   {
     q: '주차할 수 있나요?',
-    a: '네, 산내돌짜장은 주차가 무료입니다.',
+    a: '네, 산내돌짜장은 주차가 무료입니다. 매장 전용 주차장과 식당 옆 골목길에 세우시면 됩니다.',
   },
   {
     q: '예약할 수 있나요?',
@@ -100,7 +106,7 @@ export const faqs = [
 ];
 
 const weekdays = ['Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-const weekend = ['Saturday', 'Sunday'];
+const weekend = ['Saturday', 'Sunday', 'PublicHolidays'];
 const hours = (dayOfWeek, opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes });
 
 export const restaurantJsonLd = {
@@ -132,5 +138,7 @@ export const restaurantJsonLd = {
     'https://blog.naver.com/sannaedol_zzajang',
     'https://www.instagram.com/sannaedol_zzajang/',
     'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA',
+    channelUrls.tiktok,
+    CATCHTABLE_URL,
   ],
 };

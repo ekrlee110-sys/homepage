@@ -10,7 +10,7 @@ export default function WhySannae() {
       imagePosition: 'center 72%',
       tallPhoto: true,
       title: '비벼 먹고, 싸 먹는 한식 쌈 돌짜장',
-      desc: '맛을 따라 하기보다 맛있게 먹는 방법을 만듭니다. 짜장면을 맵칼한 갈비 양념에 비빈 뒤, 갈빗살과 파채를 올려 개운한 묵은지에 말아 드십니다.'
+      desc: '맛을 따라 하기보다 맛있게 먹는 방법을 만듭니다. 짜장면을 맵달한 갈비 양념에 비빈 뒤, 갈빗살과 파채를 올려 개운한 묵은지에 말아 드십니다.'
     },
     {
       id: 1,
@@ -34,7 +34,7 @@ export default function WhySannae() {
       imageAlt: '상소동 산림욕장 돌탑과 만인산 자연휴양림 연못 이미지',
       imagePosition: 'center center',
       title: '대전 동구 8경과 함께',
-      desc: '상소동 산림욕장과 만인산 자연휴양림이 차로 약 5분 거리입니다.'
+      desc: '만인산 자연휴양림과 상소동 산림욕장이 차로 약 5분 거리입니다.'
     }
   ];
 

@@ -22,7 +22,7 @@ export default function VisitCta({ title }) {
       <a href={NAVER_PLACE_URL} target="_blank" rel="noopener noreferrer"><MapPin size={18} aria-hidden="true" />네이버 길찾기</a>
       <style>{`
         .visit-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 22px 26px; border-radius: 18px; background: #8c2d19; color: #ffffff; word-break: keep-all; }
-        .visit-cta strong { display: block; font-size: 22px; font-weight: 800; line-height: 1.4; letter-spacing: -0.4px; }
+        .visit-cta strong { display: block; font-size: 22px; font-weight: 800; line-height: 1.4; letter-spacing: -0.4px; text-wrap: balance; }
         .visit-cta span { display: block; margin-top: 4px; color: #ffe3bd; font-size: 16px; line-height: 1.5; }
         .visit-cta a { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #ffffff; color: #8c2d19; font-size: 17px; font-weight: 800; }
         @media (max-width: 767px) {

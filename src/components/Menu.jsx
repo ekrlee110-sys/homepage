@@ -2,13 +2,15 @@ import React from 'react';
 import MenuBoard from './MenuBoard';
 
 export default function Menu() {
+  // 가격은 메뉴판 그림, MenuBoard.jsx와 똑같이 맞춘다.
   const signatureItems = [
     {
       id: 'aged-zzajang',
-      name: '192시간 숙성 돌짜장',
+      price: '2인 29,000원',
+      name: '192숙성 돌짜장',
       photoTitle: '메뉴 사진 공간',
-      photoGuide: '192시간 숙성 돌짜장',
-      description: '담백하고 깊은 짜장 맛을 그대로 즐기는 기본 돌짜장',
+      photoGuide: '192숙성 돌짜장',
+      description: '192시간 숙성한 소스로 담백하고 깊은 짜장 맛을 그대로 즐기는 기본 돌짜장',
       image: '/images/menu-aged-cream.webp',
       imageScale: 1.08,
       imagePosition: 'center 52%',
@@ -16,6 +18,7 @@ export default function Menu() {
     },
     {
       id: 'chubu-perilla',
+      price: '2인 33,000원',
       name: '추부깻잎 돌짜장',
       subTitle: '매장에서 10분 거리, 추부에서 자란 깻잎',
       photoTitle: '메뉴 사진 공간',
@@ -28,6 +31,7 @@ export default function Menu() {
     },
     {
       id: 'cheongyang-zzajang',
+      price: '2인 35,000원',
       name: '청양고추 돌짜장',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '청양고추 돌짜장',
@@ -39,11 +43,12 @@ export default function Menu() {
     },
     {
       id: 'mugeunji-zzajang',
+      price: '2인 39,000원',
       name: '묵은지 쌈 돌짜장',
       subTitle: '대한민국 최초 묵은지 찜에 싸 먹는 한식 짜장면. 그 개운함을 즐기고 싶다면.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '묵은지 쌈 돌짜장',
-      description: '국내산 배추로 담가 6개월 이상 저온 숙성한 묵은지를 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
+      description: '국내산 배추로 담근 맛깔난 김치를 6개월 이상 저온에서 숙성합니다. 푹 쪄낸 뒤 12시간 더 숙성해 부드럽고 개운합니다.',
       image: '/images/menu-mugeunji-hot.webp',
       imageScale: 1,
       imagePosition: 'center',
@@ -51,11 +56,12 @@ export default function Menu() {
     },
     {
       id: 'maninsan-galbi',
-      name: '만인산 둥지 갈비찜',
+      price: '중 42,000원 · 대 55,000원',
+      name: '만인산 둥지갈비찜',
       subTitle: '돌짜장과 함께 곁들이는 대표 메뉴.',
       photoTitle: '메뉴 사진 공간',
-      photoGuide: '만인산 둥지 갈비찜',
-      description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵칼한 갈비찜',
+      photoGuide: '만인산 둥지갈비찜',
+      description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵달한 갈비찜',
       image: '/images/menu-galbi-cream.webp',
       imageScale: 1.05,
       imagePosition: 'center center',
@@ -97,15 +103,16 @@ export default function Menu() {
   // 네 세트는 갈비찜이 같고 돌짜장만 다르다. 사진은 돌짜장만 나온 단품 사진을 쓴다.
   const setChoices = [
     // 단품의 어두운 사진은 네 장 가운데 혼자 튀어서, 여기서는 배경이 밝은 사진을 쓴다.
-    { id: 'mugeunji-zzajang', description: '개운한 묵은지에 싸 먹는 맛', image: '/images/menu-mugeunji.webp', imageScale: 1.02, imagePosition: 'center 51%' },
-    { id: 'chubu-perilla', description: '향긋한 깻잎과 고소한 통들깨' },
-    { id: 'aged-zzajang', description: '담백하고 깊은 짜장 맛' },
-    { id: 'cheongyang-zzajang', description: '화끈하고 칼칼하게 즐기는 맛' },
+    { id: 'mugeunji-zzajang', setPrice: '2인 세트 59,000원', description: '개운한 묵은지에 싸 먹는 맛', image: '/images/menu-mugeunji.webp', imageScale: 1.02, imagePosition: 'center 51%' },
+    { id: 'chubu-perilla', setPrice: '2인 세트 53,000원', description: '향긋한 깻잎과 고소한 통들깨' },
+    { id: 'aged-zzajang', setPrice: '2인 세트 49,000원', description: '담백하고 깊은 짜장 맛' },
+    { id: 'cheongyang-zzajang', setPrice: '2인 세트 55,000원', description: '화끈하고 칼칼하게 즐기는 맛' },
   ].map((choice) => ({ ...signatureItems.find((item) => item.id === choice.id), ...choice }));
 
   const sideMenuItems = [
     {
       id: 'side-rice',
+      price: '3,000원',
       name: '날치알 돌판 비빔밥',
       subTitle: '톡톡 씹히는 날치알, 고소한 김가루, 남은 짜장 양념.',
       photoTitle: '사이드 사진 공간',
@@ -115,6 +122,7 @@ export default function Menu() {
     },
     {
       id: 'side-cabbage',
+      price: '6,800원',
       name: '아삭 양배추 칠리 비빔만두',
       photoTitle: '사이드 사진 공간',
       photoGuide: '아삭 양배추 칠리',
@@ -123,11 +131,12 @@ export default function Menu() {
     },
     {
       id: 'side-pancake',
-      name: '김치부침개',
+      price: '테이블당 1개 무료 · 추가 5,000원',
+      name: '김치부침개 반죽',
       subTitle: '직접 부쳐 먹는 재미. SELF 김치부침개.',
       photoTitle: '사이드 사진 공간',
       photoGuide: '김치부침개',
-      description: '돌짜장이 나오는 동안 따끈하게 즐겨보세요.',
+      description: '국내산 배추로 담근 맛깔난 김치를 듬뿍 넣어 반죽했습니다. 돌짜장이 나오는 동안 따끈하게 즐겨보세요.',
       image: '/images/side-pancake-real.webp'
     }
   ];
@@ -136,8 +145,8 @@ export default function Menu() {
     'aged-zzajang': '담백하고 깊은 짜장 맛',
     'chubu-perilla': '고소하고 깔끔하게',
     'cheongyang-zzajang': '화끈하고 칼칼하게',
-    'mugeunji-zzajang': '6개월 이상 저온 숙성한 묵은지',
-    'maninsan-galbi': '부드럽고 맵칼한 갈비찜'
+    'mugeunji-zzajang': '맛깔난 김치를 6개월 이상 저온에서 숙성',
+    'maninsan-galbi': '부드럽고 맵달한 갈비찜'
   };
 
   const renderSignatureDescription = (item) => {
@@ -203,12 +212,17 @@ export default function Menu() {
           <div className="galbi-mobile-intro">
             <p className="galbi-mobile-heading">돌짜장과 <span>찰떡궁합</span></p>
             <p className="galbi-mobile-description">
-              한돈 인증 돼지갈비와 파채를 함께 먹는 <strong>부드럽고 맵칼한 갈비찜</strong>
+              한돈 인증 돼지갈비와 파채를 함께 먹는 <strong>부드럽고 맵달한 갈비찜</strong>
             </p>
           </div>
         )}
         <p className={`sig-item-desc ${item.id === 'maninsan-galbi' ? 'galbi-desktop-description' : ''}`}>
           {renderSignatureDescription(item)}
+        </p>
+        <p className="menu-price">
+          {item.price.split(' · ').map((part, index) => (
+            <React.Fragment key={part}>{index > 0 && ' · '}<span>{part}</span></React.Fragment>
+          ))}
         </p>
       </div>
     </div>
@@ -248,7 +262,7 @@ export default function Menu() {
           <div className="menu-header-row animate-fade-in-up">
             <div className="menu-header-left">
               <h2 className="menu-headline set-menu-headline">
-                돌짜장과 <span className="set-menu-heading-emphasis">둥지 갈비찜</span>을 함께
+                돌짜장과 <span className="set-menu-heading-emphasis">둥지갈비찜</span>을 함께
               </h2>
               <p className="set-menu-sizes">세트, 이렇게 고르시면 됩니다.</p>
             </div>
@@ -257,7 +271,7 @@ export default function Menu() {
           <div className="set-picker animate-fade-in">
             <img
               src="/images/set-mugeunji-cream.webp"
-              alt="묵은지 쌈 돌짜장과 만인산 둥지 갈비찜이 함께 나온 세트"
+              alt="묵은지 쌈 돌짜장과 만인산 둥지갈비찜이 함께 나온 세트"
               width="1200"
               height="800"
               loading="lazy"
@@ -273,6 +287,7 @@ export default function Menu() {
                     </span>
                     <strong>{choice.name}</strong>
                     <span className="set-choice-desc">{choice.description}</span>
+                    <span className="set-choice-price">{choice.setPrice}</span>
                   </li>
                 ))}
               </ul>
@@ -281,7 +296,7 @@ export default function Menu() {
               <h3 className="set-picker-title set-picker-next">3. 갈비찜 크기를 고릅니다</h3>
               <p className="set-options">소 · 중 · 대</p>
               <div className="set-examples">
-                <p>192시간 숙성 돌짜장으로 고르면</p>
+                <p>192숙성 돌짜장으로 고르면</p>
                 <dl>
                   <div><dt>2인 + 갈비찜(소)</dt><dd>49,000원</dd></div>
                   <div><dt>3인 + 갈비찜(중)</dt><dd>68,000원</dd></div>
@@ -323,6 +338,7 @@ export default function Menu() {
                   <p className={`side-item-desc ${side.id === 'side-pancake' ? 'side-pancake-desc' : ''} ${side.id === 'side-rice' ? 'side-rice-desc' : ''} ${side.id === 'side-cabbage' ? 'side-cabbage-desc' : ''}`}>
                     {renderSideDescription(side)}
                   </p>
+                  <p className="menu-price">{side.price}</p>
                 </div>
               </div>
             ))}
@@ -540,6 +556,10 @@ export default function Menu() {
           letter-spacing: -0.2px;
         }
 
+        .menu-price { margin: 10px 0 0; color: var(--brand-card-title); font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -0.3px; word-break: keep-all; }
+
+        .menu-price span { white-space: nowrap; }
+
         .sig-card-body {
           padding: 24px 20px 22px 20px;
           background-color: var(--brand-card-surface);
@@ -749,10 +769,11 @@ export default function Menu() {
 
         .set-choices { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
         .set-choice { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-content: center; column-gap: 16px; }
-        .set-choice-photo { display: block; grid-row: 1 / span 2; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; }
+        .set-choice-photo { display: block; grid-row: 1 / span 3; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; }
         .set-choice-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
         .set-choice strong { align-self: end; color: var(--brand-card-title); font-size: 16px; line-height: 1.35; letter-spacing: -0.4px; word-break: keep-all; }
         .set-choice-desc { text-wrap: balance; margin-top: 4px; color: var(--brand-card-body); font-size: 14px; line-height: 1.5; word-break: keep-all; }
+        .set-choice-price { margin-top: 4px; color: var(--brand-card-title); font-size: 15px; font-weight: 800; line-height: 1.4; word-break: keep-all; }
 
         @media (max-width: 1024px) {
           .menu-headline {
@@ -967,6 +988,7 @@ export default function Menu() {
           .set-picker-body { padding: 20px 16px 22px; }
           .set-picker-title { margin-bottom: 14px; font-size: 20px; }
           .set-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+          .signature-card:not(.signature-card-mugeunji) .menu-price { font-size: 15.5px; }
           .set-choice { display: flex; flex-direction: column; }
           .set-choice-photo { margin-bottom: 10px; }
           .set-choice strong { align-self: auto; }
