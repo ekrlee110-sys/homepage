@@ -18,4 +18,4 @@
 - 메뉴 사진 배경은 첫 화면 묵은지 쌈 돌짜장과 같은 크림색(`*-cream.webp`)으로 맞춥니다. 대표 메뉴 큰 사진만 어두운 배경입니다. 사이드 메뉴는 매장 실제 사진(`side-*-real.webp`)입니다.
 - 메뉴 사진 아래 가격은 `src/components/Menu.jsx`, 질문 답의 가격은 `src/data/store.js`에 있습니다. 가격이 바뀌면 메뉴판 그림, `MenuBoard.jsx`, `Benefits.jsx`와 함께 고칩니다.
 - 한옥 사진(`hanok-warm.webp`)은 가을 풍경이라 봄에 바꿉니다.
-- 첫 화면 맨 위 알림(휴무·공휴일 영업)은 `src/data/store.js`의 `heroNotice`에서 고칩니다. `until` 날짜가 지나면 화면에서 저절로 사라지며, 그 뒤에는 `null`로 비워 둡니다. 지금은 2027년 1월 1일 정상영업 안내가 들어 있습니다.
+- 첫 화면 맨 위 알림(휴무·공휴일 영업)은 `src/data/store.js`의 `heroNotice`에서 고칩니다. `until` 날짜가 지나면 화면에서 저절로 사라지며, 그 뒤에는 `null`로 비워 둡니다. 지금은 2027년 1월 1일 정상영업 안내와 새해 인사 그림(`new-year-greeting.webp`, 특정 인물이 아닌 그린 그림)이 들어 있습니다.
