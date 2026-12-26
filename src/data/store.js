@@ -20,13 +20,15 @@ export function visitStatus(now = new Date()) {
   return day === 0 ? '오늘은 마감 · 월요일은 쉽니다' : '오늘은 마감 · 내일 뵙겠습니다';
 }
 
-// 바깥 채널 주소. 틱톡은 주소를 받으면 넣는다. 비워 두면 화면에 나오지 않는다.
+export const CATCHTABLE_URL = 'https://app.catchtable.co.kr/ct/shop/sndjj_daejeon';
+
+// 바깥 채널 주소. 비워 두면 화면에 나오지 않는다.
 export const channelUrls = {
   naverPlace: 'https://m.place.naver.com/restaurant/1247811128/home',
   blog: 'https://blog.naver.com/sannaedol_zzajang',
   instagram: 'https://www.instagram.com/sannaedol_zzajang/',
   youtube: 'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA/shorts',
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@sannae_dolljjajang',
 };
 
 export const store = {
@@ -51,11 +53,11 @@ export const faqs = [
   },
   {
     q: '세트의 갈비찜 양은 정해져 있나요?',
-    a: '아니요, 소·중·대 중에서 고르시면 됩니다. 돌짜장 종류와 인원을 정하신 뒤, 드시고 싶은 만큼 갈비찜 크기를 선택해 주세요.',
+    a: '아니요, 소·중·대 중에서 고르시면 됩니다. 돌짜장 종류와 인원을 정하신 뒤, 드시고 싶은 만큼 갈비찜 크기를 선택해 주세요. 세트 가격은 갈비찜(소) 기준이며, 중이나 대로 바꾸시면 금액이 더해집니다.',
   },
   {
     q: '묵은지 쌈 돌짜장 세트는 어떻게 먹나요?',
-    a: '덜어 놓은 짜장면을 맵칼한 갈비 양념과 먼저 잘 섞은 뒤, 묵은지에 갈빗살, 파채와 함께 올려 돌돌 말아 드시면 됩니다. 묵은지는 국내산 배추로 담가 6개월 이상 저온 숙성한 것을 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
+    a: '덜어 놓은 짜장면을 맵달한 갈비 양념과 먼저 잘 섞은 뒤, 묵은지에 갈빗살, 파채와 함께 올려 돌돌 말아 드시면 됩니다. 묵은지는 국내산 배추로 담근 맛깔난 김치를 6개월 이상 저온에서 숙성하고, 푹 쪄낸 뒤 12시간 더 숙성해 부드럽고 개운합니다.',
   },
   {
     q: '짜장에 고기가 들어가나요?',
@@ -124,5 +126,7 @@ export const restaurantJsonLd = {
     'https://blog.naver.com/sannaedol_zzajang',
     'https://www.instagram.com/sannaedol_zzajang/',
     'https://www.youtube.com/channel/UCX7FizK5GMdoHCX_MTBKOnA',
+    channelUrls.tiktok,
+    CATCHTABLE_URL,
   ],
 };

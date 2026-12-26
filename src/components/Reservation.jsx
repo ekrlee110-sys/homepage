@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapPin, Phone } from 'lucide-react';
-import { NAVER_PLACE_URL, store } from '../data/store';
+import { CATCHTABLE_URL, NAVER_PLACE_URL, store } from '../data/store';
 import logoImg from '../assets/logo.png';
 
 export default function Reservation() {
@@ -80,6 +80,7 @@ export default function Reservation() {
                   <p>평일 11:30, 16:30</p>
                   <p>주말 11:00, 16:30</p>
                   <p>단체가 아니면 <span className="visit-info-emphasis">캐치테이블 웨이팅</span>을 이용해 주세요.</p>
+                  <a href={CATCHTABLE_URL} target="_blank" rel="noopener noreferrer" className="waiting-link">캐치테이블 웨이팅 열기</a>
                   <p className="waiting-sub">캐치테이블 이용이 어려우시면 전화 주세요. 도와드리겠습니다.</p>
                 </div>
               </div>
@@ -184,6 +185,19 @@ export default function Reservation() {
         .highlight-holiday {
           color: #e07a5f;
           font-weight: 600;
+        }
+
+        .waiting-link {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          margin: 8px 0;
+          padding: 0 20px;
+          border: 1px solid rgba(255, 255, 255, 0.45);
+          border-radius: 999px;
+          color: #ffffff;
+          font-size: 15px;
+          font-weight: 700;
         }
 
         .waiting-sub {
