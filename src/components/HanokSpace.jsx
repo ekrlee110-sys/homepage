@@ -5,9 +5,11 @@ export default function HanokSpace() {
     <section className="hanok-space-section" aria-labelledby="hanok-space-title">
       <div className="hanok-space-content">
         <img
-          src="/images/hanok.webp"
+          src="/images/hanok-warm.webp"
+          width="1600"
+          height="1200"
           loading="lazy"
-          alt="푸른 산을 배경으로 한 산내돌짜장 한옥 매장 전경"
+          alt="산 아래 자리한 산내돌짜장 한옥 매장과 앞마당 주차장"
           className="hanok-space-image"
         />
         <div className="hanok-space-copy">
@@ -34,7 +36,7 @@ export default function HanokSpace() {
           height: auto;
           aspect-ratio: 9 / 5;
           object-fit: cover;
-          object-position: 50% 46%;
+          object-position: 50% 72%;
         }
 
         /* 화단 끝선 아래의 앞마당만 어둡게 하고, 건물과 하늘의 밝기는 그대로 둔다. */
@@ -72,8 +74,8 @@ export default function HanokSpace() {
           }
 
           .hanok-space-image {
-            aspect-ratio: 1.45;
-            object-position: 50% 0;
+            aspect-ratio: 4 / 3;
+            object-position: center;
           }
 
           .hanok-space-copy h2 {

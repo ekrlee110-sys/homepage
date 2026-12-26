@@ -16,3 +16,5 @@
 - 혜택 사진(`benefit-*.webp`)은 매장에서 찍은 실제 사진입니다. 배추는 그림입니다.
 - 바깥 채널 단추는 네이버 플레이스, 블로그, 인스타그램, 유튜브, 틱톡 순서입니다. 주소는 `src/data/store.js`의 `channelUrls`에서 고칩니다.
 - 메뉴 사진 배경은 첫 화면 묵은지 쌈 돌짜장과 같은 크림색(`*-cream.webp`)으로 맞춥니다. 대표 메뉴 큰 사진만 어두운 배경입니다. 사이드 메뉴는 매장 실제 사진(`side-*-real.webp`)입니다.
+- 메뉴 사진 아래 가격은 `src/components/Menu.jsx`, 질문 답의 가격은 `src/data/store.js`에 있습니다. 가격이 바뀌면 메뉴판 그림, `MenuBoard.jsx`, `Benefits.jsx`와 함께 고칩니다.
+- 한옥 사진(`hanok-warm.webp`)은 가을 풍경이라 봄에 바꿉니다.
