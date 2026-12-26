@@ -23,7 +23,7 @@ export default function Hero() {
           <ul className="hero-facts">
             <li>국내산 배추로 담근 맛깔난 김치를<br />듬뿍 넣어 반죽한 김치부침개 <strong>0원</strong></li>
             <li>상황버섯차·강냉이·원두커피 <strong>0원</strong></li>
-            <li>만인산·상소동에서 차로 <strong>5분</strong> · 주차 <strong>무료</strong></li>
+            <li>만인산 자연휴양림·상소동 산림욕장에서<br />차로 <strong>5분</strong> · 주차 <strong>무료</strong></li>
           </ul>
 
           {/* CTA Buttons */}

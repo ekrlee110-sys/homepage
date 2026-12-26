@@ -34,7 +34,7 @@ export default function WhySannae() {
       imageAlt: '상소동 산림욕장 돌탑과 만인산 자연휴양림 연못 이미지',
       imagePosition: 'center center',
       title: '대전 동구 8경과 함께',
-      desc: '상소동 산림욕장과 만인산 자연휴양림이 차로 약 5분 거리입니다.'
+      desc: '만인산 자연휴양림과 상소동 산림욕장이 차로 약 5분 거리입니다.'
     }
   ];
 

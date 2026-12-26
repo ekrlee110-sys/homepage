@@ -96,7 +96,7 @@ export default function Benefits() {
             ))}
           </ul>
         </div>
-        <VisitCta title="만인산·상소동에서 차로 5분" />
+        <VisitCta title={'만인산 자연휴양림·\u200b상소동\u00a0산림욕장에서 차로\u00a05분'} />
       </div>
 
       <style>{`
