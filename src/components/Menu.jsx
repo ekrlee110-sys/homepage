@@ -131,8 +131,8 @@ export default function Menu() {
     },
     {
       id: 'side-pancake',
-      price: '테이블당 1개 무료, 추가 5,000원',
-      name: '김치부침개',
+      price: '테이블당 1개 무료 · 추가 5,000원',
+      name: '김치부침개 반죽',
       subTitle: '직접 부쳐 먹는 재미. SELF 김치부침개.',
       photoTitle: '사이드 사진 공간',
       photoGuide: '김치부침개',
