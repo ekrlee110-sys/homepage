@@ -5,10 +5,10 @@ export default function Menu() {
   const signatureItems = [
     {
       id: 'aged-zzajang',
-      name: '192시간 숙성 돌짜장',
+      name: '192숙성 돌짜장',
       photoTitle: '메뉴 사진 공간',
-      photoGuide: '192시간 숙성 돌짜장',
-      description: '담백하고 깊은 짜장 맛을 그대로 즐기는 기본 돌짜장',
+      photoGuide: '192숙성 돌짜장',
+      description: '192시간 숙성한 소스로 담백하고 깊은 짜장 맛을 그대로 즐기는 기본 돌짜장',
       image: '/images/menu-aged-cream.webp',
       imageScale: 1.08,
       imagePosition: 'center 52%',
@@ -43,7 +43,7 @@ export default function Menu() {
       subTitle: '대한민국 최초 묵은지 찜에 싸 먹는 한식 짜장면. 그 개운함을 즐기고 싶다면.',
       photoTitle: '메뉴 사진 공간',
       photoGuide: '묵은지 쌈 돌짜장',
-      description: '국내산 배추로 담가 6개월 이상 저온 숙성한 묵은지를 푹 쪄낸 뒤, 12시간 더 숙성해 내드립니다.',
+      description: '국내산 배추로 담근 맛깔난 김치를 6개월 이상 저온에서 숙성합니다. 푹 쪄낸 뒤 12시간 더 숙성해 부드럽고 개운합니다.',
       image: '/images/menu-mugeunji-hot.webp',
       imageScale: 1,
       imagePosition: 'center',
@@ -51,11 +51,11 @@ export default function Menu() {
     },
     {
       id: 'maninsan-galbi',
-      name: '만인산 둥지 갈비찜',
+      name: '만인산 둥지갈비찜',
       subTitle: '돌짜장과 함께 곁들이는 대표 메뉴.',
       photoTitle: '메뉴 사진 공간',
-      photoGuide: '만인산 둥지 갈비찜',
-      description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵칼한 갈비찜',
+      photoGuide: '만인산 둥지갈비찜',
+      description: '한돈 인증 돼지갈비와 파채를 함께 먹는 부드럽고 맵달한 갈비찜',
       image: '/images/menu-galbi-cream.webp',
       imageScale: 1.05,
       imagePosition: 'center center',
@@ -136,8 +136,8 @@ export default function Menu() {
     'aged-zzajang': '담백하고 깊은 짜장 맛',
     'chubu-perilla': '고소하고 깔끔하게',
     'cheongyang-zzajang': '화끈하고 칼칼하게',
-    'mugeunji-zzajang': '6개월 이상 저온 숙성한 묵은지',
-    'maninsan-galbi': '부드럽고 맵칼한 갈비찜'
+    'mugeunji-zzajang': '맛깔난 김치를 6개월 이상 저온에서 숙성',
+    'maninsan-galbi': '부드럽고 맵달한 갈비찜'
   };
 
   const renderSignatureDescription = (item) => {
@@ -203,7 +203,7 @@ export default function Menu() {
           <div className="galbi-mobile-intro">
             <p className="galbi-mobile-heading">돌짜장과 <span>찰떡궁합</span></p>
             <p className="galbi-mobile-description">
-              한돈 인증 돼지갈비와 파채를 함께 먹는 <strong>부드럽고 맵칼한 갈비찜</strong>
+              한돈 인증 돼지갈비와 파채를 함께 먹는 <strong>부드럽고 맵달한 갈비찜</strong>
             </p>
           </div>
         )}
@@ -248,7 +248,7 @@ export default function Menu() {
           <div className="menu-header-row animate-fade-in-up">
             <div className="menu-header-left">
               <h2 className="menu-headline set-menu-headline">
-                돌짜장과 <span className="set-menu-heading-emphasis">둥지 갈비찜</span>을 함께
+                돌짜장과 <span className="set-menu-heading-emphasis">둥지갈비찜</span>을 함께
               </h2>
               <p className="set-menu-sizes">세트, 이렇게 고르시면 됩니다.</p>
             </div>
@@ -257,7 +257,7 @@ export default function Menu() {
           <div className="set-picker animate-fade-in">
             <img
               src="/images/set-mugeunji-cream.webp"
-              alt="묵은지 쌈 돌짜장과 만인산 둥지 갈비찜이 함께 나온 세트"
+              alt="묵은지 쌈 돌짜장과 만인산 둥지갈비찜이 함께 나온 세트"
               width="1200"
               height="800"
               loading="lazy"
@@ -281,7 +281,7 @@ export default function Menu() {
               <h3 className="set-picker-title set-picker-next">3. 갈비찜 크기를 고릅니다</h3>
               <p className="set-options">소 · 중 · 대</p>
               <div className="set-examples">
-                <p>192시간 숙성 돌짜장으로 고르면</p>
+                <p>192숙성 돌짜장으로 고르면</p>
                 <dl>
                   <div><dt>2인 + 갈비찜(소)</dt><dd>49,000원</dd></div>
                   <div><dt>3인 + 갈비찜(중)</dt><dd>68,000원</dd></div>

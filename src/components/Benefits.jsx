@@ -83,7 +83,7 @@ export default function Benefits() {
 
         <div className="benefits-price">
           <h3>여기에 돌짜장 값만 내시면 됩니다</h3>
-          <p>192시간 숙성 돌짜장</p>
+          <p>192숙성 돌짜장</p>
           <ul>
             {prices.map(({ people, total, each }) => (
               <li key={people}>
