@@ -131,12 +131,12 @@ export default function Menu() {
     },
     {
       id: 'side-pancake',
-      price: '테이블당 1개 0원, 추가 5,000원',
+      price: '테이블당 1개 무료, 추가 5,000원',
       name: '김치부침개',
       subTitle: '직접 부쳐 먹는 재미. SELF 김치부침개.',
       photoTitle: '사이드 사진 공간',
       photoGuide: '김치부침개',
-      description: '국내산 배추로 담근 맛깔난 김치로 부칩니다. 돌짜장이 나오는 동안 따끈하게 즐겨보세요.',
+      description: '국내산 배추로 담근 맛깔난 김치를 듬뿍 넣어 반죽했습니다. 돌짜장이 나오는 동안 따끈하게 즐겨보세요.',
       image: '/images/side-pancake-real.webp'
     }
   ];
