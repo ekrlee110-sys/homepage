@@ -22,7 +22,8 @@ export function visitStatus(now = new Date()) {
 
 // 첫 화면 알림. until(한국 시각)이 지나면 화면에서 저절로 사라진다. 알릴 것이 없으면 null로 둔다.
 export const heroNotice = {
-  greeting: '새해 복 많이 받으세요',
+  image: '/images/new-year-greeting.webp',
+  imageAlt: '새해 복 많이 받으세요. 한옥 처마 아래 돌짜장을 사이에 두고 두 사람이 허리 숙여 인사하는 그림',
   title: '1월 1일(금) 새해 첫날 정상영업합니다.',
   detail: '11:00~20:00, 마지막 주문 19:20',
   until: '2027-01-02T00:00:00+09:00',

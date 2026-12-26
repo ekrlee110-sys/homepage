@@ -19,7 +19,10 @@ export default function Hero() {
         {/* Left Text Content */}
         <div className="hero-left-content">
           {showNotice && (
-            <p className="hero-notice"><b>{heroNotice.greeting}</b> <strong>{heroNotice.title}</strong> <span>{heroNotice.detail}</span></p>
+            <div className="hero-notice">
+              <img src={heroNotice.image} alt={heroNotice.imageAlt} width="1200" height="760" />
+              <p><strong>{heroNotice.title}</strong> <span>{heroNotice.detail}</span></p>
+            </div>
           )}
           <p className="hero-tagline">대전 동구 한옥 짜장면집, 산내돌짜장</p>
           <h1 className="hero-headline">
@@ -122,17 +125,21 @@ export default function Hero() {
         }
 
         .hero-notice {
-          margin: 0 0 16px;
-          padding: 12px 18px;
-          border-radius: 14px;
+          width: 100%;
+          max-width: 520px;
+          margin: 0 0 18px;
+          border-radius: 16px;
+          overflow: hidden;
+          text-align: center;
           background: #8c2d19;
           color: #ffffff;
           font-size: 16px;
           line-height: 1.5;
           word-break: keep-all;
         }
-        .hero-notice b, .hero-notice strong, .hero-notice span { display: block; }
-        .hero-notice b { color: #ffe3bd; font-size: 20px; font-weight: 800; }
+        .hero-notice img { display: block; width: 100%; height: auto; }
+        .hero-notice p { margin: 0; padding: 11px 14px; }
+        .hero-notice strong, .hero-notice span { display: block; }
 
         .hero-tagline {
           margin: 0 0 12px;
@@ -331,7 +338,7 @@ export default function Hero() {
             overflow-wrap: normal;
           }
 
-          .hero-notice { width: 100%; margin-bottom: 12px; }
+          .hero-notice { max-width: none; margin-bottom: 14px; }
           .hero-tagline { margin-bottom: 8px; font-size: 16px; }
           .hero-facts { width: 100%; margin-bottom: 20px; padding: 14px 12px; font-size: clamp(14px, 4vw, 16px); }
 
