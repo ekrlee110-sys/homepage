@@ -66,7 +66,7 @@ export default function Reservation() {
                 <span className="info-key">영업시간</span>
                 <div className="info-val schedule-list">
                   <p>화~금 11:30~20:00</p>
-                  <p>토·일 11:00~20:00</p>
+                  <p>토·일·공휴일 11:00~20:00</p>
                   <p>브레이크타임 15:30~16:30 (주말 포함)</p>
                   <p>라스트오더 19:20</p>
                   <p className="highlight-holiday">매주 월요일 휴무 (공휴일·임시공휴일은 정상영업)</p>

@@ -11,9 +11,9 @@ export function visitStatus(now = new Date()) {
   const day = korea.getUTCDay();
   const minute = korea.getUTCHours() * 60 + korea.getUTCMinutes();
   const opens = day === 0 || day === 6 ? 660 : 690;
-  const openText = opens === 660 ? '오전 11시' : '오전 11시 30분';
-  if (day === 1) return '월요일은 쉽니다 (공휴일이면 정상영업)';
-  if (minute < opens) return `오늘 ${openText}에 문을 엽니다`;
+  const openText = opens === 660 ? '오늘 오전 11시에 문을 엽니다' : '오늘 오전 11시 30분에 엽니다 (공휴일은 11시)';
+  if (day === 1) return '월요일은 쉽니다 (공휴일이면 11시에 엽니다)';
+  if (minute < opens) return openText;
   if (minute < 930) return '지금 영업시간 · 준비시간 오후 3:30~4:30';
   if (minute < 990) return '지금은 준비시간 · 오후 4시 30분에 엽니다';
   if (minute <= 1160) return '지금 영업시간 · 마지막 주문 저녁 7:20';
@@ -45,7 +45,7 @@ export const faqs = [
   },
   {
     q: '영업시간과 휴무일은 언제인가요?',
-    a: '산내돌짜장은 화~금 11시 30분, 토·일 11시에 열고 20시에 닫습니다. 브레이크타임은 주말을 포함해 15시 30분~16시 30분이고, 라스트오더는 19시 20분입니다. 매주 월요일에 쉬며, 월요일이 공휴일이면 정상영업합니다.',
+    a: '산내돌짜장은 화~금 11시 30분, 토·일과 공휴일 11시에 열고 20시에 닫습니다. 브레이크타임은 주말을 포함해 15시 30분~16시 30분이고, 라스트오더는 19시 20분입니다. 매주 월요일에 쉬며, 월요일이 공휴일이면 11시에 열어 정상영업합니다.',
   },
   {
     q: '가격은 얼마인가요?',
@@ -98,7 +98,7 @@ export const faqs = [
 ];
 
 const weekdays = ['Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-const weekend = ['Saturday', 'Sunday'];
+const weekend = ['Saturday', 'Sunday', 'PublicHolidays'];
 const hours = (dayOfWeek, opens, closes) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes });
 
 export const restaurantJsonLd = {
