@@ -51,7 +51,7 @@ export default function Benefits() {
           </article>
 
           <article className="benefit benefit-tea">
-            <img src="/images/benefit-mushroom.webp" alt="차를 달이는 데 쓰는 말린 상황버섯" width="1200" height="672" loading="lazy" />
+            <img src="/images/benefit-mushroom-bright.webp" alt="차를 달이는 데 쓰는 말린 상황버섯" width="1200" height="672" loading="lazy" />
             <div>
               <p className="benefit-intro">진시황도 탐냈을</p>
               <div className="benefit-head"><h3>9시간 우린 상황버섯차</h3><span className="benefit-zero">0원</span></div>
@@ -73,12 +73,12 @@ export default function Benefits() {
           </article>
 
           <article className="benefit benefit-side">
-            <img src="/images/benefit-coffee-beans.webp" alt="가까이에서 본 커피 원두" width="1000" height="960" loading="lazy" />
+            <img src="/images/benefit-coffee-beans-bright.webp" alt="가까이에서 본 커피 원두" width="1000" height="960" loading="lazy" />
             <div>
               <p className="benefit-intro">식사 후에 한 잔</p>
               <div className="benefit-head"><h3>갓 내린 원두커피</h3><span className="benefit-zero">0원</span></div>
               <p>커피 전문점은 아니지만, <strong>원두만은 이름난 카페 부럽지 않습니다.</strong></p>
-              <p className="benefit-credit">사진 Theo Crazzolara · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (일부 자름)</p>
+              <p className="benefit-credit">사진 Theo Crazzolara · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (일부 자름, 밝기 조정)</p>
             </div>
           </article>
         </div>
