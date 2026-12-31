@@ -63,12 +63,12 @@ export default function Benefits() {
           </article>
 
           <article className="benefit benefit-side benefit-popcorn">
-            <img src="/images/benefit-popcorn-1952.webp" alt="1952년 부산, 뻥튀기 터지는 소리에 귀를 막은 아이들과 뻥튀기 장수" width="1000" height="960" loading="lazy" />
+            <img src="/images/benefit-popcorn-1952-bright.webp" alt="1952년 부산, 뻥튀기 터지는 소리에 귀를 막은 아이들과 뻥튀기 장수" width="1000" height="960" loading="lazy" />
             <div>
               <p className="benefit-intro">어린 시절 즐겨 먹던</p>
               <div className="benefit-head"><h3>추억의 옥수수 강냉이</h3><span className="benefit-zero">0원</span></div>
               <p>“뻥이요!” 소리에 귀를 막던 그 시절의 고소한 맛. 식사 후 바깥에서 한 줌 즐기세요.</p>
-              <p className="benefit-credit">사진은 1952년 부산의 뻥튀기 장수입니다. 부경근대사료연구소 김한근 · 한국저작권위원회 · 공유마당 CC BY (일부 자름)</p>
+              <p className="benefit-credit">사진은 1952년 부산의 뻥튀기 장수입니다. 부경근대사료연구소 김한근 · 한국저작권위원회 · 공유마당 CC BY (일부 자름, 밝기 조정)</p>
             </div>
           </article>
 
